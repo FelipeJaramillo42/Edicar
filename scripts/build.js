@@ -1,0 +1,420 @@
+#!/usr/bin/env node
+/*
+ * Edicar · Generador del sitio estático (sin dependencias).
+ *
+ *   node scripts/build.js        → genera /dist listo para publicar
+ *
+ * Fuentes:
+ *   site.config.json             → datos de la empresa, contacto, redes, formulario
+ *   src/data/catalogo.json       → categorías y productos
+ *   src/layouts/*.html           → estructura base
+ *   src/partials/*.html          → cabecera, pie, bloques reutilizables
+ *   src/pages/**.html            → páginas (primera línea: <!--meta {...} -->)
+ *   src/assets/**                → CSS, JS, fuentes, imágenes (se copian tal cual)
+ *   src/static/**                → archivos que van a la raíz del sitio
+ *
+ * Plantillas:
+ *   {{ruta.al.valor}}            valor escapado      {{{ruta}}}  valor sin escapar
+ *   {{icon:nombre}}              icono SVG           <!-- @include archivo.html -->
+ *   <!-- @if a.b || !c --> ... <!-- @else --> ... <!-- @endif -->
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { icon } = require('./iconos');
+
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.join(ROOT, 'src');
+const DIST = path.join(ROOT, 'dist');
+
+require(path.join(SRC, 'assets/js/prendas-svg.js'));
+const Prendas = globalThis.EdicarPrendas;
+
+// ---------------------------------------------------------------- utilidades
+const readJSON = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const get = (obj, p) => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+const stripPrivate = (o) => {
+  if (Array.isArray(o)) return o.map(stripPrivate);
+  if (o && typeof o === 'object') {
+    const r = {};
+    for (const k of Object.keys(o)) if (!k.startsWith('_')) r[k] = stripPrivate(o[k]);
+    return r;
+  }
+  return o;
+};
+const trim = (s) => (typeof s === 'string' ? s.trim() : s);
+const warn = (m) => console.warn('  ⚠ ' + m);
+
+function rmrf(dir) { fs.rmSync(dir, { recursive: true, force: true }); }
+function copyDir(from, to) {
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || e.name === 'README.md') continue;
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+  }
+}
+function walk(dir, base = dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p, base) : [path.relative(base, p)];
+  });
+}
+
+// ---------------------------------------------------------------- datos
+const config = stripPrivate(readJSON(process.env.EDICAR_CONFIG ? path.resolve(process.env.EDICAR_CONFIG) : path.join(ROOT, 'site.config.json')));
+const catalogo = stripPrivate(readJSON(path.join(SRC, 'data/catalogo.json')));
+
+const C = config.contacto || {};
+for (const k of Object.keys(C)) C[k] = trim(C[k]);
+const R = config.redes || {};
+for (const k of Object.keys(R)) R[k] = trim(R[k]);
+const dominio = (config.sitio.dominio || '').replace(/\/+$/, '');
+
+const waNumero = String(C.whatsapp || '').replace(/\D/g, '');
+if (C.whatsapp && !/^\d{10,15}$/.test(waNumero)) warn('contacto.whatsapp no parece un número internacional válido (ej. 573001234567).');
+const waUrl = (msg) => (waNumero ? 'https://wa.me/' + waNumero + '?text=' + encodeURIComponent(msg) : '');
+
+const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function fechaLarga(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? `${+m[3]} de ${meses[+m[2] - 1]} de ${m[1]}` : '';
+}
+
+// Productos normalizados
+const categorias = catalogo.categorias || [];
+const catPorSlug = Object.fromEntries(categorias.map((c) => [c.slug, c]));
+const ids = new Set();
+const productos = (catalogo.productos || []).filter((p) => p.activo !== false).map((p) => {
+  if (!p.id) throw new Error('Producto sin "id": ' + JSON.stringify(p).slice(0, 80));
+  if (ids.has(p.id)) throw new Error('Id de producto repetido: ' + p.id);
+  ids.add(p.id);
+  if (!catPorSlug[p.categoria]) warn(`Producto "${p.id}": categoría "${p.categoria}" no existe.`);
+  const colores = (p.colores || []).map((c) => (typeof c === 'string' ? { nombre: c, hex: '' } : c)).filter((c) => c && c.nombre);
+  const precio = p.precio === '' || p.precio == null ? null : Number(p.precio);
+  return {
+    ...p,
+    nombre: trim(p.nombre) || 'Producto',
+    descripcion: trim(p.descripcion) || '',
+    referencia: trim(p.referencia) || '',
+    colores,
+    tallas: (p.tallas || []).map(trim).filter(Boolean),
+    precio: Number.isFinite(precio) ? precio : null,
+    imagenes: (p.imagenes || []).map(trim).filter(Boolean),
+    categoriaNombre: (catPorSlug[p.categoria] || {}).nombre || ''
+  };
+});
+const fmtPrecio = (n) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: catalogo.moneda || 'COP', maximumFractionDigits: 0 }).format(n);
+
+function mensajeProducto(p) {
+  return `Hola Edicar, me interesa este producto: ${p.nombre}${p.referencia ? ' (Ref. ' + p.referencia + ')' : ''}. ¿Me pueden dar información sobre colores, tallas y disponibilidad?`;
+}
+function consultaHref(p) {
+  return waUrl(mensajeProducto(p)) || '/contacto/?producto=' + encodeURIComponent(p.nombre + (p.referencia ? ' (Ref. ' + p.referencia + ')' : ''));
+}
+
+// ---------------------------------------------------------------- bloques HTML
+function media(p, alt, eager) {
+  if (p.imagenes.length) {
+    return `<img src="${esc(p.imagenes[0])}" alt="${esc(alt)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  }
+  return Prendas.svg(p.ilustracion, p.tono, alt);
+}
+
+function tarjetaProducto(p, i) {
+  const busc = [p.nombre, p.descripcion, p.referencia, p.categoriaNombre, ...p.colores.map((c) => c.nombre), ...p.tallas].join(' ').toLowerCase();
+  const swatches = p.colores.length
+    ? `<ul class="swatches" aria-label="Colores disponibles">${p.colores.slice(0, 6).map((c) => `<li title="${esc(c.nombre)}"><span style="--sw:${esc(c.hex || '#ccc')}"></span><span class="sr-only">${esc(c.nombre)}</span></li>`).join('')}${p.colores.length > 6 ? `<li class="swatches__more">+${p.colores.length - 6}</li>` : ''}</ul>`
+    : '';
+  const wa = waNumero;
+  return `
+<article class="product-card reveal" id="${esc(p.id)}" data-product="${esc(p.id)}" data-categoria="${esc(p.categoria)}" data-colores="${esc(p.colores.map((c) => c.nombre.toLowerCase()).join('|'))}" data-tallas="${esc(p.tallas.join('|').toLowerCase())}" data-texto="${esc(busc)}" data-precio="${p.precio ?? ''}" data-orden="${i}" style="--d:${(i % 4) * 60}ms">
+  <button class="product-card__media" type="button" data-open-product="${esc(p.id)}" aria-label="Ver detalles: ${esc(p.nombre)}">
+    ${media(p, p.nombre, false)}
+    <span class="product-card__tag">${esc(p.categoriaNombre)}</span>
+    <span class="product-card__view">Ver detalle ${icon('arrow-right')}</span>
+  </button>
+  <div class="product-card__body">
+    <div class="product-card__head">
+      <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
+      ${p.referencia ? `<span class="product-card__ref">Ref. ${esc(p.referencia)}</span>` : ''}
+    </div>
+    <p class="product-card__desc">${esc(p.descripcion)}</p>
+    ${swatches}
+    ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}
+    <div class="product-card__foot">
+      <span class="product-card__price">${p.precio != null ? esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
+      <a class="btn btn--sm ${wa ? 'btn--wa' : 'btn--dark'}" href="${esc(consultaHref(p))}"${wa ? ' target="_blank" rel="noopener"' : ''} data-track="consulta">
+        ${wa ? icon('whatsapp') : ''}Consultar
+      </a>
+    </div>
+  </div>
+</article>`;
+}
+
+function gridProductos(lista, extraClass) {
+  if (!lista.length) return '<p class="empty">Muy pronto encontrarás aquí nuevas prendas.</p>';
+  return `<div class="product-grid ${extraClass || ''}">${lista.map(tarjetaProducto).join('')}</div>`;
+}
+
+function bloqueCategorias() {
+  return `<div class="cat-grid">${categorias.map((c, i) => {
+    const p = productos.find((x) => x.categoria === c.slug);
+    const n = productos.filter((x) => x.categoria === c.slug).length;
+    return `
+  <a class="cat-card reveal" href="/catalogo/?categoria=${esc(c.slug)}" style="--d:${(i % 4) * 70}ms">
+    <span class="cat-card__media">${p ? media(p, '', false).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""') : ''}</span>
+    <span class="cat-card__body">
+      <span class="cat-card__num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="cat-card__name">${esc(c.nombre)}</span>
+      <span class="cat-card__count">${n} ${n === 1 ? 'referencia' : 'referencias'} ${icon('arrow-up-right')}</span>
+    </span>
+  </a>`;
+  }).join('')}</div>`;
+}
+
+function chipsCategorias() {
+  return `<button class="chip is-active" type="button" data-cat="" aria-pressed="true">Todo <span class="chip__n">${productos.length}</span></button>` +
+    categorias.map((c) => {
+      const n = productos.filter((p) => p.categoria === c.slug).length;
+      return `<button class="chip" type="button" data-cat="${esc(c.slug)}" aria-pressed="false">${esc(c.nombre)} <span class="chip__n">${n}</span></button>`;
+    }).join('');
+}
+
+function opcionesFiltro() {
+  const colores = [...new Set(productos.flatMap((p) => p.colores.map((c) => c.nombre)))].sort((a, b) => a.localeCompare(b, 'es'));
+  const ordenTallas = ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', '2xl', 'xxxl', '3xl', '4xl'];
+  const tallas = [...new Set(productos.flatMap((p) => p.tallas))].sort((a, b) => {
+    const ia = ordenTallas.indexOf(a.toLowerCase()), ib = ordenTallas.indexOf(b.toLowerCase());
+    if (ia > -1 && ib > -1) return ia - ib;
+    const na = parseFloat(a), nb = parseFloat(b);
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    return a.localeCompare(b, 'es');
+  });
+  const opt = (arr) => arr.map((v) => `<option value="${esc(v.toLowerCase())}">${esc(v)}</option>`).join('');
+  return { colores: opt(colores), tallas: opt(tallas), hayColores: colores.length > 0, hayTallas: tallas.length > 0, hayPrecios: productos.some((p) => p.precio != null) };
+}
+
+function canalesContacto() {
+  const items = [];
+  if (waNumero) items.push(['whatsapp', 'WhatsApp', '+' + waNumero, waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), true]);
+  if (C.telefono) items.push(['phone', 'Teléfono', C.telefono, 'tel:' + C.telefono.replace(/[^\d+]/g, ''), false]);
+  if (C.correo) items.push(['mail', 'Correo', C.correo, 'mailto:' + C.correo, false]);
+  const dir = [C.direccion, [C.ciudad, C.departamento].filter(Boolean).join(', '), C.direccion || C.ciudad ? C.pais : ''].filter(Boolean).join(' · ');
+  if (C.direccion || C.ciudad) items.push(['pin', 'Ubicación', dir, '', false]);
+  if (C.horario) items.push(['clock', 'Horario de atención', C.horario, '', false]);
+  if (!items.length) return '';
+  return `<ul class="channels">${items.map(([ic, t, v, href, ext]) => `
+    <li class="channel">
+      <span class="channel__icon">${icon(ic)}</span>
+      <span class="channel__text"><span class="channel__label">${esc(t)}</span>
+      ${href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(v)}</a>` : `<span>${esc(v)}</span>`}</span>
+    </li>`).join('')}</ul>`;
+}
+
+const REDES = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube']];
+function enlacesRedes(cls) {
+  const act = REDES.filter(([k]) => R[k]);
+  if (!act.length) return '';
+  return `<ul class="social ${cls || ''}">${act.map(([k, n]) => `<li><a href="${esc(R[k])}" target="_blank" rel="noopener me" aria-label="${n}">${icon(k)}</a></li>`).join('')}</ul>`;
+}
+
+// ---------------------------------------------------------------- contexto
+const anioActual = new Date().getFullYear();
+const anioIni = config.sitio.anioInicioCopyright || anioActual;
+const POR_DEFINIR = '[Por definir]';
+
+const ctx = {
+  ...config,
+  contacto: { ...C, whatsappNumero: waNumero, whatsappUrl: waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), correoUrl: C.correo ? 'mailto:' + C.correo : '', telefonoUrl: C.telefono ? 'tel:' + C.telefono.replace(/[^\d+]/g, '') : '' },
+  redes: R,
+  dominio,
+  hay: {
+    whatsapp: !!waNumero,
+    canales: !!(waNumero || C.telefono || C.correo || C.direccion || C.ciudad || C.horario),
+    redes: REDES.some(([k]) => R[k]),
+    correo: !!C.correo,
+    ga: !!(config.analitica && config.analitica.googleAnalyticsId),
+    formEndpoint: config.formulario.proveedor === 'endpoint' && !!config.formulario.endpoint,
+    netlify: config.formulario.proveedor !== 'endpoint'
+  },
+  legalv: {
+    razonSocial: config.empresa.razonSocial,
+    nit: config.empresa.nit || POR_DEFINIR,
+    direccion: [C.direccion, C.ciudad, C.departamento, C.pais].filter(Boolean).join(', ') || POR_DEFINIR,
+    correo: C.correoDatosPersonales || C.correo || POR_DEFINIR,
+    telefono: C.telefono || (waNumero ? '+' + waNumero : '') || POR_DEFINIR,
+    sitio: dominio.replace(/^https?:\/\//, ''),
+    fecha: fechaLarga(config.legal.fechaActualizacion) || POR_DEFINIR
+  },
+  build: {
+    anio: anioActual,
+    anios: anioIni < anioActual ? `${anioIni}–${anioActual}` : String(anioActual),
+    v: '',
+    fecha: new Date().toISOString().slice(0, 10)
+  },
+  bloques: {
+    destacados: gridProductos(productos.filter((p) => p.destacado).slice(0, 8)),
+    catalogo: gridProductos(productos, 'product-grid--catalog'),
+    deportivos: gridProductos(productos.filter((p) => p.deportivo)),
+    categorias: bloqueCategorias(),
+    chips: chipsCategorias(),
+    canales: canalesContacto(),
+    redes: enlacesRedes(),
+    redesFooter: enlacesRedes('social--light'),
+    datosCatalogo: JSON.stringify({ moneda: catalogo.moneda || 'COP', categorias, productos: productos.map((p) => ({ ...p, consulta: consultaHref(p), mensaje: mensajeProducto(p) })) }).replace(/</g, '\\u003c'),
+    categoriasFooter: categorias.map((c) => `<li><a href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.nombre)}</a></li>`).join('')
+  },
+  stats: { productos: productos.length, categorias: categorias.length, deportivos: productos.filter((p) => p.deportivo).length },
+  filtros: opcionesFiltro()
+};
+
+// Versión de recursos (cache busting)
+const hash = crypto.createHash('sha1');
+for (const f of walk(path.join(SRC, 'assets')).sort()) hash.update(fs.readFileSync(path.join(SRC, 'assets', f)));
+hash.update(JSON.stringify(config));
+ctx.build.v = hash.digest('hex').slice(0, 10);
+
+// ---------------------------------------------------------------- motor de plantillas
+function partial(name) {
+  const f = path.join(SRC, 'partials', name);
+  if (!fs.existsSync(f)) throw new Error('Parcial no encontrado: ' + name);
+  return fs.readFileSync(f, 'utf8');
+}
+function evalCond(expr, c) {
+  return expr.split('||').some((part) => part.split('&&').every((t) => {
+    t = t.trim();
+    const neg = t.startsWith('!');
+    const v = get(c, neg ? t.slice(1).trim() : t);
+    const truthy = Array.isArray(v) ? v.length > 0 : !!v;
+    return neg ? !truthy : truthy;
+  }));
+}
+function render(tpl, c, file) {
+  for (let i = 0; i < 10 && /<!--\s*@include\s/.test(tpl); i++) {
+    tpl = tpl.replace(/<!--\s*@include\s+([\w\-./]+)\s*-->/g, (_, n) => partial(n));
+  }
+  const IF = /<!--\s*@if\s+(.+?)\s*-->((?:(?!<!--\s*@if\s)[\s\S])*?)<!--\s*@endif\s*-->/;
+  let m;
+  while ((m = IF.exec(tpl))) {
+    const [yes, no = ''] = m[2].split(/<!--\s*@else\s*-->/);
+    tpl = tpl.slice(0, m.index) + (evalCond(m[1], c) ? yes : no) + tpl.slice(m.index + m[0].length);
+  }
+  tpl = tpl.replace(/\{\{\{\s*([\w.]+)\s*\}\}\}/g, (_, k) => {
+    const v = get(c, k);
+    if (v === undefined) warn(`${file}: variable sin definir {{{${k}}}}`);
+    return v == null ? '' : String(v);
+  });
+  tpl = tpl.replace(/\{\{\s*icon:([\w-]+)\s*\}\}/g, (_, n) => icon(n));
+  tpl = tpl.replace(/\{\{\s*ilus:([\w-]+):(#[0-9a-fA-F]{3,6})\s*\}\}/g, (_, t, tono) => Prendas.svg(t, tono, ''));
+  tpl = tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, k) => {
+    const v = get(c, k);
+    if (v === undefined) warn(`${file}: variable sin definir {{${k}}}`);
+    return esc(v);
+  });
+  return tpl;
+}
+
+// ---------------------------------------------------------------- JSON-LD
+function jsonLd(page) {
+  const org = {
+    '@type': 'Organization',
+    '@id': dominio + '/#organizacion',
+    name: config.empresa.razonSocial,
+    alternateName: config.empresa.nombreComercial,
+    url: dominio + '/',
+    logo: dominio + '/assets/img/logo-edicar.png',
+    slogan: config.empresa.eslogan,
+    description: 'Comercialización y venta de prendas de vestir lisas, básicas y deportivas.'
+  };
+  if (config.empresa.nit) org.taxID = config.empresa.nit;
+  if (C.correo) org.email = C.correo;
+  if (C.telefono) org.telephone = C.telefono;
+  if (C.ciudad || C.direccion) org.address = { '@type': 'PostalAddress', streetAddress: C.direccion || undefined, addressLocality: C.ciudad || undefined, addressRegion: C.departamento || undefined, addressCountry: 'CO' };
+  const sameAs = REDES.map(([k]) => R[k]).filter(Boolean);
+  if (sameAs.length) org.sameAs = sameAs;
+  const graph = [org, { '@type': 'WebSite', '@id': dominio + '/#sitio', url: dominio + '/', name: 'Edicar', inLanguage: 'es-CO', publisher: { '@id': dominio + '/#organizacion' } }];
+  if (page.path !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: dominio + '/' },
+        { '@type': 'ListItem', position: 2, name: page.breadcrumb || page.h1 || page.title, item: dominio + page.path }
+      ]
+    });
+  }
+  if (page.itemList) {
+    const lista = page.itemList === 'deportivos' ? productos.filter((p) => p.deportivo) : productos;
+    graph.push({
+      '@type': 'ItemList',
+      name: page.breadcrumb,
+      itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: dominio + page.path + '#' + p.id, name: p.nombre }))
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+// ---------------------------------------------------------------- build
+console.log('Edicar · generando sitio…');
+rmrf(DIST);
+fs.mkdirSync(DIST, { recursive: true });
+copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
+copyDir(path.join(SRC, 'static'), DIST);
+fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
+fs.copyFileSync(path.join(SRC, 'data/catalogo.json'), path.join(DIST, 'data/catalogo.json'));
+
+// Configuración pública para el navegador
+const publico = {
+  whatsapp: waNumero,
+  mensajeWhatsappGeneral: C.mensajeWhatsappGeneral || '',
+  correo: C.correo || '',
+  formulario: { proveedor: config.formulario.proveedor, endpoint: config.formulario.endpoint || '' }
+};
+fs.writeFileSync(path.join(DIST, 'assets/js/config.js'), 'window.EDICAR_CONFIG=' + JSON.stringify(publico) + ';\n');
+
+const layout = fs.readFileSync(path.join(SRC, 'layouts/base.html'), 'utf8');
+const pagesDir = path.join(SRC, 'pages');
+const sitemap = [];
+for (const rel of walk(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
+  const raw = fs.readFileSync(path.join(pagesDir, rel), 'utf8');
+  const mm = /^<!--meta\s+([\s\S]*?)-->\s*/.exec(raw);
+  if (!mm) throw new Error(`${rel}: falta el bloque <!--meta {...} -->`);
+  const page = JSON.parse(mm[1]);
+  const body = raw.slice(mm[0].length);
+  page.canonical = dominio + page.path;
+  page.ogImage = dominio + (page.ogImage || '/assets/img/og-edicar.jpg');
+  const pctx = { ...ctx, page };
+  pctx.page.jsonld = jsonLd(page);
+  const contenido = render(body, pctx, rel);
+  pctx.page.content = '%%CONTENIDO%%';
+  const html = render(layout, pctx, 'layouts/base.html').replace('%%CONTENIDO%%', () => contenido);
+
+  const out = page.output || (page.path === '/' ? 'index.html' : page.path.replace(/^\//, '') + (page.path.endsWith('/') ? 'index.html' : ''));
+  const dest = path.join(DIST, out);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, html.replace(/\n\s*\n\s*\n+/g, '\n\n'));
+  if (!page.noindex) sitemap.push({ loc: page.canonical, priority: page.priority || '0.7', changefreq: page.changefreq || 'monthly' });
+  console.log('  ✓ ' + (page.path.padEnd(32)) + '→ dist/' + out);
+}
+
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${ctx.build.fecha}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') +
+  '\n</urlset>\n');
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /gracias/\n\nSitemap: ${dominio}/sitemap.xml\n`);
+
+// Avisos útiles para el administrador
+if (!waNumero) warn('Sin número de WhatsApp en site.config.json: los botones "Consultar" llevarán al formulario de contacto.');
+if (!C.correo) warn('Sin correo empresarial en site.config.json.');
+if (!config.empresa.nit) warn('Sin NIT: las políticas legales mostrarán "[Por definir]".');
+const sinFoto = productos.filter((p) => !p.imagenes.length).length;
+if (sinFoto) warn(`${sinFoto} producto(s) sin fotografía: se muestra ilustración vectorial.`);
+const sinRef = productos.filter((p) => !p.referencia).length;
+if (sinRef) warn(`${sinRef} producto(s) sin referencia.`);
+console.log(`Listo: ${productos.length} productos, ${categorias.length} categorías, ${sitemap.length} URLs en sitemap. Versión ${ctx.build.v}`);

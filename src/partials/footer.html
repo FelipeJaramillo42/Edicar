@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="/" aria-label="Edicar · Inicio">
+          <span class="brand__mark" aria-hidden="true">E</span>
+          <span class="brand__text"><span class="brand__name">EDICAR</span><span class="brand__sub">Prendas de vestir</span></span>
+        </a>
+        <p class="site-footer__claim">Tu estilo comienza <em>con lo esencial</em>.</p>
+        <p class="site-footer__text">{{empresa.mensajeMarca}}</p>
+        {{{bloques.redesFooter}}}
+      </div>
+
+      <nav class="site-footer__col" aria-label="Navegación del pie de página">
+        <h2 class="site-footer__title">Explora</h2>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/nosotros/">Nosotros</a></li>
+          <li><a href="/catalogo/">Catálogo</a></li>
+          <li><a href="/coleccion-deportiva/">Colección deportiva</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Categorías">
+        <h2 class="site-footer__title">Categorías</h2>
+        <ul>{{{bloques.categoriasFooter}}}</ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Contacto</h2>
+        <ul class="site-footer__contact">
+          <!-- @if hay.whatsapp --><li><a href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} WhatsApp</a></li><!-- @endif -->
+          <!-- @if contacto.telefono --><li><a href="{{contacto.telefonoUrl}}">{{icon:phone}} {{contacto.telefono}}</a></li><!-- @endif -->
+          <!-- @if contacto.correo --><li><a href="{{contacto.correoUrl}}">{{icon:mail}} {{contacto.correo}}</a></li><!-- @endif -->
+          <!-- @if contacto.ciudad --><li><span>{{icon:pin}} {{contacto.ciudad}}, {{contacto.pais}}</span></li><!-- @endif -->
+          <li><a href="/contacto/">{{icon:arrow-right}} Escríbenos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {{build.anios}} {{empresa.razonSocial}}<!-- @if empresa.nit --> · NIT {{empresa.nit}}<!-- @endif --> · Todos los derechos reservados.</p>
+      <ul class="site-footer__legal">
+        <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+        <li><a href="/tratamiento-de-datos/">Tratamiento de datos personales</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="site-footer__wordmark" aria-hidden="true">EDICAR</p>
+</footer>

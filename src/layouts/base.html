@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{sitio.idioma}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <!-- @if page.noindex -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- @else -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- @endif -->
+  <link rel="canonical" href="{{page.canonical}}">
+  <meta name="theme-color" content="#0e0e0e">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="author" content="{{empresa.razonSocial}}">
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Edicar · {{empresa.razonSocial}}">
+  <meta property="og:locale" content="{{sitio.locale}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.canonical}}">
+  <meta property="og:image" content="{{page.ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Edicar · {{empresa.eslogan}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{page.title}}">
+  <meta name="twitter:description" content="{{page.description}}">
+  <meta name="twitter:image" content="{{page.ogImage}}">
+
+  <!-- Íconos -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Rendimiento: fuentes propias precargadas -->
+  <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v={{build.v}}">
+
+  <script type="application/ld+json">{{{page.jsonld}}}</script>
+  <!-- @if hay.ga -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{analitica.googleAnalyticsId}}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{analitica.googleAnalyticsId}}',{anonymize_ip:true});</script>
+  <!-- @endif -->
+</head>
+<body class="{{page.bodyClass}}" data-nav="{{page.nav}}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- @include header.html -->
+
+  <main id="contenido" tabindex="-1">
+{{{page.content}}}
+  </main>
+
+  <!-- @include footer.html -->
+  <!-- @if hay.whatsapp -->
+  <a class="wa-float" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="whatsapp-flotante">
+    {{icon:whatsapp}}<span class="wa-float__label">¿Te ayudamos?</span>
+  </a>
+  <!-- @endif -->
+
+  <script src="/assets/js/config.js?v={{build.v}}" defer></script>
+  <script src="/assets/js/main.js?v={{build.v}}" defer></script>
+</body>
+</html>

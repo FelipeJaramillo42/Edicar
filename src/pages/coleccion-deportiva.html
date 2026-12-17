@@ -1,0 +1,78 @@
+<!--meta {
+  "title": "Ropa deportiva | Camisetas deportivas, sudaderas y conjuntos | Edicar",
+  "description": "Colección deportiva Edicar: camisetas deportivas, sudaderas, conjuntos deportivos, chaquetas y más. Prendas que combinan comodidad, versatilidad y estilo. Muévete con estilo.",
+  "path": "/coleccion-deportiva/",
+  "nav": "deportiva",
+  "breadcrumb": "Colección deportiva",
+  "bodyClass": "page-sport has-dark-hero",
+  "itemList": "deportivos",
+  "priority": "0.9"
+} -->
+<section class="sport-hero" aria-labelledby="sport-hero-title">
+  <div class="sport-hero__bg" aria-hidden="true">
+    <!-- @if imagenes.deportiva -->
+    <img src="{{imagenes.deportiva}}" alt="" fetchpriority="high" decoding="async">
+    <!-- @endif -->
+  </div>
+  <div class="container sport-hero__grid">
+    <div>
+      <nav class="crumbs crumbs--light anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Colección deportiva</span></nav>
+      <p class="eyebrow eyebrow--light anim-in" style="--d:80ms">Colección deportiva</p>
+      <h1 class="display display--xl anim-up" style="--d:160ms">Muévete <em>con estilo</em></h1>
+      <p class="lead lead--light anim-in" style="--d:320ms">Descubre prendas que combinan comodidad, versatilidad y estilo, pensadas para acompañarte en tus actividades y en tu día a día.</p>
+      <div class="hero__actions anim-in" style="--d:440ms">
+        <a class="btn btn--light" href="#prendas-deportivas">Ver prendas {{icon:arrow-right}}</a>
+        <a class="btn btn--ghost-light" href="/contacto/">Solicitar cotización</a>
+      </div>
+    </div>
+    <!-- @if !imagenes.deportiva -->
+    <div class="sport-hero__art" aria-hidden="true">
+      <span class="sport-banner__piece p1 float anim-scale" style="--d:200ms">{{ilus:conjunto:#1f1f1f}}</span>
+      <span class="sport-banner__piece p3 float float--slow anim-scale" style="--d:360ms">{{ilus:deportiva:#e9e1d3}}</span>
+    </div>
+    <!-- @endif -->
+  </div>
+  <p class="sport-banner__word" aria-hidden="true">MOVE</p>
+</section>
+
+<section class="section section--tight" aria-label="Beneficios de la colección deportiva">
+  <div class="container">
+    <ul class="features">
+      <li class="feature reveal"><span class="feature__icon">{{icon:feather}}</span><h2 class="h4">Comodidad</h2><p>Prendas pensadas para acompañar el movimiento durante tus actividades.</p></li>
+      <li class="feature reveal" style="--d:100ms"><span class="feature__icon">{{icon:bolt}}</span><h2 class="h4">Versatilidad</h2><p>Del entrenamiento al día a día, con piezas fáciles de combinar.</p></li>
+      <li class="feature reveal" style="--d:200ms"><span class="feature__icon">{{icon:layers}}</span><h2 class="h4">Estilo</h2><p>Siluetas limpias y colores esenciales para verte bien en movimiento.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--cream" id="prendas-deportivas" aria-labelledby="dep-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <p class="eyebrow">{{stats.deportivos}} prendas</p>
+        <h2 class="h2" id="dep-title">Prendas <em>deportivas</em></h2>
+      </div>
+      <a class="link-arrow" href="/catalogo/">Ver todo el catálogo {{icon:arrow-right}}</a>
+    </header>
+    {{{bloques.deportivos}}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dep-cat-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <p class="eyebrow">Arma tu look</p>
+      <h2 class="h2" id="dep-cat-title">Explora por <em>tipo de prenda</em></h2>
+    </header>
+    <div class="sport-links">
+      <a class="sport-link reveal" href="/catalogo/?categoria=camisetas-deportivas"><span class="sport-link__art">{{ilus:deportiva:#1c1c1c}}</span><span>Camisetas deportivas</span>{{icon:arrow-up-right}}</a>
+      <a class="sport-link reveal" style="--d:80ms" href="/catalogo/?categoria=sudaderas"><span class="sport-link__art">{{ilus:jogger:#3a3a3a}}</span><span>Sudaderas</span>{{icon:arrow-up-right}}</a>
+      <a class="sport-link reveal" style="--d:160ms" href="/catalogo/?categoria=conjuntos-deportivos"><span class="sport-link__art">{{ilus:conjunto-corto:#bfae8f}}</span><span>Conjuntos deportivos</span>{{icon:arrow-up-right}}</a>
+      <a class="sport-link reveal" style="--d:240ms" href="/catalogo/?categoria=buzos-chaquetas"><span class="sport-link__art">{{ilus:chaqueta:#262626}}</span><span>Buzos y chaquetas</span>{{icon:arrow-up-right}}</a>
+    </div>
+  </div>
+</section>
+
+<!-- @include product-dialog.html -->
+
+<!-- @include cta.html -->

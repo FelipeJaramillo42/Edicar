@@ -1,0 +1,37 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Edicar · Inicio">
+      <span class="brand__mark" aria-hidden="true">E</span>
+      <span class="brand__text">
+        <span class="brand__name">EDICAR</span>
+        <span class="brand__sub">Prendas de vestir</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="menu-principal" aria-label="Menú principal" data-nav-panel>
+      <ul class="nav__list">
+        <li><a class="nav__link" data-nav="inicio" href="/">Inicio</a></li>
+        <li><a class="nav__link" data-nav="nosotros" href="/nosotros/">Nosotros</a></li>
+        <li><a class="nav__link" data-nav="catalogo" href="/catalogo/">Catálogo</a></li>
+        <li><a class="nav__link" data-nav="deportiva" href="/coleccion-deportiva/">Colección deportiva</a></li>
+        <li><a class="nav__link" data-nav="contacto" href="/contacto/">Contacto</a></li>
+      </ul>
+      <div class="nav__mobile-extra">
+        <p class="nav__slogan">Tu estilo comienza <em>con lo esencial</em></p>
+        {{{bloques.redes}}}
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="/catalogo/#buscar" aria-label="Buscar productos">{{icon:search}}</a>
+      <!-- @if hay.whatsapp -->
+      <a class="btn btn--sm btn--light site-header__cta" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">Cotizar</a>
+      <!-- @else -->
+      <a class="btn btn--sm btn--light site-header__cta" href="/contacto/">Cotizar</a>
+      <!-- @endif -->
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>

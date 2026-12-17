@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor de catálogo · Edicar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Inter Tight"; src: url("/assets/fonts/inter-tight-var.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --b:#0e0e0e; --l:#e4ded3; --c:#f6f2eb; --g:#6b6862; --s:#d9cdb8; --r:#a3342b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Inter Tight", system-ui, sans-serif; color: var(--b); background: #fbf9f5; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 24px; background: var(--b); color: #fff; }
+  header h1 { font-size: 1rem; margin: 0; letter-spacing: .12em; text-transform: uppercase; }
+  header h1 small { opacity: .6; letter-spacing: 0; text-transform: none; font-weight: 400; margin-left: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn { font: inherit; font-size: .85rem; font-weight: 600; border: 1px solid var(--b); background: var(--b); color: #fff; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+  header button { border-color: #fff; background: #fff; color: var(--b); }
+  header button.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  button.ghost { background: transparent; color: var(--b); border-color: #c9c4ba; }
+  button.danger { background: transparent; color: var(--r); border-color: var(--r); }
+  main { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 60px); }
+  aside { border-right: 1px solid var(--l); padding: 16px; overflow: auto; max-height: calc(100vh - 60px); position: sticky; top: 60px; }
+  aside input { width: 100%; padding: 10px 14px; border: 1px solid #c9c4ba; border-radius: 999px; margin-bottom: 12px; }
+  .item { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; color: var(--b); border: 1px solid transparent; border-radius: 8px; padding: 8px 10px; font-weight: 500; }
+  .item:hover { background: var(--c); }
+  .item.on { background: var(--c); border-color: var(--l); }
+  .item small { display: block; color: var(--g); font-weight: 400; font-size: .75rem; }
+  .item .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+  .item.off { opacity: .45; }
+  section.editor { padding: 28px 36px 80px; max-width: 980px; }
+  .notice { background: var(--c); border: 1px solid var(--l); border-radius: 10px; padding: 14px 18px; font-size: .88rem; color: #3d3d3d; margin-bottom: 24px; }
+  .notice b { color: var(--b); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .full { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .8rem; font-weight: 600; }
+  label span.h { font-weight: 400; color: var(--g); }
+  input, select, textarea { font: inherit; font-weight: 400; font-size: .92rem; padding: 10px 12px; border: 1px solid #c9c4ba; border-radius: 6px; background: #fff; }
+  textarea { min-height: 90px; resize: vertical; }
+  .checks { display: flex; gap: 24px; flex-wrap: wrap; }
+  .checks label { flex-direction: row; align-items: center; font-weight: 500; }
+  .row { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 8px; }
+  .row input[type=color] { padding: 2px; height: 42px; }
+  .preview { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; margin-bottom: 24px; }
+  .preview .pic { aspect-ratio: 4/5; background: #e9e1d3; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+  .preview .pic svg { width: 100%; height: 100%; padding: 12%; }
+  .preview .pic img { width: 100%; height: 100%; object-fit: cover; }
+  h2 { font-size: 1.6rem; letter-spacing: -.02em; margin: 0 0 4px; }
+  h3 { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--g); margin: 28px 0 12px; }
+  .bar { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--l); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--b); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .85rem; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } aside { position: static; max-height: 320px; border-right: 0; border-bottom: 1px solid var(--l); } .grid, .preview { grid-template-columns: 1fr; } section.editor { padding: 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Edicar · Catálogo <small>editor local</small></h1>
+  <div class="actions">
+    <button class="ghost" id="importar">Abrir archivo…</button>
+    <button class="ghost" id="nuevo">+ Nuevo producto</button>
+    <button id="descargar">Descargar catalogo.json</button>
+  </div>
+  <input type="file" id="archivo" accept=".json,application/json" hidden>
+</header>
+<main>
+  <aside>
+    <input type="search" id="filtro" placeholder="Buscar producto…">
+    <div id="lista"></div>
+  </aside>
+  <section class="editor" id="editor"></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="/assets/js/prendas-svg.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'edicar-catalogo-borrador';
+  var data = null, sel = 0;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
+  var slug = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+
+  function load() {
+    var draft = localStorage.getItem(KEY);
+    fetch('/data/catalogo.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (pub) {
+      if (draft && confirm('Hay un borrador guardado en este navegador con cambios sin descargar. ¿Deseas continuar con el borrador?\n\n(Cancelar = cargar el catálogo publicado)')) data = JSON.parse(draft);
+      else data = pub;
+      render();
+    }).catch(function () {
+      data = draft ? JSON.parse(draft) : { moneda: 'COP', categorias: [], productos: [] };
+      render(); toast('No se pudo cargar el catálogo publicado.');
+    });
+  }
+
+  function render() { renderList(); renderEditor(); }
+
+  function renderList() {
+    var q = slug($('#filtro').value);
+    $('#lista').innerHTML = data.productos.map(function (p, i) {
+      if (q && slug(p.nombre + ' ' + p.referencia).indexOf(q) < 0) return '';
+      var cat = (data.categorias.find(function (c) { return c.slug === p.categoria; }) || {}).nombre || 'Sin categoría';
+      return '<button class="item' + (i === sel ? ' on' : '') + (p.activo === false ? ' off' : '') + '" data-i="' + i + '"><span class="dot" style="background:' + esc(p.tono || '#ccc') + '"></span><span>' + esc(p.nombre || '(sin nombre)') + '<small>' + esc(cat) + (p.referencia ? ' · Ref. ' + esc(p.referencia) : '') + '</small></span></button>';
+    }).join('') || '<p style="color:#6b6862">Sin productos.</p>';
+  }
+
+  function renderEditor() {
+    var p = data.productos[sel];
+    if (!p) { $('#editor').innerHTML = '<p>Selecciona o crea un producto.</p>'; return; }
+    var cats = data.categorias.map(function (c) { return '<option value="' + esc(c.slug) + '"' + (c.slug === p.categoria ? ' selected' : '') + '>' + esc(c.nombre) + '</option>'; }).join('');
+    var ilus = EdicarPrendas.tipos.map(function (t) { return '<option' + (t === p.ilustracion ? ' selected' : '') + '>' + t + '</option>'; }).join('');
+    var colores = (p.colores || []).map(function (c, i) {
+      c = typeof c === 'string' ? { nombre: c, hex: '#cccccc' } : c;
+      return '<div class="row"><input data-color-n="' + i + '" value="' + esc(c.nombre) + '" placeholder="Nombre del color"><input type="color" data-color-h="' + i + '" value="' + esc(c.hex || '#cccccc') + '"><button class="ghost" data-color-del="' + i + '">Quitar</button></div>';
+    }).join('');
+    var pic = (p.imagenes && p.imagenes[0]) ? '<img src="' + esc(p.imagenes[0]) + '" alt="">' : EdicarPrendas.svg(p.ilustracion, p.tono, '');
+    $('#editor').innerHTML =
+      '<div class="notice"><b>Cómo publicar los cambios:</b> edita los productos, pulsa <b>Descargar catalogo.json</b> y reemplaza el archivo <code>src/data/catalogo.json</code> del proyecto. Al publicar (Netlify lo hace automáticamente) el sitio se actualiza. Los cambios se guardan como borrador en este navegador mientras tanto.</div>' +
+      '<div class="preview"><div class="pic">' + pic + '</div><div><h2>' + esc(p.nombre || 'Nuevo producto') + '</h2><p style="color:#6b6862;margin:0">Id: <code>' + esc(p.id) + '</code> · aparece en la URL <code>/catalogo/#' + esc(p.id) + '</code></p></div></div>' +
+      '<div class="grid">' +
+        '<label class="full">Nombre del producto<input data-f="nombre" value="' + esc(p.nombre) + '"></label>' +
+        '<label>Categoría<select data-f="categoria">' + cats + '</select></label>' +
+        '<label>Referencia <span class="h">Código oficial del producto</span><input data-f="referencia" value="' + esc(p.referencia) + '"></label>' +
+        '<label class="full">Descripción<textarea data-f="descripcion">' + esc(p.descripcion) + '</textarea></label>' +
+        '<label>Precio (opcional) <span class="h">Solo números, sin puntos. Vacío = «Precio a consultar»</span><input data-f="precio" type="number" min="0" step="1" value="' + (p.precio == null ? '' : p.precio) + '"></label>' +
+        '<label>Tallas <span class="h">Separadas por coma. Ej.: S, M, L, XL</span><input data-f="tallas" value="' + esc((p.tallas || []).join(', ')) + '"></label>' +
+        '<label class="full">Imágenes <span class="h">Una ruta por línea, ej.: /assets/img/productos/polo-negra-1.webp (guárdelas en src/assets/img/productos/)</span><textarea data-f="imagenes" style="min-height:70px">' + esc((p.imagenes || []).join('\n')) + '</textarea></label>' +
+        '<label>Ilustración de respaldo <span class="h">Se muestra si no hay imagen</span><select data-f="ilustracion">' + ilus + '</select></label>' +
+        '<label>Tono de la ilustración<input data-f="tono" type="color" value="' + esc(p.tono || '#1c1c1c') + '"></label>' +
+      '</div>' +
+      '<h3>Colores disponibles</h3>' + colores + '<button class="ghost" id="addColor">+ Agregar color</button>' +
+      '<h3>Visibilidad</h3><div class="checks">' +
+        '<label><input type="checkbox" data-f="activo"' + (p.activo !== false ? ' checked' : '') + '> Publicado</label>' +
+        '<label><input type="checkbox" data-f="destacado"' + (p.destacado ? ' checked' : '') + '> Destacado en el inicio</label>' +
+        '<label><input type="checkbox" data-f="deportivo"' + (p.deportivo ? ' checked' : '') + '> Aparece en Colección deportiva</label>' +
+      '</div>' +
+      '<div class="bar"><div class="actions"><button class="ghost" id="subir">↑ Subir</button><button class="ghost" id="bajar">↓ Bajar</button><button class="ghost" id="duplicar">Duplicar</button></div><button class="danger" id="eliminar">Eliminar producto</button></div>';
+  }
+
+  document.addEventListener('input', function (e) {
+    var p = data.productos[sel]; if (!p) return;
+    var f = e.target.getAttribute('data-f');
+    if (f) {
+      var v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      if (f === 'precio') v = v === '' ? null : Number(v);
+      if (f === 'tallas') v = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (f === 'imagenes') v = v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      p[f] = v;
+      if (f === 'nombre' && p._nuevo) p.id = slug(v) || p.id;
+      save(); renderList();
+      if (['ilustracion', 'tono', 'imagenes', 'nombre'].indexOf(f) > -1) { var a = document.activeElement, pos = a.selectionStart; renderEditor(); var n = document.querySelector('[data-f="' + f + '"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }
+    }
+    var cn = e.target.getAttribute('data-color-n'), ch = e.target.getAttribute('data-color-h');
+    if (cn != null) { p.colores[cn] = normColor(p.colores[cn]); p.colores[cn].nombre = e.target.value; save(); }
+    if (ch != null) { p.colores[ch] = normColor(p.colores[ch]); p.colores[ch].hex = e.target.value; save(); }
+  });
+  document.addEventListener('change', function (e) { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  function normColor(c) { return typeof c === 'string' ? { nombre: c, hex: '#cccccc' } : c; }
+
+  document.addEventListener('click', function (e) {
+    var it = e.target.closest('.item');
+    if (it) { sel = +it.getAttribute('data-i'); render(); return; }
+    var p = data.productos[sel];
+    var id = e.target.id;
+    if (id === 'addColor') { p.colores = p.colores || []; p.colores.push({ nombre: '', hex: '#cccccc' }); save(); renderEditor(); }
+    var del = e.target.getAttribute('data-color-del');
+    if (del != null) { p.colores.splice(+del, 1); save(); renderEditor(); }
+    if (id === 'eliminar' && confirm('¿Eliminar «' + p.nombre + '»? (Para ocultarlo sin borrarlo, desmarca «Publicado»)')) { data.productos.splice(sel, 1); sel = Math.max(0, sel - 1); save(); render(); toast('Producto eliminado'); }
+    if (id === 'duplicar') { var c = JSON.parse(JSON.stringify(p)); c.id = p.id + '-copia-' + Date.now().toString(36).slice(-3); c.nombre += ' (copia)'; data.productos.splice(sel + 1, 0, c); sel++; save(); render(); }
+    if (id === 'subir' && sel > 0) { data.productos.splice(sel - 1, 0, data.productos.splice(sel, 1)[0]); sel--; save(); render(); }
+    if (id === 'bajar' && sel < data.productos.length - 1) { data.productos.splice(sel + 1, 0, data.productos.splice(sel, 1)[0]); sel++; save(); render(); }
+  });
+
+  $('#filtro').addEventListener('input', renderList);
+  $('#nuevo').addEventListener('click', function () {
+    data.productos.unshift({ id: 'producto-' + Date.now().toString(36), _nuevo: true, nombre: '', categoria: (data.categorias[0] || {}).slug || '', descripcion: '', referencia: '', colores: [], tallas: [], precio: null, imagenes: [], ilustracion: 'camiseta', tono: '#1c1c1c', destacado: false, deportivo: false, activo: true });
+    sel = 0; save(); render(); var n = document.querySelector('[data-f="nombre"]'); if (n) n.focus();
+  });
+  $('#descargar').addEventListener('click', function () {
+    var ids = {}, dup = null, sinNombre = null;
+    data.productos.forEach(function (p) { delete p._nuevo; if (ids[p.id]) dup = p.id; ids[p.id] = 1; if (!p.nombre) sinNombre = p.id; });
+    if (dup) return alert('Hay dos productos con el mismo id: ' + dup);
+    if (sinNombre) return alert('Hay un producto sin nombre (' + sinNombre + ').');
+    var blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'catalogo.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    save(); toast('Archivo descargado. Reemplaza src/data/catalogo.json');
+  });
+  $('#importar').addEventListener('click', function () { $('#archivo').click(); });
+  $('#archivo').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (t) { var d = JSON.parse(t); if (!d.productos) throw new Error(); data = d; sel = 0; save(); render(); toast('Catálogo cargado'); })
+      .catch(function () { alert('El archivo no es un catálogo válido.'); });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

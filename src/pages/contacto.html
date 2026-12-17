@@ -1,0 +1,110 @@
+<!--meta {
+  "title": "Contacto | Pedidos y cotizaciones de prendas de vestir | Edicar",
+  "description": "Contáctanos para pedidos y cotizaciones de camisetas lisas, polos, ropa deportiva y sudaderas. Escríbenos por WhatsApp, correo o mediante nuestro formulario.",
+  "path": "/contacto/",
+  "nav": "contacto",
+  "breadcrumb": "Contacto",
+  "bodyClass": "page-contact",
+  "priority": "0.8"
+} -->
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <nav class="crumbs anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Contacto</span></nav>
+    <p class="eyebrow anim-in" style="--d:80ms">Contacto</p>
+    <h1 class="display anim-up" style="--d:160ms">Estamos aquí <em>para ayudarte</em></h1>
+    <p class="page-hero__lead anim-in" style="--d:300ms">¿Buscas una prenda o necesitas información sobre nuestros productos? Nuestro equipo está disponible para atender tus consultas.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container contact">
+    <div class="contact__form-wrap reveal">
+      <form class="form" name="contacto" method="POST"
+        <!-- @if hay.formEndpoint -->action="{{formulario.endpoint}}"<!-- @else -->action="/gracias/" data-netlify="true" netlify-honeypot="empresa_web"<!-- @endif -->
+        novalidate data-contact-form>
+        <input type="hidden" name="form-name" value="contacto">
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde edicarsas.com">
+        <p class="hp" aria-hidden="true"><label>No llenar este campo <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
+
+        <h2 class="h3">Envíanos un mensaje</h2>
+        <p class="form__hint">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+
+        <div class="form__grid">
+          <div class="field field--full">
+            <label for="f-nombre">Nombre completo <span aria-hidden="true">*</span></label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
+            <p class="field__error" id="e-nombre"></p>
+          </div>
+          <div class="field">
+            <label for="f-correo">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="160">
+            <p class="field__error" id="e-correo"></p>
+          </div>
+          <div class="field">
+            <label for="f-telefono">Teléfono <span aria-hidden="true">*</span></label>
+            <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel">
+            <p class="field__error" id="e-telefono"></p>
+          </div>
+          <div class="field field--full">
+            <label for="f-empresa">Empresa <span class="field__opt">(opcional)</span></label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="160">
+          </div>
+          <div class="field field--full">
+            <label for="f-mensaje">Mensaje <span aria-hidden="true">*</span></label>
+            <textarea id="f-mensaje" name="mensaje" rows="5" required maxlength="3000" placeholder="Cuéntanos qué prendas te interesan, referencias, colores, tallas y cantidades aproximadas."></textarea>
+            <p class="field__error" id="e-mensaje"></p>
+          </div>
+          <div class="field field--full field--check">
+            <input id="f-acepto" name="autorizacion_datos" type="checkbox" value="Acepto" required>
+            <label for="f-acepto">Autorizo el tratamiento de mis datos personales de acuerdo con la <a href="/tratamiento-de-datos/" target="_blank">Política de tratamiento de datos personales</a> y la <a href="/politica-de-privacidad/" target="_blank">Política de privacidad</a>. <span aria-hidden="true">*</span></label>
+            <p class="field__error" id="e-acepto"></p>
+          </div>
+        </div>
+
+        <div class="form__footer">
+          <button class="btn btn--dark btn--block-sm" type="submit" data-submit>
+            <span class="btn__label">Enviar mensaje</span> {{icon:arrow-right}}
+          </button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </form>
+
+      <div class="form-success" data-success hidden tabindex="-1">
+        <span class="form-success__icon">{{icon:check}}</span>
+        <h2 class="h3">¡Gracias por escribirnos!</h2>
+        <p>Recibimos tu mensaje. Nuestro equipo se pondrá en contacto contigo lo antes posible.</p>
+        <a class="btn btn--outline" href="/catalogo/">Seguir explorando</a>
+      </div>
+    </div>
+
+    <aside class="contact__aside reveal" style="--d:120ms" aria-label="Canales de atención">
+      <!-- @if hay.whatsapp -->
+      <div class="wa-card">
+        <span class="wa-card__icon">{{icon:whatsapp}}</span>
+        <h2 class="h4">¿Prefieres WhatsApp?</h2>
+        <p>Escríbenos y recibe atención personalizada de nuestro equipo.</p>
+        <a class="btn btn--wa" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" data-track="whatsapp-contacto">{{icon:whatsapp}} Abrir WhatsApp</a>
+      </div>
+      <!-- @endif -->
+
+      <!-- @if hay.canales -->
+      <div class="contact__block">
+        <h2 class="h4">Canales de atención</h2>
+        {{{bloques.canales}}}
+      </div>
+      <!-- @else -->
+      <div class="contact__block">
+        <h2 class="h4">Canales de atención</h2>
+        <p>Déjanos tu mensaje en el formulario y te responderemos por el medio que nos indiques.</p>
+      </div>
+      <!-- @endif -->
+
+      <!-- @if hay.redes -->
+      <div class="contact__block">
+        <h2 class="h4">Síguenos</h2>
+        {{{bloques.redes}}}
+      </div>
+      <!-- @endif -->
+    </aside>
+  </div>
+</section>

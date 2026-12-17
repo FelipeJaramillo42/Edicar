@@ -1,0 +1,15 @@
+{
+  "name": "edicar-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web corporativo y catálogo de PRENDAS DE VESTIR EDICAR S.A.S. — www.edicarsas.com",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/serve.js",
+    "serve": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

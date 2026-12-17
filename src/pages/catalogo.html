@@ -1,0 +1,85 @@
+<!--meta {
+  "title": "Catálogo de prendas | Camisetas lisas, polos, sudaderas y ropa deportiva | Edicar",
+  "description": "Catálogo de Edicar: camisetas básicas lisas, camisetas tipo polo, camisetas deportivas, sudaderas, conjuntos deportivos, buzos y chaquetas. Busca, filtra y consulta por WhatsApp.",
+  "path": "/catalogo/",
+  "nav": "catalogo",
+  "breadcrumb": "Catálogo",
+  "bodyClass": "page-catalog",
+  "itemList": "todos",
+  "priority": "0.9",
+  "changefreq": "weekly"
+} -->
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <nav class="crumbs anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Catálogo</span></nav>
+    <div class="page-hero__row">
+      <div>
+        <p class="eyebrow anim-in" style="--d:80ms">Catálogo de productos</p>
+        <h1 class="display anim-up" style="--d:160ms">Prendas <em>esenciales</em></h1>
+      </div>
+      <p class="page-hero__lead anim-in" style="--d:300ms">Camisetas lisas y básicas, polos, ropa deportiva, sudaderas, conjuntos, buzos y chaquetas. Encuentra tu prenda y consúltanos disponibilidad de colores y tallas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" aria-label="Catálogo de productos" data-catalog>
+  <div class="catalog__bar" data-catalog-bar>
+    <div class="container">
+      <div class="catalog__tools">
+        <label class="search" for="buscar">
+          <span class="sr-only">Buscar productos</span>
+          {{icon:search}}
+          <input id="buscar" type="search" name="q" placeholder="Buscar por nombre, referencia, color o talla…" autocomplete="off" enterkeyhint="search" data-search>
+          <button class="search__clear" type="button" aria-label="Limpiar búsqueda" data-search-clear hidden>{{icon:close}}</button>
+        </label>
+        <div class="catalog__selects">
+          <!-- @if filtros.hayColores -->
+          <label class="select"><span class="sr-only">Color</span>
+            <select data-filter="color"><option value="">Todos los colores</option>{{{filtros.colores}}}</select>
+          </label>
+          <!-- @endif -->
+          <!-- @if filtros.hayTallas -->
+          <label class="select"><span class="sr-only">Talla</span>
+            <select data-filter="talla"><option value="">Todas las tallas</option>{{{filtros.tallas}}}</select>
+          </label>
+          <!-- @endif -->
+          <label class="select"><span class="sr-only">Ordenar</span>
+            <select data-sort>
+              <option value="">Orden: destacados</option>
+              <option value="az">Nombre: A–Z</option>
+              <option value="za">Nombre: Z–A</option>
+              <!-- @if filtros.hayPrecios -->
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+              <!-- @endif -->
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por categoría" data-chips>
+        {{{bloques.chips}}}
+      </div>
+    </div>
+  </div>
+
+  <div class="container catalog__body">
+    <div class="catalog__status">
+      <p aria-live="polite" data-count>{{stats.productos}} productos</p>
+      <button class="link-btn" type="button" data-reset hidden>Limpiar filtros</button>
+    </div>
+    {{{bloques.catalogo}}}
+    <div class="empty-state" data-empty hidden>
+      <span class="empty-state__icon">{{icon:search}}</span>
+      <h2 class="h3">No encontramos prendas con esos criterios</h2>
+      <p>Prueba con otra búsqueda o escríbenos: con gusto te ayudamos a encontrar lo que necesitas.</p>
+      <div class="empty-state__actions">
+        <button class="btn btn--dark" type="button" data-reset>Ver todo el catálogo</button>
+        <a class="btn btn--outline" href="/contacto/">Contactar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- @include product-dialog.html -->
+
+<!-- @include cta.html -->

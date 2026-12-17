@@ -1,0 +1,23 @@
+<dialog class="pdialog" aria-labelledby="pd-title" data-product-dialog>
+  <div class="pdialog__inner">
+    <button class="pdialog__close icon-btn" type="button" aria-label="Cerrar" data-close>{{icon:close}}</button>
+    <div class="pdialog__media" data-pd-media></div>
+    <div class="pdialog__info">
+      <p class="eyebrow" data-pd-cat></p>
+      <h2 class="h3" id="pd-title" data-pd-title></h2>
+      <p class="pdialog__ref" data-pd-ref></p>
+      <p class="pdialog__desc" data-pd-desc></p>
+      <dl class="pdialog__specs">
+        <div><dt>Colores disponibles</dt><dd data-pd-colors></dd></div>
+        <div><dt>Tallas disponibles</dt><dd data-pd-sizes></dd></div>
+        <div><dt>Precio</dt><dd data-pd-price></dd></div>
+      </dl>
+      <div class="pdialog__actions">
+        <a class="btn" href="#" data-pd-wa>Consultar</a>
+        <a class="btn btn--outline" href="/contacto/" data-pd-quote>Solicitar cotización</a>
+      </div>
+      <p class="pdialog__note">{{icon:info}} La disponibilidad de colores y tallas puede variar. Confírmala con nuestro equipo.</p>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="catalogo-data">{{{bloques.datosCatalogo}}}</script>

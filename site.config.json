@@ -1,0 +1,63 @@
+{
+  "_instrucciones": "Edite este archivo con los datos oficiales de la empresa y ejecute `npm run build`. Los campos vacíos se ocultan automáticamente en el sitio o se muestran como 'Por definir' en los documentos legales. No incluya datos que no estén confirmados.",
+
+  "empresa": {
+    "razonSocial": "PRENDAS DE VESTIR EDICAR S.A.S.",
+    "nombreComercial": "Edicar",
+    "nit": "",
+    "eslogan": "Tu estilo comienza con lo esencial",
+    "mensajeMarca": "Prendas que combinan comodidad, calidad y estilo para acompañarte en cada momento."
+  },
+
+  "sitio": {
+    "dominio": "https://www.edicarsas.com",
+    "idioma": "es-CO",
+    "locale": "es_CO",
+    "anioInicioCopyright": 2026
+  },
+
+  "contacto": {
+    "_whatsapp": "Número en formato internacional SIN '+', espacios ni guiones. Ejemplo para Colombia: 573001234567",
+    "whatsapp": "",
+    "mensajeWhatsappGeneral": "Hola Edicar, quiero recibir información sobre sus prendas.",
+    "telefono": "",
+    "correo": "",
+    "correoDatosPersonales": "",
+    "direccion": "",
+    "ciudad": "",
+    "departamento": "",
+    "pais": "Colombia",
+    "horario": ""
+  },
+
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "youtube": ""
+  },
+
+  "formulario": {
+    "_proveedor": "'netlify' (recomendado si publica en Netlify, no requiere configuración) o 'endpoint' (Formspree, Getform, Basin, etc.: pegue la URL en 'endpoint').",
+    "proveedor": "netlify",
+    "endpoint": ""
+  },
+
+  "imagenes": {
+    "_info": "Fotografías opcionales de ambientación (rutas dentro de src/assets/img/). Vacío = se usa la composición gráfica de la marca. Recomendado: WebP o JPG optimizado, máx. 1600 px de ancho y < 300 KB.",
+    "hero": "",
+    "nosotros": "",
+    "deportiva": ""
+  },
+
+  "analitica": {
+    "_googleAnalyticsId": "Opcional. Ejemplo: G-XXXXXXXXXX. Vacío = sin analítica.",
+    "googleAnalyticsId": ""
+  },
+
+  "legal": {
+    "_fechaActualizacion": "Fecha de entrada en vigencia de las políticas (AAAA-MM-DD).",
+    "fechaActualizacion": "2026-12-17"
+  }
+}

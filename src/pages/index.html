@@ -1,0 +1,144 @@
+<!--meta {
+  "title": "Edicar | Prendas de vestir lisas, básicas y deportivas",
+  "description": "PRENDAS DE VESTIR EDICAR S.A.S.: comercialización de camisetas lisas y básicas, camisetas tipo polo, ropa deportiva, sudaderas, conjuntos, buzos y chaquetas. Explora el catálogo y cotiza.",
+  "path": "/",
+  "nav": "inicio",
+  "bodyClass": "page-home has-dark-hero",
+  "priority": "1.0",
+  "changefreq": "weekly"
+} -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <!-- @if imagenes.hero -->
+    <img src="{{imagenes.hero}}" alt="" fetchpriority="high" decoding="async">
+    <!-- @endif -->
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light anim-in" style="--d:80ms">Prendas lisas · básicas · deportivas</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line anim-up" style="--d:160ms">Tu estilo</span>
+        <span class="line anim-up" style="--d:260ms">comienza</span>
+        <span class="line line--serif anim-up" style="--d:360ms">con lo esencial</span>
+      </h1>
+      <p class="hero__lead anim-in" style="--d:560ms">Descubre nuestra colección de prendas básicas y deportivas. Encuentra comodidad, versatilidad y estilo en cada prenda.</p>
+      <div class="hero__actions anim-in" style="--d:680ms">
+        <a class="btn btn--light" href="/catalogo/">Explorar catálogo {{icon:arrow-right}}</a>
+        <a class="btn btn--ghost-light" href="/nosotros/">Conocer Edicar</a>
+      </div>
+    </div>
+
+    <!-- @if !imagenes.hero -->
+    <div class="hero__visual" aria-hidden="true">
+      <figure class="hv hv--main anim-scale" style="--d:200ms"><span class="hv__art float">{{ilus:camiseta:#151515}}</span><figcaption>Básicos</figcaption></figure>
+      <figure class="hv hv--top anim-scale" style="--d:380ms"><span class="hv__art float float--slow">{{ilus:polo:#f4f1ea}}</span><figcaption>Polo</figcaption></figure>
+      <figure class="hv hv--bottom anim-scale" style="--d:520ms"><span class="hv__art float float--late">{{ilus:buzo:#2f2f2f}}</span><figcaption>Deportiva</figcaption></figure>
+      <span class="hero__badge"><span>Esenciales</span> que se adaptan a ti</span>
+    </div>
+    <!-- @endif -->
+  </div>
+  <a class="hero__scroll" href="#destacados" aria-label="Ver productos destacados"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Camisetas básicas lisas</span><i>✦</i><span>Camisetas tipo polo</span><i>✦</i><span>Camisetas deportivas</span><i>✦</i><span>Sudaderas</span><i>✦</i><span>Conjuntos deportivos</span><i>✦</i><span>Buzos y chaquetas</span><i>✦</i>
+    <span>Camisetas básicas lisas</span><i>✦</i><span>Camisetas tipo polo</span><i>✦</i><span>Camisetas deportivas</span><i>✦</i><span>Sudaderas</span><i>✦</i><span>Conjuntos deportivos</span><i>✦</i><span>Buzos y chaquetas</span><i>✦</i>
+  </div>
+</div>
+
+<section class="section" id="destacados" aria-labelledby="destacados-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <p class="eyebrow">Selección destacada</p>
+        <h2 class="h2" id="destacados-title">Básicos que <em>nunca fallan</em></h2>
+      </div>
+      <a class="link-arrow" href="/catalogo/">Ver catálogo completo {{icon:arrow-right}}</a>
+    </header>
+    {{{bloques.destacados}}}
+  </div>
+</section>
+
+<section class="section section--cream" aria-labelledby="intro-title">
+  <div class="container split">
+    <div class="split__media reveal">
+      <!-- @if imagenes.nosotros -->
+      <img class="split__img" src="{{imagenes.nosotros}}" alt="Prendas de vestir Edicar" loading="lazy" decoding="async" width="900" height="1100">
+      <!-- @else -->
+      <div class="stack-art" aria-hidden="true">
+        <span class="stack-art__item s1">{{ilus:camiseta:#e9e1d3}}</span>
+        <span class="stack-art__item s2">{{ilus:polo:#1a1a1a}}</span>
+        <span class="stack-art__item s3">{{ilus:manga-larga:#5a5a5a}}</span>
+        <span class="stack-art__label">Edicar<br><em>esenciales</em></span>
+      </div>
+      <!-- @endif -->
+    </div>
+    <div class="split__copy">
+      <p class="eyebrow reveal">Somos Edicar</p>
+      <h2 class="h2 reveal" id="intro-title">Prendas que combinan <em>comodidad, calidad y estilo</em> para acompañarte en cada momento.</h2>
+      <p class="lead reveal">PRENDAS DE VESTIR EDICAR S.A.S. es una empresa dedicada a la comercialización de prendas de vestir lisas, básicas y deportivas, con un portafolio versátil y funcional pensado para las necesidades de nuestros clientes.</p>
+      <ul class="pillars reveal">
+        <li><span class="pillars__icon">{{icon:feather}}</span><strong>Comodidad</strong><span>Prendas para usar todos los días.</span></li>
+        <li><span class="pillars__icon">{{icon:calidad}}</span><strong>Calidad</strong><span>Productos que responden a tus expectativas.</span></li>
+        <li><span class="pillars__icon">{{icon:layers}}</span><strong>Estilo</strong><span>Básicos fáciles de combinar.</span></li>
+      </ul>
+      <a class="btn btn--dark reveal" href="/nosotros/">Conocer Edicar {{icon:arrow-right}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="categorias-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <p class="eyebrow">Catálogo</p>
+        <h2 class="h2" id="categorias-title">Explora por <em>categoría</em></h2>
+      </div>
+      <p class="section-head__aside">{{stats.categorias}} categorías pensadas para el día a día, el trabajo y el deporte.</p>
+    </header>
+    {{{bloques.categorias}}}
+  </div>
+</section>
+
+<section class="sport-banner" aria-labelledby="sport-title">
+  <div class="sport-banner__bg" aria-hidden="true">
+    <!-- @if imagenes.deportiva -->
+    <img src="{{imagenes.deportiva}}" alt="" loading="lazy" decoding="async">
+    <!-- @endif -->
+  </div>
+  <div class="container sport-banner__grid">
+    <div class="sport-banner__copy">
+      <p class="eyebrow eyebrow--light reveal">Colección deportiva</p>
+      <h2 class="display reveal" id="sport-title">Muévete <em>con estilo</em></h2>
+      <p class="lead lead--light reveal">Descubre prendas que combinan comodidad, versatilidad y estilo, pensadas para acompañarte en tus actividades y en tu día a día.</p>
+      <a class="btn btn--light reveal" href="/coleccion-deportiva/">Ver colección deportiva {{icon:arrow-right}}</a>
+    </div>
+    <!-- @if !imagenes.deportiva -->
+    <div class="sport-banner__art reveal" aria-hidden="true">
+      <span class="sport-banner__piece p1 float">{{ilus:chaqueta:#262626}}</span>
+      <span class="sport-banner__piece p2 float float--slow">{{ilus:jogger:#3a3a3a}}</span>
+      <span class="sport-banner__piece p3 float float--late">{{ilus:deportiva:#d9cdb8}}</span>
+    </div>
+    <!-- @endif -->
+  </div>
+  <p class="sport-banner__word" aria-hidden="true">MOVE</p>
+</section>
+
+<section class="section" aria-labelledby="pasos-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <p class="eyebrow">Así de fácil</p>
+      <h2 class="h2" id="pasos-title">Del catálogo a tu pedido <em>en tres pasos</em></h2>
+    </header>
+    <ol class="steps">
+      <li class="step reveal" style="--d:0ms"><span class="step__n">01</span><h3>Explora</h3><p>Recorre el catálogo por categorías, usa el buscador y filtra hasta encontrar la prenda que buscas.</p></li>
+      <li class="step reveal" style="--d:100ms"><span class="step__n">02</span><h3>Consulta</h3><p>Escríbenos por WhatsApp o mediante el formulario indicando la referencia, los colores y las tallas que te interesan.</p></li>
+      <li class="step reveal" style="--d:200ms"><span class="step__n">03</span><h3>Recibe asesoría</h3><p>Nuestro equipo te brinda atención personalizada y te acompaña para concretar tu pedido o cotización.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- @include product-dialog.html -->
+
+<!-- @include cta.html -->
