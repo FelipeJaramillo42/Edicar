@@ -157,3 +157,10 @@ Cada vez que se suba un cambio al repositorio (por ejemplo, un `catalogo.json` n
 - Sin librerías externas; fuentes alojadas localmente y precargadas; imágenes diferidas (`loading="lazy"`).
 - CSS/JS versionados para caché de larga duración (`netlify.toml`).
 - Diseño responsive, navegación por teclado, textos alternativos, contraste alto y respeto por «reducir movimiento».
+
+## Seguridad
+
+- `netlify.toml` define HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
+- El build genera `dist/_headers` con la **Content-Security-Policy** (solo scripts propios; los scripts en línea se permiten por hash, calculado en cada build). Si activa Google Analytics o un `formulario.endpoint`, sus dominios se agregan solos.
+- No agregue scripts de terceros (chats, píxeles) sin añadir su dominio a la CSP en `scripts/build.js`.
+- `/admin/` no guarda nada en el servidor: solo descarga un `catalogo.json` que luego se sube a GitHub.

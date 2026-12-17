@@ -426,6 +426,7 @@ fs.writeFileSync(path.join(DIST, 'assets/js/config.js'), 'window.EDICAR_CONFIG='
 const layout = fs.readFileSync(path.join(SRC, 'layouts/base.html'), 'utf8');
 const pagesDir = path.join(SRC, 'pages');
 const sitemap = [];
+const inlineHashes = new Set();
 for (const rel of walk(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
   const raw = fs.readFileSync(path.join(pagesDir, rel), 'utf8');
   const mm = /^<!--meta\s+([\s\S]*?)-->\s*/.exec(raw);
@@ -444,6 +445,9 @@ for (const rel of walk(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
   const dest = path.join(DIST, out);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html.replace(/\n\s*\n\s*\n+/g, '\n\n'));
+  for (const m of html.matchAll(/<script(?![^>]*\ssrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)) {
+    inlineHashes.add("'sha256-" + require('crypto').createHash('sha256').update(m[1]).digest('base64') + "'");
+  }
   if (!page.noindex) sitemap.push({ loc: page.canonical, priority: page.priority || '0.7', changefreq: page.changefreq || 'monthly' });
   console.log('  ✓ ' + (page.path.padEnd(32)) + '→ dist/' + out);
 }
@@ -453,6 +457,28 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${ctx.build.fecha}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') +
   '\n</urlset>\n');
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /gracias/\n\nSitemap: ${dominio}/sitemap.xml\n`);
+
+// Política de seguridad de contenido (CSP) → dist/_headers
+{
+  const ga = config.analitica && config.analitica.googleAnalyticsId;
+  let formOrigen = '';
+  try { if (config.formulario.proveedor === 'endpoint' && config.formulario.endpoint) formOrigen = new URL(config.formulario.endpoint).origin; } catch (e) { warn('formulario.endpoint no es una URL válida.'); }
+  const gaHosts = ga ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self' " + [...inlineHashes].join(' ') + (ga ? ' https://www.googletagmanager.com' : ''),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:" + gaHosts,
+    "font-src 'self' data:",
+    "connect-src 'self'" + gaHosts + (formOrigen ? ' ' + formOrigen : ''),
+    "form-action 'self'" + (formOrigen ? ' ' + formOrigen : ''),
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    'upgrade-insecure-requests'
+  ].join('; ');
+  fs.writeFileSync(path.join(DIST, '_headers'), `/*\n  Content-Security-Policy: ${csp}\n  Cross-Origin-Opener-Policy: same-origin\n`);
+}
 
 // Avisos útiles para el administrador
 if (!waNumero) warn('Sin número de WhatsApp en site.config.json: los botones "Consultar" llevarán al formulario de contacto.');
