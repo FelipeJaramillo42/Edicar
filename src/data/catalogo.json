@@ -1,29 +1,52 @@
 {
-  "_instrucciones": "Catálogo de productos de Edicar. Puede editarlo aquí directamente o con el editor visual en /admin/ (descarga un archivo nuevo que reemplaza a este). IMPORTANTE: los productos incluidos son FICHAS DE MUESTRA por categoría: reemplace nombre, descripción, referencia, colores, tallas, precio e imágenes con la información oficial. Campos vacíos = el sitio muestra 'Consultar'.",
-
+  "_instrucciones": "Catálogo de productos de Edicar. Puede editarlo aquí directamente o con el editor visual en /admin/ (descarga un archivo nuevo que reemplaza a este). Campos vacíos = el sitio muestra 'Consultar'. 'enfoque' controla qué parte de la foto se ve en la tarjeta (posición horizontal y vertical, ej. '50% 70%'). Las categorías sin productos se ocultan automáticamente.",
   "moneda": "COP",
-
   "categorias": [
-    { "slug": "camisetas-basicas", "nombre": "Camisetas básicas lisas", "descripcion": "Prendas esenciales y versátiles para todos los días." },
-    { "slug": "camisetas-polo", "nombre": "Camisetas tipo polo", "descripcion": "Un clásico con cuello y botones para un estilo más pulido." },
-    { "slug": "camisetas-deportivas", "nombre": "Camisetas deportivas", "descripcion": "Diseñadas para acompañar el movimiento." },
-    { "slug": "sudaderas", "nombre": "Sudaderas", "descripcion": "Comodidad para entrenar, descansar o salir." },
-    { "slug": "conjuntos-deportivos", "nombre": "Conjuntos deportivos", "descripcion": "Combinaciones completas, listas para usar." },
-    { "slug": "buzos-chaquetas", "nombre": "Buzos y chaquetas", "descripcion": "Capas esenciales para cada temporada." },
-    { "slug": "otras-prendas", "nombre": "Otras prendas de vestir", "descripcion": "Más opciones para completar tu guardarropa." }
+    {
+      "slug": "camisetas-basicas",
+      "nombre": "Camisetas básicas lisas",
+      "descripcion": "Prendas esenciales y versátiles para todos los días."
+    },
+    {
+      "slug": "camisetas-deportivas",
+      "nombre": "Camisetas deportivas",
+      "descripcion": "Diseñadas para acompañar el movimiento."
+    },
+    {
+      "slug": "sudaderas",
+      "nombre": "Sudaderas",
+      "descripcion": "Comodidad para entrenar, descansar o salir."
+    },
+    {
+      "slug": "conjuntos-deportivos",
+      "nombre": "Conjuntos deportivos",
+      "descripcion": "Combinaciones completas, listas para usar."
+    },
+    {
+      "slug": "buzos-chaquetas",
+      "nombre": "Buzos y chaquetas",
+      "descripcion": "Capas esenciales para cada temporada."
+    },
+    {
+      "slug": "otras-prendas",
+      "nombre": "Otras prendas de vestir",
+      "descripcion": "Más opciones para completar tu guardarropa."
+    }
   ],
-
   "productos": [
     {
-      "id": "camiseta-basica-cuello-redondo",
-      "nombre": "Camiseta básica cuello redondo",
+      "id": "camiseta-oversize-algodon-peruano",
+      "nombre": "Camiseta oversize",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta lisa de cuello redondo: la base de cualquier guardarropa, fácil de combinar para el día a día.",
+      "descripcion": "Camiseta de corte oversize en 100% algodón peruano de 260 gramos, con cuello rib.",
       "referencia": "",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
+      "imagenes": [
+        "/assets/img/productos/camiseta-oversize-algodon-peruano.webp"
+      ],
+      "enfoque": "50% 72%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
@@ -31,129 +54,62 @@
       "activo": true
     },
     {
-      "id": "camiseta-basica-cuello-v",
-      "nombre": "Camiseta básica cuello en V",
+      "id": "bluson-boxy-fit-algodon-peruano",
+      "nombre": "Blusón Boxy Fit",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta lisa con cuello en V, una alternativa esencial y versátil.",
+      "descripcion": "Blusón de corte boxy fit en 100% algodón peruano de 250 gramos.",
       "referencia": "",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
-      "ilustracion": "camiseta-v",
-      "tono": "#d9cdb8",
-      "destacado": true,
-      "deportivo": false,
-      "activo": true
-    },
-    {
-      "id": "camiseta-polo-clasica",
-      "nombre": "Camiseta tipo polo clásica",
-      "categoria": "camisetas-polo",
-      "descripcion": "Polo lisa de cuello con botones: un estilo pulido para el trabajo, la dotación o el fin de semana.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "polo",
-      "tono": "#f4f1ea",
-      "destacado": true,
-      "deportivo": false,
-      "activo": true
-    },
-    {
-      "id": "camiseta-polo-manga-larga",
-      "nombre": "Camiseta tipo polo manga larga",
-      "categoria": "camisetas-polo",
-      "descripcion": "Versión de manga larga de nuestra polo, ideal para climas frescos.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "polo-ml",
-      "tono": "#3a3a3a",
-      "destacado": false,
-      "deportivo": false,
-      "activo": true
-    },
-    {
-      "id": "camiseta-deportiva-raglan",
-      "nombre": "Camiseta deportiva manga raglán",
-      "categoria": "camisetas-deportivas",
-      "descripcion": "Camiseta deportiva con manga raglán que acompaña la libertad de movimiento en entrenamientos y actividades.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "deportiva",
-      "tono": "#2b2b2b",
-      "destacado": true,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "esqueleto-deportivo",
-      "nombre": "Esqueleto deportivo",
-      "categoria": "camisetas-deportivas",
-      "descripcion": "Prenda sin mangas para entrenar con comodidad y frescura.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "esqueleto",
-      "tono": "#c9b99c",
-      "destacado": false,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "sudadera-jogger",
-      "nombre": "Sudadera tipo jogger",
-      "categoria": "sudaderas",
-      "descripcion": "Sudadera de bota ajustada, cómoda para entrenar, descansar o salir.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "jogger",
-      "tono": "#4a4a4a",
-      "destacado": true,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "sudadera-bota-recta",
-      "nombre": "Sudadera bota recta",
-      "categoria": "sudaderas",
-      "descripcion": "Sudadera de bota recta, un básico funcional para todos los días.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "sudadera",
+      "imagenes": [
+        "/assets/img/productos/bluson-boxy-fit-algodon-peruano.webp"
+      ],
+      "enfoque": "50% 75%",
+      "ilustracion": "camiseta",
       "tono": "#1c1c1c",
-      "destacado": false,
+      "destacado": true,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "conjunto-dream-07-bota-recta",
+      "nombre": "Conjunto bota recta Dream 07",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de camiseta estampada «Dream 07» y pantalón bota recta con cordón en la cintura.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/conjunto-dream-07-bota-recta.webp"
+      ],
+      "enfoque": "50% 80%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": true,
       "deportivo": true,
       "activo": true
     },
     {
-      "id": "conjunto-deportivo-chaqueta-sudadera",
-      "nombre": "Conjunto deportivo chaqueta y sudadera",
+      "id": "conjunto-urbans-corduroy",
+      "nombre": "Conjunto Urbans (corduroy)",
       "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto completo de chaqueta y sudadera para un look deportivo coordinado.",
-      "referencia": "",
+      "descripcion": "Conjunto de camiseta y pantaloneta en tela corduroy, 100% poliéster de 295 gramos. Pantaloneta con cordón y bolsillo trasero.",
+      "referencia": "URBANS",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
-      "ilustracion": "conjunto",
-      "tono": "#262626",
+      "imagenes": [
+        "/assets/img/productos/conjunto-urbans-corduroy-modelo.webp",
+        "/assets/img/productos/conjunto-urbans-corduroy.webp"
+      ],
+      "enfoque": "50% 35%",
+      "ilustracion": "conjunto-corto",
+      "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": true,
       "activo": true
@@ -162,79 +118,80 @@
       "id": "conjunto-camiseta-pantaloneta",
       "nombre": "Conjunto camiseta y pantaloneta",
       "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto deportivo de camiseta y pantaloneta, práctico para entrenar.",
+      "descripcion": "Conjunto de camiseta manga corta y pantaloneta con cordón en la cintura.",
       "referencia": "",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
+      "imagenes": [
+        "/assets/img/productos/conjunto-camiseta-pantaloneta.webp"
+      ],
+      "enfoque": "50% 45%",
       "ilustracion": "conjunto-corto",
-      "tono": "#bfae8f",
-      "destacado": false,
+      "tono": "#1c1c1c",
+      "destacado": true,
       "deportivo": true,
       "activo": true
     },
     {
-      "id": "buzo-capota",
-      "nombre": "Buzo con capota",
-      "categoria": "buzos-chaquetas",
-      "descripcion": "Buzo con capota y bolsillo frontal, una capa esencial para cada temporada.",
+      "id": "conjunto-waffle",
+      "nombre": "Conjunto en tela waffle",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de blusa cuello alto manga corta y pantalón bota amplia con cordón, en tela waffle.",
       "referencia": "",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
-      "ilustracion": "buzo",
-      "tono": "#2f2f2f",
+      "imagenes": [
+        "/assets/img/productos/conjunto-waffle.webp"
+      ],
+      "enfoque": "50% 50%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": false,
       "activo": true
     },
     {
-      "id": "chaqueta-cremallera",
-      "nombre": "Chaqueta con cremallera",
+      "id": "chompa-perchada-unisex",
+      "nombre": "Chompa perchada gruesa unisex",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Chaqueta con cierre frontal, versátil para el día a día y la actividad física.",
+      "descripcion": "Buzo con capota en tela perchada gruesa, unisex, con bolsillo canguro y cordones.",
       "referencia": "",
       "colores": [],
-      "tallas": [],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "precio": null,
-      "imagenes": [],
-      "ilustracion": "chaqueta",
-      "tono": "#e6dccb",
+      "imagenes": [
+        "/assets/img/productos/chompa-perchada-unisex.webp"
+      ],
+      "enfoque": "50% 62%",
+      "ilustracion": "buzo",
+      "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": true,
       "activo": true
     },
     {
-      "id": "pantaloneta",
-      "nombre": "Pantaloneta",
+      "id": "bluson-boxy-fit-rayas",
+      "nombre": "Blusón Boxy Fit a rayas",
       "categoria": "otras-prendas",
-      "descripcion": "Pantaloneta cómoda para el descanso o la actividad física.",
+      "descripcion": "Blusón de corte boxy fit a rayas en 100% algodón, con cuello rib.",
       "referencia": "",
       "colores": [],
       "tallas": [],
       "precio": null,
-      "imagenes": [],
-      "ilustracion": "pantaloneta",
-      "tono": "#3a3a3a",
-      "destacado": false,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "camiseta-manga-larga",
-      "nombre": "Camiseta manga larga",
-      "categoria": "otras-prendas",
-      "descripcion": "Camiseta lisa de manga larga, un básico para capas y climas frescos.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [],
-      "ilustracion": "manga-larga",
-      "tono": "#efe9de",
-      "destacado": false,
+      "imagenes": [
+        "/assets/img/productos/bluson-boxy-fit-rayas.webp"
+      ],
+      "enfoque": "50% 60%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": true,
       "deportivo": false,
       "activo": true
     }

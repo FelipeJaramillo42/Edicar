@@ -10,7 +10,7 @@
 <section class="page-hero page-hero--about">
   <div class="container">
     <nav class="crumbs anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Nosotros</span></nav>
-    <p class="eyebrow anim-in" style="--d:80ms">Nosotros</p>
+    <p class="eyebrow anim-in" style="--d:80ms">Nosotros<!-- @if empresa.fundacion --> · Desde {{empresa.fundacion}}<!-- @endif --></p>
     <h1 class="display anim-up" style="--d:160ms">Somos <em>Edicar</em></h1>
     <p class="page-hero__lead anim-in" style="--d:320ms">{{empresa.mensajeMarca}}</p>
   </div>
@@ -19,16 +19,7 @@
 <section class="section section--tight" aria-labelledby="quienes-title">
   <div class="container split split--about">
     <div class="split__media reveal">
-      <!-- @if imagenes.nosotros -->
-      <img class="split__img" src="{{imagenes.nosotros}}" alt="Prendas de vestir Edicar" loading="lazy" decoding="async" width="900" height="1100">
-      <!-- @else -->
-      <div class="stack-art stack-art--dark" aria-hidden="true">
-        <span class="stack-art__item s1">{{ilus:polo:#f4f1ea}}</span>
-        <span class="stack-art__item s2">{{ilus:camiseta:#d9cdb8}}</span>
-        <span class="stack-art__item s3">{{ilus:buzo:#3a3a3a}}</span>
-        <span class="stack-art__label">Comodidad,<br><em>calidad y estilo</em></span>
-      </div>
-      <!-- @endif -->
+      {{{bloques.nosotrosVisualDark}}}
     </div>
     <div class="split__copy prose">
       <h2 class="h2 reveal" id="quienes-title">Lo esencial, <em>bien hecho</em> para ti</h2>

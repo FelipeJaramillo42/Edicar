@@ -9,11 +9,6 @@
   "priority": "0.9"
 } -->
 <section class="sport-hero" aria-labelledby="sport-hero-title">
-  <div class="sport-hero__bg" aria-hidden="true">
-    <!-- @if imagenes.deportiva -->
-    <img src="{{imagenes.deportiva}}" alt="" fetchpriority="high" decoding="async">
-    <!-- @endif -->
-  </div>
   <div class="container sport-hero__grid">
     <div>
       <nav class="crumbs crumbs--light anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Colección deportiva</span></nav>
@@ -25,12 +20,7 @@
         <a class="btn btn--ghost-light" href="/contacto/">Solicitar cotización</a>
       </div>
     </div>
-    <!-- @if !imagenes.deportiva -->
-    <div class="sport-hero__art" aria-hidden="true">
-      <span class="sport-banner__piece p1 float anim-scale" style="--d:200ms">{{ilus:conjunto:#1f1f1f}}</span>
-      <span class="sport-banner__piece p3 float float--slow anim-scale" style="--d:360ms">{{ilus:deportiva:#e9e1d3}}</span>
-    </div>
-    <!-- @endif -->
+    {{{bloques.deportivaVisual}}}
   </div>
   <p class="sport-banner__word" aria-hidden="true">MOVE</p>
 </section>

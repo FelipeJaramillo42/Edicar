@@ -634,3 +634,48 @@ main:focus { outline: none; }
   body { background: #fff; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   Logo y fotografía real
+   ========================================================================== */
+.brand__logo { width: 52px; height: 52px; object-fit: contain; flex: none; transition: transform .6s var(--ease-out); }
+.brand:hover .brand__logo { transform: rotate(-6deg) scale(1.04); }
+.brand__logo--light { display: none; }
+.has-dark-hero .site-header .brand__logo--dark, .nav-open .site-header .brand__logo--dark, .brand--light .brand__logo--dark { display: none; }
+.has-dark-hero .site-header .brand__logo--light, .nav-open .site-header .brand__logo--light, .brand--light .brand__logo--light { display: block; }
+.site-footer .brand__logo { width: 72px; height: 72px; }
+.site-footer__since { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--sand); }
+
+.hero__visual--photos .hv { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.hero__visual--photos .hv img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease-out); }
+.hero__visual--photos .hv:hover img { transform: scale(1.05); }
+.hero__visual--photos .hv figcaption { color: var(--white); opacity: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); z-index: 1; }
+.hero__visual--photos .hv--main { top: 4%; height: 82%; }
+
+.sport-photo { position: relative; justify-self: end; width: 100%; max-width: 460px; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.sport-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sport-photo::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .14); border-radius: inherit; pointer-events: none; }
+@media (max-width: 900px) { .sport-photo { justify-self: center; max-width: 380px; } }
+
+.split__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; }
+.split__photo img { width: 100%; height: 100%; object-fit: cover; }
+.split__photo figcaption { position: absolute; left: 24px; bottom: 24px; background: rgba(255, 255, 255, .88); backdrop-filter: blur(6px); padding: 12px 16px; border-radius: var(--radius); font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.split__photo figcaption em { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; letter-spacing: 0; text-transform: none; }
+
+.cat-card__media--photo { padding: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.cat-card__media--photo img { object-fit: cover; }
+.cat-card:hover .cat-card__media--photo img { transform: scale(1.06); }
+.cat-grid--n1, .cat-grid--n2, .cat-grid--n3, .cat-grid--n4 { grid-template-columns: repeat(var(--cols, 4), 1fr); }
+.cat-grid--n1 { --cols: 1; } .cat-grid--n2 { --cols: 2; } .cat-grid--n3 { --cols: 3; }
+.cat-grid--n1 .cat-card:first-child, .cat-grid--n2 .cat-card:first-child, .cat-grid--n3 .cat-card:first-child, .cat-grid--n4 .cat-card:first-child { grid-row: auto; }
+.cat-grid--n1 .cat-card:first-child .cat-card__media, .cat-grid--n2 .cat-card:first-child .cat-card__media, .cat-grid--n3 .cat-card:first-child .cat-card__media, .cat-grid--n4 .cat-card:first-child .cat-card__media { flex: none; aspect-ratio: 4 / 5; }
+@media (max-width: 700px) { .cat-grid--n4 { --cols: 2; } .cat-grid--n4 .cat-card:first-child { grid-column: auto; } }
+
+.pdialog__media .pd-main img { object-fit: contain; max-height: calc(100dvh - 32px); background: var(--beige); }
+/* Fotos: ocupan exactamente su marco para que el "enfoque" funcione */
+.cat-card__media--photo, .split__photo, .sport-photo, .product-card__media { position: relative; }
+.cat-card__media--photo img, .split__photo img, .sport-photo img, .product-card__media > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pdialog__media .pd-main { position: relative; flex: 1 1 0; min-height: 0; }
+.pdialog__media .pd-main img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+@media (max-width: 760px) { .pdialog__media .pd-main { flex: none; aspect-ratio: 4 / 5; } }
+@media (min-width: 761px) { .pdialog__inner { min-height: min(720px, calc(100dvh - 32px)); } }

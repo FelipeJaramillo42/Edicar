@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Editor de catálogo · Edicar</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png">
 <style>
   @font-face { font-family: "Inter Tight"; src: url("/assets/fonts/inter-tight-var.woff2") format("woff2"); font-weight: 100 900; }
   :root { --b:#0e0e0e; --l:#e4ded3; --c:#f6f2eb; --g:#6b6862; --s:#d9cdb8; --r:#a3342b; }
@@ -128,7 +128,7 @@
         '<label class="full">Descripción<textarea data-f="descripcion">' + esc(p.descripcion) + '</textarea></label>' +
         '<label>Precio (opcional) <span class="h">Solo números, sin puntos. Vacío = «Precio a consultar»</span><input data-f="precio" type="number" min="0" step="1" value="' + (p.precio == null ? '' : p.precio) + '"></label>' +
         '<label>Tallas <span class="h">Separadas por coma. Ej.: S, M, L, XL</span><input data-f="tallas" value="' + esc((p.tallas || []).join(', ')) + '"></label>' +
-        '<label class="full">Imágenes <span class="h">Una ruta por línea, ej.: /assets/img/productos/polo-negra-1.webp (guárdelas en src/assets/img/productos/)</span><textarea data-f="imagenes" style="min-height:70px">' + esc((p.imagenes || []).join('\n')) + '</textarea></label>' +
+        '<label class="full">Imágenes <span class="h">Una ruta por línea, ej.: /assets/img/productos/camiseta-negra-1.webp (guárdelas en src/assets/img/productos/)</span><textarea data-f="imagenes" style="min-height:70px">' + esc((p.imagenes || []).join('\n')) + '</textarea></label>' +
         '<label>Ilustración de respaldo <span class="h">Se muestra si no hay imagen</span><select data-f="ilustracion">' + ilus + '</select></label>' +
         '<label>Tono de la ilustración<input data-f="tono" type="color" value="' + esc(p.tono || '#1c1c1c') + '"></label>' +
       '</div>' +

@@ -1,21 +1,19 @@
 {
   "_instrucciones": "Edite este archivo con los datos oficiales de la empresa y ejecute `npm run build`. Los campos vacíos se ocultan automáticamente en el sitio o se muestran como 'Por definir' en los documentos legales. No incluya datos que no estén confirmados.",
-
   "empresa": {
     "razonSocial": "PRENDAS DE VESTIR EDICAR S.A.S.",
     "nombreComercial": "Edicar",
     "nit": "",
     "eslogan": "Tu estilo comienza con lo esencial",
-    "mensajeMarca": "Prendas que combinan comodidad, calidad y estilo para acompañarte en cada momento."
+    "mensajeMarca": "Prendas que combinan comodidad, calidad y estilo para acompañarte en cada momento.",
+    "fundacion": "2019"
   },
-
   "sitio": {
     "dominio": "https://www.edicarsas.com",
     "idioma": "es-CO",
     "locale": "es_CO",
     "anioInicioCopyright": 2026
   },
-
   "contacto": {
     "_whatsapp": "Número en formato internacional SIN '+', espacios ni guiones. Ejemplo para Colombia: 573001234567",
     "whatsapp": "",
@@ -29,7 +27,6 @@
     "pais": "Colombia",
     "horario": ""
   },
-
   "redes": {
     "instagram": "",
     "facebook": "",
@@ -37,25 +34,40 @@
     "linkedin": "",
     "youtube": ""
   },
-
   "formulario": {
     "_proveedor": "'netlify' (recomendado si publica en Netlify, no requiere configuración) o 'endpoint' (Formspree, Getform, Basin, etc.: pegue la URL en 'endpoint').",
     "proveedor": "netlify",
     "endpoint": ""
   },
-
   "imagenes": {
-    "_info": "Fotografías opcionales de ambientación (rutas dentro de src/assets/img/). Vacío = se usa la composición gráfica de la marca. Recomendado: WebP o JPG optimizado, máx. 1600 px de ancho y < 300 KB.",
-    "hero": "",
-    "nosotros": "",
-    "deportiva": ""
+    "_info": "Fotografías de ambientación (rutas dentro de src/assets/img/). 'enfoque' = parte visible de la foto ('50% 50%' = centro). hero: 3 fotos para la portada (principal, superior, inferior). Vacío = composición gráfica.",
+    "hero": [
+      {
+        "src": "/assets/img/productos/conjunto-waffle.webp",
+        "enfoque": "50% 45%"
+      },
+      {
+        "src": "/assets/img/productos/conjunto-camiseta-pantaloneta.webp",
+        "enfoque": "50% 35%"
+      },
+      {
+        "src": "/assets/img/productos/chompa-perchada-unisex.webp",
+        "enfoque": "50% 62%"
+      }
+    ],
+    "nosotros": {
+      "src": "/assets/img/productos/bluson-boxy-fit-algodon-peruano.webp",
+      "enfoque": "50% 80%"
+    },
+    "deportiva": {
+      "src": "/assets/img/productos/conjunto-dream-07-bota-recta.webp",
+      "enfoque": "50% 85%"
+    }
   },
-
   "analitica": {
     "_googleAnalyticsId": "Opcional. Ejemplo: G-XXXXXXXXXX. Vacío = sin analítica.",
     "googleAnalyticsId": ""
   },
-
   "legal": {
     "_fechaActualizacion": "Fecha de entrada en vigencia de las políticas (AAAA-MM-DD).",
     "fechaActualizacion": "2026-12-17"

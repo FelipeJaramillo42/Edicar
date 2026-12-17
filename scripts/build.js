@@ -110,6 +110,7 @@ const productos = (catalogo.productos || []).filter((p) => p.activo !== false).m
     categoriaNombre: (catPorSlug[p.categoria] || {}).nombre || ''
   };
 });
+const categoriasActivas = categorias.filter((c) => productos.some((p) => p.categoria === c.slug));
 const fmtPrecio = (n) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: catalogo.moneda || 'COP', maximumFractionDigits: 0 }).format(n);
 
 function mensajeProducto(p) {
@@ -122,7 +123,7 @@ function consultaHref(p) {
 // ---------------------------------------------------------------- bloques HTML
 function media(p, alt, eager) {
   if (p.imagenes.length) {
-    return `<img src="${esc(p.imagenes[0])}" alt="${esc(alt)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    return `<img src="${esc(p.imagenes[0])}" alt="${esc(alt)}" width="800" height="1000"${p.enfoque ? ` style="object-position:${esc(p.enfoque)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   }
   return Prendas.svg(p.ilustracion, p.tono, alt);
 }
@@ -164,12 +165,12 @@ function gridProductos(lista, extraClass) {
 }
 
 function bloqueCategorias() {
-  return `<div class="cat-grid">${categorias.map((c, i) => {
+  return `<div class="cat-grid cat-grid--n${categoriasActivas.length}">${categoriasActivas.map((c, i) => {
     const p = productos.find((x) => x.categoria === c.slug);
     const n = productos.filter((x) => x.categoria === c.slug).length;
     return `
   <a class="cat-card reveal" href="/catalogo/?categoria=${esc(c.slug)}" style="--d:${(i % 4) * 70}ms">
-    <span class="cat-card__media">${p ? media(p, '', false).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""') : ''}</span>
+    <span class="cat-card__media${p && p.imagenes.length ? ' cat-card__media--photo' : ''}">${p ? media(p, '', false).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""') : ''}</span>
     <span class="cat-card__body">
       <span class="cat-card__num">${String(i + 1).padStart(2, '0')}</span>
       <span class="cat-card__name">${esc(c.nombre)}</span>
@@ -181,7 +182,7 @@ function bloqueCategorias() {
 
 function chipsCategorias() {
   return `<button class="chip is-active" type="button" data-cat="" aria-pressed="true">Todo <span class="chip__n">${productos.length}</span></button>` +
-    categorias.map((c) => {
+    categoriasActivas.map((c) => {
       const n = productos.filter((p) => p.categoria === c.slug).length;
       return `<button class="chip" type="button" data-cat="${esc(c.slug)}" aria-pressed="false">${esc(c.nombre)} <span class="chip__n">${n}</span></button>`;
     }).join('');
@@ -225,6 +226,42 @@ function enlacesRedes(cls) {
   return `<ul class="social ${cls || ''}">${act.map(([k, n]) => `<li><a href="${esc(R[k])}" target="_blank" rel="noopener me" aria-label="${n}">${icon(k)}</a></li>`).join('')}</ul>`;
 }
 
+// Fotos de ambientación (cadena o { src, enfoque })
+const IMG = config.imagenes || {};
+const normFoto = (f) => (!f ? null : typeof f === 'string' ? (f.trim() ? { src: f.trim(), enfoque: '' } : null) : f.src ? f : null);
+function foto(f, alt, eager) {
+  return `<img src="${esc(f.src)}" alt="${esc(alt || '')}"${f.enfoque ? ` style="object-position:${esc(f.enfoque)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+function heroVisual() {
+  const fotos = (Array.isArray(IMG.hero) ? IMG.hero : [IMG.hero]).map(normFoto).filter(Boolean);
+  const ilus = [['camiseta', '#151515'], ['camiseta-v', '#f4f1ea'], ['buzo', '#2f2f2f']];
+  const capt = ['Conjuntos', 'Básicos', 'Buzos'];
+  const cls = ['hv--main', 'hv--top', 'hv--bottom'];
+  const del = [200, 380, 520];
+  const fl = ['float', 'float float--slow', 'float float--late'];
+  return `<div class="hero__visual${fotos.length ? ' hero__visual--photos' : ''}" aria-hidden="true">` + cls.map((c, i) => fotos[i]
+    ? `<figure class="hv ${c} anim-scale" style="--d:${del[i]}ms">${foto(fotos[i], '', i === 0)}<figcaption>${capt[i]}</figcaption></figure>`
+    : `<figure class="hv ${c} anim-scale" style="--d:${del[i]}ms"><span class="hv__art ${fl[i]}">${Prendas.svg(ilus[i][0], ilus[i][1], '')}</span><figcaption>${capt[i]}</figcaption></figure>`).join('') +
+    `<span class="hero__badge"><span>Esenciales</span> que se adaptan a ti</span></div>`;
+}
+function deportivaVisual(extra) {
+  const f = normFoto(IMG.deportiva);
+  if (f) return `<figure class="sport-photo reveal">${foto(f, 'Colección deportiva Edicar')}</figure>`;
+  return `<div class="sport-banner__art reveal" aria-hidden="true">
+      <span class="sport-banner__piece p1 float">${Prendas.svg('chaqueta', '#262626', '')}</span>
+      <span class="sport-banner__piece p2 float float--slow">${Prendas.svg('jogger', '#3a3a3a', '')}</span>
+      <span class="sport-banner__piece p3 float float--late">${Prendas.svg('deportiva', '#d9cdb8', '')}</span></div>`;
+}
+function nosotrosVisual(dark) {
+  const f = normFoto(IMG.nosotros);
+  if (f) return `<figure class="split__photo">${foto(f, 'Prendas de vestir Edicar')}<figcaption>Edicar · <em>desde ${esc(config.empresa.fundacion || '')}</em></figcaption></figure>`;
+  return `<div class="stack-art${dark ? ' stack-art--dark' : ''}" aria-hidden="true">
+        <span class="stack-art__item s1">${Prendas.svg('camiseta', '#e9e1d3', '')}</span>
+        <span class="stack-art__item s2">${Prendas.svg('camiseta-v', '#1a1a1a', '')}</span>
+        <span class="stack-art__item s3">${Prendas.svg('manga-larga', '#5a5a5a', '')}</span>
+        <span class="stack-art__label">Edicar<br><em>esenciales</em></span></div>`;
+}
+
 // ---------------------------------------------------------------- contexto
 const anioActual = new Date().getFullYear();
 const anioIni = config.sitio.anioInicioCopyright || anioActual;
@@ -264,14 +301,19 @@ const ctx = {
     catalogo: gridProductos(productos, 'product-grid--catalog'),
     deportivos: gridProductos(productos.filter((p) => p.deportivo)),
     categorias: bloqueCategorias(),
+    heroVisual: heroVisual(),
+    deportivaVisual: deportivaVisual(),
+    nosotrosVisual: nosotrosVisual(false),
+    nosotrosVisualDark: nosotrosVisual(true),
+    marquesina: (() => { const t = categoriasActivas.map((c) => `<span>${esc(c.nombre)}</span><i>✦</i>`).join(''); return t + t + t; })(),
     chips: chipsCategorias(),
     canales: canalesContacto(),
     redes: enlacesRedes(),
     redesFooter: enlacesRedes('social--light'),
     datosCatalogo: JSON.stringify({ moneda: catalogo.moneda || 'COP', categorias, productos: productos.map((p) => ({ ...p, consulta: consultaHref(p), mensaje: mensajeProducto(p) })) }).replace(/</g, '\\u003c'),
-    categoriasFooter: categorias.map((c) => `<li><a href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.nombre)}</a></li>`).join('')
+    categoriasFooter: categoriasActivas.map((c) => `<li><a href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.nombre)}</a></li>`).join('')
   },
-  stats: { productos: productos.length, categorias: categorias.length, deportivos: productos.filter((p) => p.deportivo).length },
+  stats: { productos: productos.length, categorias: categoriasActivas.length, deportivos: productos.filter((p) => p.deportivo).length },
   filtros: opcionesFiltro()
 };
 
@@ -334,6 +376,7 @@ function jsonLd(page) {
     description: 'Comercialización y venta de prendas de vestir lisas, básicas y deportivas.'
   };
   if (config.empresa.nit) org.taxID = config.empresa.nit;
+  if (config.empresa.fundacion) org.foundingDate = String(config.empresa.fundacion);
   if (C.correo) org.email = C.correo;
   if (C.telefono) org.telephone = C.telefono;
   if (C.ciudad || C.direccion) org.address = { '@type': 'PostalAddress', streetAddress: C.direccion || undefined, addressLocality: C.ciudad || undefined, addressRegion: C.departamento || undefined, addressCountry: 'CO' };

@@ -74,16 +74,17 @@ El catálogo vive en **`src/data/catalogo.json`**. Hay dos formas de editarlo:
 
 ```json
 {
-  "id": "polo-clasica",                    // único, sin espacios (va en la URL)
-  "nombre": "Camiseta tipo polo clásica",
-  "categoria": "camisetas-polo",           // slug de una categoría
+  "id": "camiseta-oversize",               // único, sin espacios (va en la URL)
+  "nombre": "Camiseta oversize",
+  "categoria": "camisetas-basicas",        // slug de una categoría
   "descripcion": "…",
   "referencia": "PL-001",                   // vacío = no se muestra
   "colores": [{ "nombre": "Negro", "hex": "#111111" }],
   "tallas": ["S", "M", "L", "XL"],
   "precio": null,                           // número (ej. 45000) o null = «Precio a consultar»
-  "imagenes": ["/assets/img/productos/polo-negra-1.webp"],
-  "ilustracion": "polo",                    // respaldo si no hay imagen
+  "imagenes": ["/assets/img/productos/camiseta-oversize-algodon-peruano.webp"],
+  "enfoque": "50% 70%",                     // parte visible de la foto en la tarjeta
+  "ilustracion": "camiseta",                    // respaldo si no hay imagen
   "tono": "#1c1c1c",
   "destacado": true,                        // aparece en el inicio
   "deportivo": false,                       // aparece en Colección deportiva
@@ -93,7 +94,7 @@ El catálogo vive en **`src/data/catalogo.json`**. Hay dos formas de editarlo:
 
 Los filtros por **color** y **talla** aparecen automáticamente en cuanto los productos tengan esos datos; el orden por precio aparece cuando haya precios.
 
-> ⚠️ Los 14 productos incluidos son **fichas de muestra por categoría** (sin referencias, colores, tallas ni precios para no inventar información). Reemplácelos con el portafolio real.
+> Los productos actuales se cargaron a partir de las fotos oficiales (nombre, material, gramaje, tallas y referencia solo cuando aparecían en la imagen). Complete colores, tallas, referencias y precios cuando estén confirmados. Las categorías sin productos se ocultan solas.
 
 ### Fotografías
 - **Productos:** `src/assets/img/productos/` — WebP o JPG, vertical 4:5 (p. ej. 1200 × 1500 px), fondo neutro, < 250 KB.
@@ -147,7 +148,7 @@ Cada vez que se suba un cambio al repositorio (por ejemplo, un `catalogo.json` n
 ## 7. SEO incluido
 
 - Título, descripción y URL canónica por página, Open Graph y Twitter Cards con imagen de marca.
-- Encabezados jerárquicos y textos orientados a: prendas de vestir, camisetas lisas, camisetas básicas, camisetas tipo polo, ropa deportiva, sudaderas y comercialización de prendas de vestir.
+- Encabezados jerárquicos y textos orientados a: prendas de vestir, camisetas lisas, camisetas básicas, camisetas oversize, conjuntos, ropa deportiva, sudaderas y comercialización de prendas de vestir.
 - Datos estructurados schema.org (Organization, WebSite, BreadcrumbList, ItemList) generados con la información real configurada.
 - `sitemap.xml` y `robots.txt` automáticos; catálogo renderizado en HTML (indexable sin JavaScript).
 
