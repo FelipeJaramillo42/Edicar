@@ -103,6 +103,7 @@ const productos = (catalogo.productos || []).filter((p) => p.activo !== false).m
     nombre: trim(p.nombre) || 'Producto',
     descripcion: trim(p.descripcion) || '',
     referencia: trim(p.referencia) || '',
+    nota: trim(p.nota) || '',
     colores,
     tallas: (p.tallas || []).map(trim).filter(Boolean),
     precio: Number.isFinite(precio) ? precio : null,
@@ -146,6 +147,7 @@ function tarjetaProducto(p, i) {
       <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
       ${p.referencia ? `<span class="product-card__ref">Ref. ${esc(p.referencia)}</span>` : ''}
     </div>
+    ${p.nota ? `<p class="product-card__nota">${esc(p.nota)}</p>` : ''}
     <p class="product-card__desc">${esc(p.descripcion)}</p>
     ${swatches}
     ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}

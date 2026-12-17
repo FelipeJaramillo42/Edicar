@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Catálogo de productos de Edicar. Puede editarlo aquí directamente o con el editor visual en /admin/ (descarga un archivo nuevo que reemplaza a este). Campos vacíos = el sitio muestra 'Consultar'. 'enfoque' controla qué parte de la foto se ve en la tarjeta (posición horizontal y vertical, ej. '50% 70%'). Las categorías sin productos se ocultan automáticamente.",
+  "_instrucciones": "Catálogo de productos de Edicar. Puede editarlo aquí directamente o con el editor visual en /admin/ (descarga un archivo nuevo que reemplaza a este). Campos vacíos = el sitio muestra 'Consultar'. 'enfoque' controla qué parte de la foto se ve en la tarjeta (posición horizontal y vertical, ej. '50% 70%'). 'nota' es un texto corto opcional que aparece destacado (ej. 'Descuento mayorista'). Las categorías sin productos se ocultan automáticamente.",
   "moneda": "COP",
   "categorias": [
     {
@@ -178,20 +178,119 @@
     },
     {
       "id": "bluson-boxy-fit-rayas",
-      "nombre": "Blusón Boxy Fit a rayas",
+      "nombre": "Blusón corto a rayas",
       "categoria": "otras-prendas",
-      "descripcion": "Blusón de corte boxy fit a rayas en 100% algodón, con cuello rib.",
+      "descripcion": "Blusón corto a rayas en tela de algodón, con cuello rib.",
       "referencia": "",
+      "nota": "Descuento mayorista",
       "colores": [],
       "tallas": [],
       "precio": null,
       "imagenes": [
-        "/assets/img/productos/bluson-boxy-fit-rayas.webp"
+        "/assets/img/productos/bluson-boxy-fit-rayas.webp",
+        "/assets/img/productos/bluson-corto-rayas.webp"
       ],
       "enfoque": "50% 60%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "camiseta-basica-regular-fit-tela-fria",
+      "nombre": "Camiseta básica regular fit tela fría unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex.",
+      "referencia": "RTF",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-basica-tela-fria.webp",
+        "/assets/img/productos/camiseta-basica-tela-fria-colores.webp"
+      ],
+      "enfoque": "66% 50%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "camiseta-oversize-algodon-peruano-310",
+      "nombre": "Camiseta oversize algodón peruano 310 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-modelo.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "pantalon-vena-bota-ancha",
+      "nombre": "Pantalón vena bota ancha",
+      "categoria": "sudaderas",
+      "descripcion": "Pantalón de bota ancha con vena frontal y cordón en la cintura.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/pantalon-vena-bota-ancha.webp"
+      ],
+      "enfoque": "50% 50%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "jogger-clasico-rayas",
+      "nombre": "Jogger clásico de rayas",
+      "categoria": "sudaderas",
+      "descripcion": "Jogger clásico con rayas laterales, pretina elástica y cordón en la cintura.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/jogger-clasico-rayas.webp"
+      ],
+      "enfoque": "50% 50%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true
+    },
+    {
+      "id": "short-burda-dama",
+      "nombre": "Short burda dama",
+      "categoria": "otras-prendas",
+      "descripcion": "Short para dama en tela burda, con cordón en la cintura. Una opción para todos los días.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/short-burda-dama.webp"
+      ],
+      "enfoque": "50% 60%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
       "deportivo": false,
       "activo": true
     }

@@ -95,6 +95,7 @@
     $('[data-pd-title]', dlg).textContent = p.nombre;
     $('[data-pd-ref]', dlg).textContent = p.referencia ? 'Referencia: ' + p.referencia : '';
     $('[data-pd-desc]', dlg).textContent = p.descripcion || '';
+    var nota = $('[data-pd-nota]', dlg); if (nota) { nota.textContent = p.nota || ''; nota.hidden = !p.nota; }
     $('[data-pd-colors]', dlg).innerHTML = p.colores.length
       ? '<span class="pd-colors">' + p.colores.map(function (c) { return '<span><i style="--sw:' + esc(c.hex || '#ccc') + '"></i>' + esc(c.nombre) + '</span>'; }).join('') + '</span>'
       : '<span class="pd-muted">Consultar disponibilidad</span>';
