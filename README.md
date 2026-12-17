@@ -161,6 +161,6 @@ Cada vez que se suba un cambio al repositorio (por ejemplo, un `catalogo.json` n
 ## Seguridad
 
 - `netlify.toml` define HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
-- El build genera `dist/_headers` con la **Content-Security-Policy** (solo scripts propios; los scripts en línea se permiten por hash, calculado en cada build). Si activa Google Analytics o un `formulario.endpoint`, sus dominios se agregan solos.
+- El build genera `dist/_headers` con la **Content-Security-Policy** (scripts solo desde este dominio; los scripts en línea se permiten porque la insignia de Netlify los necesita). Si activa Google Analytics o un `formulario.endpoint`, sus dominios se agregan solos.
 - No agregue scripts de terceros (chats, píxeles) sin añadir su dominio a la CSP en `scripts/build.js`.
 - `/admin/` no guarda nada en el servidor: solo descarga un `catalogo.json` que luego se sube a GitHub.
