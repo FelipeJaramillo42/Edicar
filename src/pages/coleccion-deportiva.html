@@ -17,7 +17,7 @@
       <p class="lead lead--light anim-in" style="--d:320ms">Descubre prendas que combinan comodidad, versatilidad y estilo, pensadas para acompañarte en tus actividades y en tu día a día.</p>
       <div class="hero__actions anim-in" style="--d:440ms">
         <a class="btn btn--light" href="#prendas-deportivas">Ver prendas {{icon:arrow-right}}</a>
-        <a class="btn btn--ghost-light" href="/contacto/">Solicitar cotización</a>
+        <!-- @if hay.whatsapp --><a class="btn btn--ghost-light" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" data-track="whatsapp-deportiva">{{icon:whatsapp}} Cotizar por WhatsApp</a><!-- @else --><a class="btn btn--ghost-light" href="/contacto/">Solicitar cotización</a><!-- @endif -->
       </div>
     </div>
     {{{bloques.deportivaVisual}}}

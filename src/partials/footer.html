@@ -35,7 +35,7 @@
           <!-- @if contacto.telefono --><li><a href="{{contacto.telefonoUrl}}">{{icon:phone}} {{contacto.telefono}}</a></li><!-- @endif -->
           <!-- @if contacto.correo --><li><a href="{{contacto.correoUrl}}">{{icon:mail}} {{contacto.correo}}</a></li><!-- @endif -->
           <!-- @if contacto.ciudad --><li><span>{{icon:pin}} {{contacto.ciudad}}, {{contacto.pais}}</span></li><!-- @endif -->
-          <li><a href="/contacto/">{{icon:arrow-right}} Escríbenos</a></li>
+          <!-- @if !hay.whatsapp --><li><a href="/contacto/">{{icon:arrow-right}} Escríbenos</a></li><!-- @endif -->
         </ul>
       </div>
     </div>

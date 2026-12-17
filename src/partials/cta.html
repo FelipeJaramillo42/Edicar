@@ -8,8 +8,10 @@
     <div class="cta-band__actions">
       <!-- @if hay.whatsapp -->
       <a class="btn btn--wa" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" data-track="whatsapp-cta">{{icon:whatsapp}} Escribir por WhatsApp</a>
-      <!-- @endif -->
+      <a class="btn btn--ghost-light" href="/catalogo/">Ver catálogo {{icon:arrow-right}}</a>
+      <!-- @else -->
       <a class="btn btn--ghost-light" href="/contacto/">Solicitar cotización {{icon:arrow-right}}</a>
+      <!-- @endif -->
     </div>
   </div>
 </section>

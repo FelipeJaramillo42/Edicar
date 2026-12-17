@@ -120,8 +120,6 @@
     wa.className = 'btn ' + (hasWa ? 'btn--wa' : 'btn--dark');
     wa.innerHTML = hasWa ? (document.querySelector('.btn--wa .icon') ? document.querySelector('.btn--wa .icon').outerHTML : '') + ' Consultar por WhatsApp' : 'Consultar este producto';
     if (hasWa) { wa.target = '_blank'; wa.rel = 'noopener'; } else { wa.removeAttribute('target'); }
-    $('[data-pd-quote]', dlg).href = '/contacto/?producto=' + encodeURIComponent(p.nombre + (p.referencia ? ' (Ref. ' + p.referencia + ')' : ''));
-    $('[data-pd-quote]', dlg).hidden = !hasWa;
 
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     document.documentElement.style.overflow = 'hidden';

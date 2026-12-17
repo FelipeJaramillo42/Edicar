@@ -1,6 +1,6 @@
 <!--meta {
   "title": "Contacto | Pedidos y cotizaciones de prendas de vestir | Edicar",
-  "description": "Contáctanos para pedidos y cotizaciones de camisetas lisas, conjuntos, buzos y ropa deportiva. Escríbenos por WhatsApp, correo o mediante nuestro formulario.",
+  "description": "Contáctanos para pedidos y cotizaciones de camisetas lisas, conjuntos, buzos y ropa deportiva. Escríbenos directamente por WhatsApp.",
   "path": "/contacto/",
   "nav": "contacto",
   "breadcrumb": "Contacto",
@@ -16,9 +16,28 @@
   </div>
 </section>
 
-<section class="section section--tight">
+<!-- @if hay.whatsapp -->
+<section class="section section--tight wa-section">
+  <div class="container">
+    <div class="wa-hero reveal">
+      <span class="wa-hero__icon">{{icon:whatsapp}}</span>
+      <div class="wa-hero__copy">
+        <h2 class="h2">Escríbenos <em>por WhatsApp</em></h2>
+        <p>Te atendemos directamente en el chat. Cuéntanos qué prenda te interesa y te damos información de colores, tallas, disponibilidad y precios.</p>
+      </div>
+      <div class="wa-hero__action">
+        <a class="btn btn--wa btn--lg" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" data-track="whatsapp-contacto">{{icon:whatsapp}} Abrir WhatsApp</a>
+        <span class="wa-hero__num">{{contacto.whatsappVisible}}</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @endif -->
+
+<section class="section section--tight<!-- @if hay.whatsapp --> section--after-wa<!-- @endif -->">
   <div class="container contact">
-    <div class="contact__form-wrap reveal">
+    <details class="contact__form-wrap form-toggle reveal"<!-- @if !hay.whatsapp --> open<!-- @endif -->>
+      <summary class="form-toggle__summary"><span><span class="form-toggle__title">¿Prefieres dejarnos un mensaje?</span><span class="form-toggle__hint">Escríbenos por aquí y te contactamos.</span></span><span class="form-toggle__icon" aria-hidden="true"></span></summary>
       <form class="form" name="contacto" method="POST"
         <!-- @if hay.formEndpoint -->action="{{formulario.endpoint}}"<!-- @else -->action="/gracias/" data-netlify="true" netlify-honeypot="empresa_web"<!-- @endif -->
         novalidate data-contact-form>
@@ -26,8 +45,7 @@
         <input type="hidden" name="_subject" value="Nuevo mensaje desde edicarsas.com">
         <p class="hp" aria-hidden="true"><label>No llenar este campo <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
 
-        <h2 class="h3">Envíanos un mensaje</h2>
-        <p class="form__hint">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+                <p class="form__hint">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
 
         <div class="form__grid">
           <div class="field field--full">
@@ -75,18 +93,9 @@
         <p>Recibimos tu mensaje. Nuestro equipo se pondrá en contacto contigo lo antes posible.</p>
         <a class="btn btn--outline" href="/catalogo/">Seguir explorando</a>
       </div>
-    </div>
+    </details>
 
     <aside class="contact__aside reveal" style="--d:120ms" aria-label="Canales de atención">
-      <!-- @if hay.whatsapp -->
-      <div class="wa-card">
-        <span class="wa-card__icon">{{icon:whatsapp}}</span>
-        <h2 class="h4">¿Prefieres WhatsApp?</h2>
-        <p>Escríbenos y recibe atención personalizada de nuestro equipo.</p>
-        <a class="btn btn--wa" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" data-track="whatsapp-contacto">{{icon:whatsapp}} Abrir WhatsApp</a>
-      </div>
-      <!-- @endif -->
-
       <!-- @if hay.canales -->
       <div class="contact__block">
         <h2 class="h4">Canales de atención</h2>

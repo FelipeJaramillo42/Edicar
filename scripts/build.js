@@ -204,7 +204,7 @@ function opcionesFiltro() {
 
 function canalesContacto() {
   const items = [];
-  if (waNumero) items.push(['whatsapp', 'WhatsApp', '+' + waNumero, waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), true]);
+  if (waNumero) items.push(['whatsapp', 'WhatsApp', waNumero.startsWith('57') && waNumero.length === 12 ? `+57 ${waNumero.slice(2, 5)} ${waNumero.slice(5, 8)} ${waNumero.slice(8)}` : '+' + waNumero, waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), true]);
   if (C.telefono) items.push(['phone', 'Teléfono', C.telefono, 'tel:' + C.telefono.replace(/[^\d+]/g, ''), false]);
   if (C.correo) items.push(['mail', 'Correo', C.correo, 'mailto:' + C.correo, false]);
   const dir = [C.direccion, [C.ciudad, C.departamento].filter(Boolean).join(', '), C.direccion || C.ciudad ? C.pais : ''].filter(Boolean).join(' · ');
@@ -269,7 +269,7 @@ const POR_DEFINIR = '[Por definir]';
 
 const ctx = {
   ...config,
-  contacto: { ...C, whatsappNumero: waNumero, whatsappUrl: waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), correoUrl: C.correo ? 'mailto:' + C.correo : '', telefonoUrl: C.telefono ? 'tel:' + C.telefono.replace(/[^\d+]/g, '') : '' },
+  contacto: { ...C, whatsappVisible: waNumero.startsWith('57') && waNumero.length === 12 ? `+57 ${waNumero.slice(2, 5)} ${waNumero.slice(5, 8)} ${waNumero.slice(8)}` : (waNumero ? '+' + waNumero : ''), whatsappNumero: waNumero, whatsappUrl: waUrl(C.mensajeWhatsappGeneral || 'Hola Edicar'), correoUrl: C.correo ? 'mailto:' + C.correo : '', telefonoUrl: C.telefono ? 'tel:' + C.telefono.replace(/[^\d+]/g, '') : '' },
   redes: R,
   dominio,
   hay: {
