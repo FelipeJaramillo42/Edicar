@@ -38,14 +38,5 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# Dominio canónico: edicarsas.com → www.edicarsas.com
-[[redirects]]
-  from = "https://edicarsas.com/*"
-  to = "https://www.edicarsas.com/:splat"
-  status = 301
-  force = true
-[[redirects]]
-  from = "http://edicarsas.com/*"
-  to = "https://www.edicarsas.com/:splat"
-  status = 301
-  force = true
+# La redirección entre edicarsas.com y www.edicarsas.com la maneja Netlify
+# (Name and address → dominio principal). No agregar reglas aquí: causan bucles.
