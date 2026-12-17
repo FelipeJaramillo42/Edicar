@@ -131,7 +131,7 @@ Incluye validación, protección anti-spam (honeypot) y casilla obligatoria de a
 
    *(Verifique el valor del registro A que Netlify indique en su panel; elimine registros A/AAAA/CNAME anteriores para `@` y `www` que apunten al sitio viejo. **No toque** los registros `MX`, `TXT` (SPF/DKIM) ni otros de correo.)*
 5. Espere la propagación (minutos hasta 48 h). Netlify emite el certificado **HTTPS** automáticamente.
-6. En Netlify el dominio principal es `edicarsas.com`; `www.edicarsas.com` redirige a él. Si se cambia el principal, actualice `sitio.dominio` en `site.config.json`.
+6. En Netlify el dominio principal es `www.edicarsas.com`; `edicarsas.com` redirige a él. Si se cambia el principal, actualice `sitio.dominio` en `site.config.json`.
 
 Cada vez que se suba un cambio al repositorio (por ejemplo, un `catalogo.json` nuevo), Netlify reconstruye y publica el sitio solo.
 
@@ -142,7 +142,7 @@ Cada vez que se suba un cambio al repositorio (por ejemplo, un `catalogo.json` n
 - **Hosting tradicional (cPanel):** ejecute `npm run build` y suba el contenido de `dist/` a `public_html`. Configure el formulario con `endpoint`.
 
 ### Después de publicar
-- Registre el sitio en [Google Search Console](https://search.google.com/search-console) (verificación por registro DNS `TXT`) y envíe `https://edicarsas.com/sitemap.xml`.
+- Registre el sitio en [Google Search Console](https://search.google.com/search-console) (verificación por registro DNS `TXT`) y envíe `https://www.edicarsas.com/sitemap.xml`.
 - Cree o actualice el Perfil de Empresa en Google con el enlace al sitio.
 
 ## 7. SEO incluido
