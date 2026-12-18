@@ -35,6 +35,27 @@
   ],
   "productos": [
     {
+      "id": "camiseta-basica-regular-fit-tela-fria",
+      "nombre": "Camiseta básica regular fit tela fría unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex.",
+      "referencia": "RTF",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-basica-tela-fria-modelo.webp",
+        "/assets/img/productos/camiseta-basica-tela-fria.webp",
+        "/assets/img/productos/camiseta-basica-tela-fria-colores.webp"
+      ],
+      "enfoque": "50% 15%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": true,
+      "deportivo": false,
+      "activo": true
+    },
+    {
       "id": "camiseta-oversize-algodon-peruano",
       "nombre": "Camiseta oversize",
       "categoria": "camisetas-basicas",
@@ -194,26 +215,6 @@
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
-      "deportivo": false,
-      "activo": true
-    },
-    {
-      "id": "camiseta-basica-regular-fit-tela-fria",
-      "nombre": "Camiseta básica regular fit tela fría unisex",
-      "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex.",
-      "referencia": "RTF",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/camiseta-basica-tela-fria.webp",
-        "/assets/img/productos/camiseta-basica-tela-fria-colores.webp"
-      ],
-      "enfoque": "66% 50%",
-      "ilustracion": "camiseta",
-      "tono": "#1c1c1c",
-      "destacado": false,
       "deportivo": false,
       "activo": true
     },
