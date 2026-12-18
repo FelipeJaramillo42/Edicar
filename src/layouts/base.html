@@ -60,9 +60,17 @@
   <!-- @include footer.html -->
   <!-- @if hay.flotantes -->
   <div class="floats">
-    <!-- @if hay.instagram -->
-    <a class="ig-float" href="{{redes.instagram}}" target="_blank" rel="noopener" aria-label="Síguenos en Instagram" data-track="instagram-flotante">{{icon:instagram}}</a>
-    <!-- @endif -->
+    <div class="soc-floats">
+      <!-- @if hay.tiktok -->
+      <a class="soc-float soc-float--tt" href="{{redes.tiktok}}" target="_blank" rel="noopener" aria-label="Síguenos en TikTok" data-track="tiktok-flotante">{{icon:tiktok}}</a>
+      <!-- @endif -->
+      <!-- @if hay.facebook -->
+      <a class="soc-float soc-float--fb" href="{{redes.facebook}}" target="_blank" rel="noopener" aria-label="Síguenos en Facebook" data-track="facebook-flotante">{{icon:facebook}}</a>
+      <!-- @endif -->
+      <!-- @if hay.instagram -->
+      <a class="soc-float soc-float--ig" href="{{redes.instagram}}" target="_blank" rel="noopener" aria-label="Síguenos en Instagram" data-track="instagram-flotante">{{icon:instagram}}</a>
+      <!-- @endif -->
+    </div>
     <!-- @if hay.whatsapp -->
     <a class="wa-float" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="whatsapp-flotante">
       {{icon:whatsapp}}<span class="wa-float__label">¿Te ayudamos?</span>
