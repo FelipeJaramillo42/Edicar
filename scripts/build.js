@@ -278,6 +278,8 @@ const ctx = {
     whatsapp: !!waNumero,
     canales: !!(waNumero || C.telefono || C.correo || C.direccion || C.ciudad || C.horario),
     redes: REDES.some(([k]) => R[k]),
+    instagram: !!R.instagram,
+    flotantes: !!(waNumero || R.instagram),
     correo: !!C.correo,
     ga: !!(config.analitica && config.analitica.googleAnalyticsId),
     formEndpoint: config.formulario.proveedor === 'endpoint' && !!config.formulario.endpoint,

@@ -58,10 +58,17 @@
   </main>
 
   <!-- @include footer.html -->
-  <!-- @if hay.whatsapp -->
-  <a class="wa-float" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="whatsapp-flotante">
-    {{icon:whatsapp}}<span class="wa-float__label">¿Te ayudamos?</span>
-  </a>
+  <!-- @if hay.flotantes -->
+  <div class="floats">
+    <!-- @if hay.instagram -->
+    <a class="ig-float" href="{{redes.instagram}}" target="_blank" rel="noopener" aria-label="Síguenos en Instagram" data-track="instagram-flotante">{{icon:instagram}}</a>
+    <!-- @endif -->
+    <!-- @if hay.whatsapp -->
+    <a class="wa-float" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="whatsapp-flotante">
+      {{icon:whatsapp}}<span class="wa-float__label">¿Te ayudamos?</span>
+    </a>
+    <!-- @endif -->
+  </div>
   <!-- @endif -->
 
   <script src="/assets/js/config.js?v={{build.v}}" defer></script>

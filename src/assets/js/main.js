@@ -36,7 +36,7 @@
 
   /* ---------------- Cabecera al hacer scroll ---------------- */
   var lastY = window.scrollY, ticking = false;
-  var waFloat = $('.wa-float');
+  var waFloat = $('.floats');
   function onScroll() {
     var y = window.scrollY;
     if (header) {
