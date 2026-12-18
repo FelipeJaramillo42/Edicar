@@ -56,6 +56,29 @@
       "activo": true
     },
     {
+      "id": "bluson-boxy-fit-rayas",
+      "nombre": "Blusón Boxy Fit corto a rayas",
+      "categoria": "otras-prendas",
+      "descripcion": "Blusón corto de corte boxy fit a rayas, en tela de algodón con cuello rib.",
+      "referencia": "",
+      "nota": "Descuento mayorista",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/bluson-boxy-rayas-cafe.webp",
+        "/assets/img/productos/bluson-boxy-rayas-azul.webp",
+        "/assets/img/productos/bluson-boxy-fit-rayas.webp",
+        "/assets/img/productos/bluson-corto-rayas.webp"
+      ],
+      "enfoque": "50% 55%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": true,
+      "deportivo": false,
+      "activo": true
+    },
+    {
       "id": "camiseta-oversize-algodon-peruano",
       "nombre": "Camiseta oversize",
       "categoria": "camisetas-basicas",
@@ -169,7 +192,7 @@
       "enfoque": "50% 50%",
       "ilustracion": "conjunto",
       "tono": "#1c1c1c",
-      "destacado": true,
+      "destacado": false,
       "deportivo": false,
       "activo": true
     },
@@ -195,27 +218,6 @@
       "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "bluson-boxy-fit-rayas",
-      "nombre": "Blusón corto a rayas",
-      "categoria": "otras-prendas",
-      "descripcion": "Blusón corto a rayas en tela de algodón, con cuello rib.",
-      "referencia": "",
-      "nota": "Descuento mayorista",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/bluson-boxy-fit-rayas.webp",
-        "/assets/img/productos/bluson-corto-rayas.webp"
-      ],
-      "enfoque": "50% 60%",
-      "ilustracion": "camiseta",
-      "tono": "#1c1c1c",
-      "destacado": true,
-      "deportivo": false,
       "activo": true
     },
     {
