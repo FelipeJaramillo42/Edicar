@@ -713,15 +713,7 @@ main:focus { outline: none; }
 /* 5 categorías: la primera ocupa 2 columnas */
 @media (min-width: 701px) { .cat-grid--n5 .cat-card:first-child { grid-column: span 2; } }
 
-/* Botones flotantes (Instagram + WhatsApp), por encima de la insignia de Netlify */
+/* Botón flotante de WhatsApp, por encima de la insignia de Netlify */
 .floats { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 52px); z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; transform: translateY(220px); transition: transform .6s var(--ease-out); }
 .floats.is-visible { transform: none; }
 .floats .wa-float { position: static; transform: none; }
-.soc-floats { display: flex; flex-direction: row; gap: 10px; padding-right: 3px; }
-.soc-float { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--white); box-shadow: 0 12px 26px -10px rgba(19, 38, 48, .55); transition: transform .3s var(--ease); }
-.soc-float:hover { transform: scale(1.07); }
-.soc-float .icon { width: 22px; height: 22px; }
-.soc-float--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-.soc-float--fb { background: #1877f2; }
-.soc-float--tt { background: #111; box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .12); }
-@media (max-width: 600px) { .soc-float { width: 44px; height: 44px; } .soc-floats { padding-right: 0; gap: 8px; } }
