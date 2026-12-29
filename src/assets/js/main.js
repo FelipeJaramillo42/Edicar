@@ -95,6 +95,8 @@
     $('[data-pd-title]', dlg).textContent = p.nombre;
     $('[data-pd-ref]', dlg).textContent = p.referencia ? 'Referencia: ' + p.referencia : '';
     $('[data-pd-desc]', dlg).textContent = p.descripcion || '';
+    var mRow = $('[data-pd-mayor-row]', dlg);
+    if (mRow) { mRow.hidden = !p.precioMayor; if (p.precioMayor) $('[data-pd-mayor]', dlg).innerHTML = esc(fmt(p.precioMayor.precio)) + ' <span class="pd-muted">c/u desde ' + p.precioMayor.desde + ' unidades</span>'; }
     var nota = $('[data-pd-nota]', dlg); if (nota) { nota.textContent = p.nota || ''; nota.hidden = !p.nota; }
     $('[data-pd-colors]', dlg).innerHTML = p.colores.length
       ? '<span class="pd-colors">' + p.colores.map(function (c) { return '<span><i style="--sw:' + esc(c.hex || '#ccc') + '"></i>' + esc(c.nombre) + '</span>'; }).join('') + '</span>'

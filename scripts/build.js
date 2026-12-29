@@ -150,6 +150,7 @@ function tarjetaProducto(p, i) {
     ${p.nota ? `<p class="product-card__nota">${esc(p.nota)}</p>` : ''}
     <p class="product-card__desc">${esc(p.descripcion)}</p>
     ${swatches}
+    ${p.precioMayor ? `<p class="product-card__mayor">Por mayor (${p.precioMayor.desde}+ und.): <strong>${esc(fmtPrecio(p.precioMayor.precio))}</strong> c/u</p>` : ''}
     ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}
     <div class="product-card__foot">
       <span class="product-card__price">${p.precio != null ? (p.precioDesde ? 'Desde ' : '') + esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>

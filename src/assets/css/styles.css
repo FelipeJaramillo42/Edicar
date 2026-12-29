@@ -717,3 +717,8 @@ main:focus { outline: none; }
 .floats { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 52px); z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; transform: translateY(220px); transition: transform .6s var(--ease-out); }
 .floats.is-visible { transform: none; }
 .floats .wa-float { position: static; transform: none; }
+
+/* Precio por mayor */
+.product-card__mayor { margin: 0; font-size: .78rem; color: var(--gray-700); }
+.product-card__mayor strong { color: var(--ink); font-weight: 600; }
+[data-pd-mayor-row][hidden] { display: none; }

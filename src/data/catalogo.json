@@ -48,7 +48,7 @@
       "id": "camiseta-basica-regular-fit-tela-fria",
       "nombre": "Camiseta básica regular fit tela fría unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex. Tela suave, liviana y fresca que brinda una caída fluida que no se deforma.",
+      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex. Tela suave, liviana y fresca, con una caída fluida que no se deforma. Disponible en 11 colores.",
       "referencia": "RTF",
       "colores": [
         {
@@ -104,6 +104,10 @@
       ],
       "precio": 26000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 23000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-basica-tela-fria-modelo.webp",
         "/assets/img/productos/camiseta-basica-tela-fria.webp",
@@ -123,7 +127,7 @@
       "id": "bluson-boxy-fit-rayas",
       "nombre": "Blusón Boxy Fit corto a rayas",
       "categoria": "blusones-tops",
-      "descripcion": "Blusón corto de corte boxy fit a rayas, en tela de algodón con cuello rib. Tela algodón premium.",
+      "descripcion": "Blusón corto de corte boxy fit a rayas, en tela de algodón premium con cuello rib. Talla única.",
       "referencia": "BRA",
       "nota": "Descuento mayorista",
       "colores": [],
@@ -132,6 +136,7 @@
       ],
       "precio": 23000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/bluson-boxy-rayas-cafe.webp",
         "/assets/img/productos/bluson-boxy-rayas-azul.webp",
@@ -154,7 +159,7 @@
       "id": "camiseta-oversize-algodon-peruano",
       "nombre": "Camiseta oversize",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta de corte oversize en 100% algodón peruano de 260 gramos, con cuello rib.",
+      "descripcion": "Camiseta de corte oversize en 100% algodón peruano de 260 gramos, con cuello rib. Disponible en 12 colores.",
       "referencia": "OP",
       "colores": [
         {
@@ -214,6 +219,10 @@
       ],
       "precio": 33000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 28000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-oversize-algodon-peruano.webp",
         "/assets/img/productos/camiseta-oversize-algodon-peruano-tienda-1.webp"
@@ -329,7 +338,7 @@
       "id": "chompa-perchada-unisex",
       "nombre": "Chompa perchada gruesa unisex",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Buzo con capota en tela perchada gruesa, unisex, con bolsillo canguro y cordones. Chompa tela perchada unisex 100% poliéster.",
+      "descripcion": "Buzo con capota en tela perchada gruesa, 100% poliéster, unisex, con bolsillo canguro y cordones. Disponible en 19 colores.",
       "referencia": "CHP",
       "colores": [
         {
@@ -417,6 +426,10 @@
       ],
       "precio": 36000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 34000
+      },
       "imagenes": [
         "/assets/img/productos/chompa-perchada-unisex.webp",
         "/assets/img/productos/chompa-perchada-unisex-tienda-1.webp",
@@ -436,7 +449,7 @@
       "id": "camiseta-oversize-algodon-peruano-310",
       "nombre": "Camiseta oversize algodón peruano 310 g unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex.",
+      "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex. Disponible en 6 colores.",
       "referencia": "OAP",
       "colores": [
         {
@@ -472,6 +485,10 @@
       ],
       "precio": 40000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 36000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-oversize-algodon-peruano-310-modelo.webp",
         "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp",
@@ -491,7 +508,7 @@
       "id": "pantalon-vena-bota-ancha",
       "nombre": "Pantalón vena bota ancha tela burda",
       "categoria": "sudaderas",
-      "descripcion": "Pantalón de bota ancha con vena frontal y cordón en la cintura. Vena bota ancha tela burda.",
+      "descripcion": "Pantalón de bota ancha en tela burda, con vena frontal y cordón en la cintura. Disponible en 26 colores.",
       "referencia": "012",
       "colores": [
         {
@@ -605,6 +622,10 @@
       ],
       "precio": 26000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 25500
+      },
       "imagenes": [
         "/assets/img/productos/pantalon-vena-bota-ancha.webp",
         "/assets/img/productos/pantalon-vena-bota-ancha-tienda-1.webp",
@@ -624,7 +645,7 @@
       "id": "jogger-clasico-rayas",
       "nombre": "Jogger clásico de rayas",
       "categoria": "sudaderas",
-      "descripcion": "Jogger clásico con rayas laterales, pretina elástica y cordón en la cintura. Jogger clásico tela burda.",
+      "descripcion": "Jogger clásico en tela burda, con rayas laterales, pretina elástica y cordón en la cintura. Disponible en 16 colores.",
       "referencia": "JCR",
       "colores": [
         {
@@ -698,6 +719,7 @@
       ],
       "precio": 26000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/jogger-clasico-rayas.webp",
         "/assets/img/productos/jogger-clasico-rayas-tienda-1.webp",
@@ -716,7 +738,7 @@
       "id": "short-burda-dama",
       "nombre": "Short burda dama",
       "categoria": "shorts-pantalonetas",
-      "descripcion": "Short para dama en tela burda, con cordón en la cintura. Una opción para todos los días. Tela burda. Cordón ajustable. 245 g. Composición: 65% poliéster - 35% algodón. Tela delicada.",
+      "descripcion": "Short para dama en tela burda de 245 gramos, con cordón ajustable. Composición: 65% poliéster, 35% algodón. Tela delicada. Una opción para todos los días. Disponible en 32 colores.",
       "referencia": "SH",
       "colores": [
         {
@@ -854,6 +876,10 @@
       ],
       "precio": 15000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 14500
+      },
       "imagenes": [
         "/assets/img/productos/short-burda-dama.webp",
         "/assets/img/productos/short-burda-dama-tienda-1.webp",
@@ -873,7 +899,7 @@
       "id": "camiseta-regular-fit-algodon-peruano-310",
       "nombre": "Camiseta básica regular fit algodón peruano 310 g unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "",
+      "descripcion": "Camiseta básica de corte regular fit en algodón peruano de 310 gramos, unisex. Disponible en 6 colores.",
       "referencia": "BRF",
       "colores": [
         {
@@ -909,6 +935,10 @@
       ],
       "precio": 36000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 33000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-1.webp",
         "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-2.webp",
@@ -927,7 +957,7 @@
       "id": "camiseta-oversize-tela-dubai-cuello-rib",
       "nombre": "Camiseta oversize tela Dubái cuello rib 260 g unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "",
+      "descripcion": "Camiseta de corte oversize en tela Dubái de 260 gramos, con cuello rib. Unisex. Disponible en 15 colores.",
       "referencia": "",
       "colores": [
         {
@@ -999,6 +1029,10 @@
       ],
       "precio": 30000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 26000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-1.webp",
         "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-2.webp",
@@ -1017,7 +1051,7 @@
       "id": "camiseta-oversize-tela-dubai-cuello-liso",
       "nombre": "Camiseta oversize tela Dubái cuello liso 260 g unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "",
+      "descripcion": "Camiseta de corte oversize en tela Dubái de 260 gramos, con cuello liso. Unisex. Disponible en 12 colores.",
       "referencia": "CHD",
       "colores": [
         {
@@ -1077,6 +1111,10 @@
       ],
       "precio": 26000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 24000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-1.webp",
         "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-2.webp",
@@ -1095,7 +1133,7 @@
       "id": "camiseta-regular-fit-azafran-220",
       "nombre": "Camiseta básica regular fit Azafrán 220 g unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta básica 100% algodón.",
+      "descripcion": "Camiseta básica de corte regular fit en 100% algodón Azafrán de 220 gramos. Unisex. Disponible en 12 colores.",
       "referencia": "",
       "colores": [
         {
@@ -1154,6 +1192,10 @@
       ],
       "precio": 23000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 20000
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-1.webp",
         "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-2.webp",
@@ -1172,7 +1214,7 @@
       "id": "camiseta-licra-algodon-caballero",
       "nombre": "Camiseta básica licra algodón caballero",
       "categoria": "camisetas-basicas",
-      "descripcion": "Descubre la combinación perfecta entre suavidad, frescura y ajuste con nuestras prendas confeccionadas en licra algodón de primera calidad. Elige entre 27 tonos vibrantes y neutros diseñados para combinar con cualquier estilo.",
+      "descripcion": "Camiseta básica para caballero en licra algodón de primera calidad: suave, fresca y de buen ajuste. Disponible en 27 colores.",
       "referencia": "CH",
       "colores": [
         {
@@ -1293,6 +1335,10 @@
       ],
       "precio": 12000,
       "precioDesde": true,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 11500
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-1.webp",
         "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-2.webp",
@@ -1311,7 +1357,7 @@
       "id": "camiseta-licra-algodon-dama",
       "nombre": "Camiseta básica licra algodón dama",
       "categoria": "camisetas-basicas",
-      "descripcion": "Licra algodón.",
+      "descripcion": "Camiseta básica para dama en licra algodón. Disponible en 25 colores.",
       "referencia": "002",
       "colores": [
         {
@@ -1422,6 +1468,10 @@
       ],
       "precio": 10000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 9500
+      },
       "imagenes": [
         "/assets/img/productos/camiseta-licra-algodon-dama-tienda-1.webp",
         "/assets/img/productos/camiseta-licra-algodon-dama-tienda-2.webp",
@@ -1437,10 +1487,433 @@
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-dama-0f45a7/"
     },
     {
+      "id": "camiseta-licra-algodon-hombre-estampado-navideno",
+      "nombre": "Camiseta básica licra algodón hombre con estampado navideño",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica para hombre en licra algodón, con estampado navideño tamaño carta. 12 diseños disponibles. Disponible en 28 colores.",
+      "referencia": "CH",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 19000,
+      "precioDesde": false,
+      "precioMayor": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-licra-algodon-hombre-estampado-navideno-tienda-1.webp",
+        "/assets/img/productos/camiseta-licra-algodon-hombre-estampado-navideno-tienda-2.webp",
+        "/assets/img/productos/camiseta-licra-algodon-hombre-estampado-navideno-tienda-3.webp",
+        "/assets/img/productos/camiseta-licra-algodon-hombre-estampado-navideno-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-hombre-63e7da/"
+    },
+    {
+      "id": "camiseta-licra-algodon-dama-estampado-carta",
+      "nombre": "Camiseta básica licra algodón dama con estampado navideño (tamaño carta)",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica para dama en licra algodón, con estampado navideño tamaño carta. 17 diseños disponibles. Disponible en 27 colores.",
+      "referencia": "CD",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        }
+      ],
+      "tallas": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 17000,
+      "precioDesde": true,
+      "precioMayor": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-carta-tienda-1.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-carta-tienda-2.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-carta-tienda-3.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-carta-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-dama-64c487/"
+    },
+    {
+      "id": "camiseta-licra-algodon-dama-estampado-tabloide",
+      "nombre": "Camiseta básica licra algodón dama con estampado navideño (tamaño tabloide)",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica para dama en licra algodón, con estampado navideño tamaño tabloide. Disponible en 28 colores.",
+      "referencia": "CD",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        }
+      ],
+      "tallas": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 25000,
+      "precioDesde": false,
+      "precioMayor": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-tabloide-tienda-1.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-tabloide-tienda-2.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-tabloide-tienda-3.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-estampado-tabloide-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-dama-bf6fda/"
+    },
+    {
       "id": "bluson-corto-rayas-tela-galleta",
       "nombre": "Blusón corto rayas tela galleta",
       "categoria": "blusones-tops",
-      "descripcion": "Tela fresca, suave y cómoda.",
+      "descripcion": "Blusón corto a rayas en tela galleta. Tela fresca, suave y cómoda. Talla única. Disponible en 4 colores.",
       "referencia": "",
       "colores": [
         {
@@ -1465,6 +1938,7 @@
       ],
       "precio": 20000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/bluson-corto-rayas-tela-galleta-tienda-1.webp"
       ],
@@ -1480,7 +1954,7 @@
       "id": "bluson-corto-tela-burda",
       "nombre": "Blusón corto tela burda",
       "categoria": "blusones-tops",
-      "descripcion": "Blusón corto.",
+      "descripcion": "Blusón corto en tela burda. Talla única. Disponible en 23 colores.",
       "referencia": "BBU",
       "colores": [
         {
@@ -1581,6 +2055,10 @@
       ],
       "precio": 13500,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 13000
+      },
       "imagenes": [
         "/assets/img/productos/bluson-corto-tela-burda-tienda-1.webp",
         "/assets/img/productos/bluson-corto-tela-burda-tienda-2.webp",
@@ -1599,7 +2077,7 @@
       "id": "crop-top-burda",
       "nombre": "Crop top burda",
       "categoria": "blusones-tops",
-      "descripcion": "Crop top burda.",
+      "descripcion": "Crop top en tela burda. Talla única. Disponible en 20 colores.",
       "referencia": "TBU",
       "colores": [
         {
@@ -1688,6 +2166,7 @@
       ],
       "precio": 7000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/crop-top-burda-tienda-1.webp",
         "/assets/img/productos/crop-top-burda-tienda-2.webp",
@@ -1706,7 +2185,7 @@
       "id": "top-rib",
       "nombre": "Top rib",
       "categoria": "blusones-tops",
-      "descripcion": "Crop top en tela rib.",
+      "descripcion": "Crop top en tela rib. Talla única. Disponible en 6 colores.",
       "referencia": "TRU",
       "colores": [
         {
@@ -1739,6 +2218,7 @@
       ],
       "precio": 13000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/top-rib-tienda-1.webp",
         "/assets/img/productos/top-rib-tienda-2.webp",
@@ -1756,7 +2236,7 @@
       "id": "esqueleto-rib",
       "nombre": "Esqueleto rib",
       "categoria": "blusones-tops",
-      "descripcion": "Esqueleto en tela rib.",
+      "descripcion": "Esqueleto en tela rib. Talla única. Disponible en 13 colores.",
       "referencia": "ERU",
       "colores": [
         {
@@ -1817,6 +2297,7 @@
       ],
       "precio": 14000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/esqueleto-rib-tienda-1.webp",
         "/assets/img/productos/esqueleto-rib-tienda-2.webp",
@@ -1835,7 +2316,7 @@
       "id": "jogger-clasico-tela-burda-dama",
       "nombre": "Jogger clásico tela burda dama 245 g",
       "categoria": "sudaderas",
-      "descripcion": "El balance ideal entre confort, resistencia y estilo urbano. Confeccionado en tela burda de tacto suave y excelente caída, este jogger clásico está pensado para acompañarte en tu día a día, entrenamientos o momentos de descanso sin perder la horma. Elige tu estilo favorito entre una amplia paleta de.",
+      "descripcion": "Jogger clásico para dama en tela burda de 245 gramos, de tacto suave y excelente caída. Pensado para el día a día, los entrenamientos o el descanso, sin perder la horma. Disponible en 28 colores.",
       "referencia": "009",
       "colores": [
         {
@@ -1959,6 +2440,10 @@
       ],
       "precio": 21500,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 21000
+      },
       "imagenes": [
         "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-1.webp",
         "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-2.webp",
@@ -1977,7 +2462,7 @@
       "id": "jogger-clasico-hombre",
       "nombre": "Jogger clásico hombre",
       "categoria": "sudaderas",
-      "descripcion": "Jogger clásico de hombre tela burda.",
+      "descripcion": "Jogger clásico para hombre en tela burda. Disponible en 10 colores.",
       "referencia": "JH",
       "colores": [
         {
@@ -2029,6 +2514,10 @@
       ],
       "precio": 24000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 23500
+      },
       "imagenes": [
         "/assets/img/productos/jogger-clasico-hombre-tienda-1.webp",
         "/assets/img/productos/jogger-clasico-hombre-tienda-2.webp",
@@ -2047,7 +2536,7 @@
       "id": "jogger-perchado-unisex",
       "nombre": "Jogger perchado unisex",
       "categoria": "sudaderas",
-      "descripcion": "",
+      "descripcion": "Jogger en tela perchada, unisex. Disponible en 8 colores.",
       "referencia": "JP",
       "colores": [
         {
@@ -2089,6 +2578,10 @@
       ],
       "precio": 24000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 22000
+      },
       "imagenes": [],
       "ilustracion": "sudadera",
       "tono": "#1c1c1c",
@@ -2101,7 +2594,7 @@
       "id": "jogger-cargo-resorte",
       "nombre": "Jogger cargo resorte",
       "categoria": "sudaderas",
-      "descripcion": "Cargo resorte tela burda.",
+      "descripcion": "Jogger cargo con resorte en tela burda. Disponible en 11 colores.",
       "referencia": "CR",
       "colores": [
         {
@@ -2155,6 +2648,10 @@
       ],
       "precio": 27000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 26500
+      },
       "imagenes": [
         "/assets/img/productos/jogger-cargo-resorte-tienda-1.webp",
         "/assets/img/productos/jogger-cargo-resorte-tienda-2.webp",
@@ -2173,7 +2670,7 @@
       "id": "pantalon-vena-bota-ancha-tela-galleta",
       "nombre": "Pantalón vena bota ancha tela galleta",
       "categoria": "sudaderas",
-      "descripcion": "",
+      "descripcion": "Pantalón vena bota ancha en tela galleta. Talla única. Disponible en 13 colores.",
       "referencia": "BAG",
       "colores": [
         {
@@ -2234,6 +2731,10 @@
       ],
       "precio": 30000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 29500
+      },
       "imagenes": [
         "/assets/img/productos/pantalon-vena-bota-ancha-tela-galleta-tienda-1.webp",
         "/assets/img/productos/pantalon-vena-bota-ancha-tela-galleta-tienda-2.webp"
@@ -2250,7 +2751,7 @@
       "id": "capri-tela-burda",
       "nombre": "Capri tela burda",
       "categoria": "sudaderas",
-      "descripcion": "Tela burda.",
+      "descripcion": "Capri en tela burda. Disponible en 29 colores.",
       "referencia": "004",
       "colores": [
         {
@@ -2376,6 +2877,10 @@
       ],
       "precio": 18000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 17500
+      },
       "imagenes": [
         "/assets/img/productos/capri-tela-burda-tienda-1.webp",
         "/assets/img/productos/capri-tela-burda-tienda-2.webp",
@@ -2394,7 +2899,7 @@
       "id": "pantaloneta-burda-caballero",
       "nombre": "Pantaloneta burda caballero",
       "categoria": "shorts-pantalonetas",
-      "descripcion": "Tela burda. Cordón ajustable. 245 g. Composición: 65% poliéster - 35% algodón. Tela delicada.",
+      "descripcion": "Pantaloneta para caballero en tela burda de 245 gramos, con cordón ajustable. Composición: 65% poliéster, 35% algodón. Tela delicada. Disponible en 13 colores.",
       "referencia": "PB",
       "colores": [
         {
@@ -2456,6 +2961,10 @@
       ],
       "precio": 18500,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 18000
+      },
       "imagenes": [
         "/assets/img/productos/pantaloneta-burda-caballero-tienda-1.webp"
       ],
@@ -2471,7 +2980,7 @@
       "id": "conjunto-portofino-caballero",
       "nombre": "Conjunto Portofino caballero 320 g",
       "categoria": "conjuntos-deportivos",
-      "descripcion": "",
+      "descripcion": "Conjunto Portofino para caballero en tela de 320 gramos. Camiseta oversize en tallas S, M, L y XL; pantalón en tallas S/M y L/XL. Disponible en 7 colores.",
       "referencia": "PTF",
       "colores": [
         {
@@ -2513,6 +3022,10 @@
       ],
       "precio": 82000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 80000
+      },
       "imagenes": [
         "/assets/img/productos/conjunto-portofino-caballero-tienda-1.webp",
         "/assets/img/productos/conjunto-portofino-caballero-tienda-2.webp",
@@ -2531,7 +3044,7 @@
       "id": "conjunto-surko-caballero",
       "nombre": "Conjunto Surko caballero 300 g",
       "categoria": "conjuntos-deportivos",
-      "descripcion": "",
+      "descripcion": "Conjunto Surko para caballero en tela de 300 gramos. Camiseta en talla única; pantaloneta en tallas S/M y L/XL. Disponible en 6 colores.",
       "referencia": "",
       "colores": [
         {
@@ -2565,6 +3078,7 @@
       ],
       "precio": 60000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [],
       "ilustracion": "conjunto",
       "tono": "#1c1c1c",
@@ -2577,7 +3091,7 @@
       "id": "chompa-con-cierre-perchada-unisex",
       "nombre": "Chompa con cierre perchada unisex",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Chompa con cierre perchada unisex.",
+      "descripcion": "Chompa con cierre en tela perchada, unisex. Disponible en 14 colores.",
       "referencia": "CHC",
       "colores": [
         {
@@ -2645,6 +3159,10 @@
       ],
       "precio": 40000,
       "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 38000
+      },
       "imagenes": [
         "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-1.webp",
         "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-2.webp",
@@ -2663,7 +3181,7 @@
       "id": "buso-cuello-redondo-unisex",
       "nombre": "Buso cuello redondo unisex",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Buso cuello redondo unisex algodón.",
+      "descripcion": "Buso cuello redondo unisex en algodón.",
       "referencia": "BP",
       "colores": [
         {
@@ -2678,6 +3196,7 @@
       ],
       "precio": 30000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/buso-cuello-redondo-unisex-tienda-1.webp"
       ],
@@ -2693,7 +3212,7 @@
       "id": "buso-cuello-redondo-tela-burda-dama",
       "nombre": "Buso cuello redondo tela burda dama",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Buso cuello redondo tela burda.",
+      "descripcion": "Buso cuello redondo para dama en tela burda. Disponible en 23 colores.",
       "referencia": "BU",
       "colores": [
         {
@@ -2795,6 +3314,7 @@
       ],
       "precio": 22000,
       "precioDesde": false,
+      "precioMayor": null,
       "imagenes": [
         "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-1.webp",
         "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-2.webp",
@@ -2808,6 +3328,130 @@
       "deportivo": false,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/buso-cuello-redondo-tela-burda-649f50/"
+    },
+    {
+      "id": "buso-cuello-redondo-tela-burda-dama-estampado-navideno",
+      "nombre": "Buso cuello redondo tela burda dama con estampado navideño",
+      "categoria": "buzos-chaquetas",
+      "descripcion": "Buso cuello redondo para dama en tela burda, con estampado navideño tamaño carta. Disponible en 23 colores.",
+      "referencia": "",
+      "colores": [
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 30000,
+      "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 29500
+      },
+      "imagenes": [
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-estampado-navideno-tienda-1.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-estampado-navideno-tienda-2.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-estampado-navideno-tienda-3.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-estampado-navideno-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "buzo",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/buso-cuello-redondo-tela-burda-51b6d3/"
     }
   ]
 }
