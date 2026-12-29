@@ -102,7 +102,7 @@
     $('[data-pd-sizes]', dlg).innerHTML = p.tallas.length
       ? '<span class="pd-sizes">' + p.tallas.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span>'
       : '<span class="pd-muted">Consultar disponibilidad</span>';
-    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? esc(fmt(p.precio)) : '<span class="pd-muted">Precio a consultar</span>';
+    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? (p.precioDesde ? 'Desde ' : '') + esc(fmt(p.precio)) : '<span class="pd-muted">Precio a consultar</span>';
 
     var media = $('[data-pd-media]', dlg);
     if (p.imagenes && p.imagenes.length) {

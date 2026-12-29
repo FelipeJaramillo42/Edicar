@@ -152,7 +152,7 @@ function tarjetaProducto(p, i) {
     ${swatches}
     ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}
     <div class="product-card__foot">
-      <span class="product-card__price">${p.precio != null ? esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
+      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? 'Desde ' : '') + esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
       <a class="btn btn--sm ${wa ? 'btn--wa' : 'btn--dark'}" href="${esc(consultaHref(p))}"${wa ? ' target="_blank" rel="noopener"' : ''} data-track="consulta">
         ${wa ? icon('whatsapp') : ''}Consultar
       </a>

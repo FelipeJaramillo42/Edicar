@@ -8,14 +8,24 @@
       "descripcion": "Prendas esenciales y versátiles para todos los días."
     },
     {
+      "slug": "blusones-tops",
+      "nombre": "Blusones y tops",
+      "descripcion": "Blusones, crop tops y esqueletos para combinar a tu estilo."
+    },
+    {
       "slug": "camisetas-deportivas",
       "nombre": "Camisetas deportivas",
       "descripcion": "Diseñadas para acompañar el movimiento."
     },
     {
       "slug": "sudaderas",
-      "nombre": "Sudaderas",
-      "descripcion": "Comodidad para entrenar, descansar o salir."
+      "nombre": "Sudaderas y pantalones",
+      "descripcion": "Joggers, pantalones y capris para entrenar, descansar o salir."
+    },
+    {
+      "slug": "shorts-pantalonetas",
+      "nombre": "Shorts y pantalonetas",
+      "descripcion": "Frescura y comodidad para el día a día."
     },
     {
       "slug": "conjuntos-deportivos",
@@ -38,69 +48,188 @@
       "id": "camiseta-basica-regular-fit-tela-fria",
       "nombre": "Camiseta básica regular fit tela fría unisex",
       "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex.",
+      "descripcion": "Camiseta básica lisa de corte regular fit en tela fría de 240 gramos, unisex. Tela suave, liviana y fresca que brinda una caída fluida que no se deforma.",
       "referencia": "RTF",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Verde botella",
+          "hex": "#0f4d2c"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Mantequilla",
+          "hex": "#f4e3a8"
+        },
+        {
+          "nombre": "Marfil",
+          "hex": "#f4efe1"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 26000,
+      "precioDesde": false,
       "imagenes": [
         "/assets/img/productos/camiseta-basica-tela-fria-modelo.webp",
         "/assets/img/productos/camiseta-basica-tela-fria.webp",
-        "/assets/img/productos/camiseta-basica-tela-fria-colores.webp"
+        "/assets/img/productos/camiseta-basica-tela-fria-colores.webp",
+        "/assets/img/productos/camiseta-basica-regular-fit-tela-fria-tienda-1.webp",
+        "/assets/img/productos/camiseta-basica-regular-fit-tela-fria-tienda-2.webp"
       ],
       "enfoque": "50% 15%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-regular-fit-tela-fria-240g-caballero-991203/"
     },
     {
       "id": "bluson-boxy-fit-rayas",
       "nombre": "Blusón Boxy Fit corto a rayas",
-      "categoria": "otras-prendas",
-      "descripcion": "Blusón corto de corte boxy fit a rayas, en tela de algodón con cuello rib.",
-      "referencia": "",
+      "categoria": "blusones-tops",
+      "descripcion": "Blusón corto de corte boxy fit a rayas, en tela de algodón con cuello rib. Tela algodón premium.",
+      "referencia": "BRA",
       "nota": "Descuento mayorista",
       "colores": [],
-      "tallas": [],
-      "precio": null,
+      "tallas": [
+        "Única"
+      ],
+      "precio": 23000,
+      "precioDesde": false,
       "imagenes": [
         "/assets/img/productos/bluson-boxy-rayas-cafe.webp",
         "/assets/img/productos/bluson-boxy-rayas-azul.webp",
         "/assets/img/productos/bluson-boxy-fit-rayas.webp",
-        "/assets/img/productos/bluson-corto-rayas.webp"
+        "/assets/img/productos/bluson-corto-rayas.webp",
+        "/assets/img/productos/bluson-boxy-fit-rayas-tienda-1.webp",
+        "/assets/img/productos/bluson-boxy-fit-rayas-tienda-2.webp",
+        "/assets/img/productos/bluson-boxy-fit-rayas-tienda-3.webp",
+        "/assets/img/productos/bluson-boxy-fit-rayas-tienda-4.webp"
       ],
       "enfoque": "50% 55%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bluson-corto-rayas-tela-algodon-c0098c/"
     },
     {
       "id": "camiseta-oversize-algodon-peruano",
       "nombre": "Camiseta oversize",
       "categoria": "camisetas-basicas",
       "descripcion": "Camiseta de corte oversize en 100% algodón peruano de 260 gramos, con cuello rib.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "referencia": "OP",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Caramelo",
+          "hex": "#b5713a"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Camel oscuro",
+          "hex": "#9c7449"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Verde pasto",
+          "hex": "#5aa832"
+        },
+        {
+          "nombre": "Amarillo claro",
+          "hex": "#f6eaa0"
+        },
+        {
+          "nombre": "Camel claro",
+          "hex": "#d6b48a"
+        },
+        {
+          "nombre": "Vainilla",
+          "hex": "#f3e5ab"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 33000,
+      "precioDesde": false,
       "imagenes": [
-        "/assets/img/productos/camiseta-oversize-algodon-peruano.webp"
+        "/assets/img/productos/camiseta-oversize-algodon-peruano.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-tienda-1.webp"
       ],
       "enfoque": "50% 72%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-oversize-algodon-peruano-260g-unisex-a78631/"
     },
     {
       "id": "bluson-boxy-fit-algodon-peruano",
       "nombre": "Blusón Boxy Fit",
-      "categoria": "camisetas-basicas",
+      "categoria": "blusones-tops",
       "descripcion": "Blusón de corte boxy fit en 100% algodón peruano de 250 gramos.",
       "referencia": "",
       "colores": [],
@@ -200,102 +329,2485 @@
       "id": "chompa-perchada-unisex",
       "nombre": "Chompa perchada gruesa unisex",
       "categoria": "buzos-chaquetas",
-      "descripcion": "Buzo con capota en tela perchada gruesa, unisex, con bolsillo canguro y cordones.",
-      "referencia": "",
-      "colores": [],
+      "descripcion": "Buzo con capota en tela perchada gruesa, unisex, con bolsillo canguro y cordones. Chompa tela perchada unisex 100% poliéster.",
+      "referencia": "CHP",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Azul cielo / azul bebé",
+          "hex": "#8cc3eb"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Verde menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Menta oscuro",
+          "hex": "#6cc2a1"
+        }
+      ],
       "tallas": [
         "S",
         "M",
         "L",
         "XL"
       ],
-      "precio": null,
+      "precio": 36000,
+      "precioDesde": false,
       "imagenes": [
-        "/assets/img/productos/chompa-perchada-unisex.webp"
+        "/assets/img/productos/chompa-perchada-unisex.webp",
+        "/assets/img/productos/chompa-perchada-unisex-tienda-1.webp",
+        "/assets/img/productos/chompa-perchada-unisex-tienda-2.webp",
+        "/assets/img/productos/chompa-perchada-unisex-tienda-3.webp",
+        "/assets/img/productos/chompa-perchada-unisex-tienda-4.webp"
       ],
       "enfoque": "50% 62%",
       "ilustracion": "buzo",
       "tono": "#1c1c1c",
       "destacado": true,
       "deportivo": true,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/chompa-perchada-unisex-3308e9/"
     },
     {
       "id": "camiseta-oversize-algodon-peruano-310",
       "nombre": "Camiseta oversize algodón peruano 310 g unisex",
       "categoria": "camisetas-basicas",
       "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "referencia": "OAP",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 40000,
+      "precioDesde": false,
       "imagenes": [
         "/assets/img/productos/camiseta-oversize-algodon-peruano-310-modelo.webp",
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp"
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-1.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-2.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-3.webp"
       ],
       "enfoque": "50% 40%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": false,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-algodon-peruano-310-gramos-8e76da/"
     },
     {
       "id": "pantalon-vena-bota-ancha",
-      "nombre": "Pantalón vena bota ancha",
+      "nombre": "Pantalón vena bota ancha tela burda",
       "categoria": "sudaderas",
-      "descripcion": "Pantalón de bota ancha con vena frontal y cordón en la cintura.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "descripcion": "Pantalón de bota ancha con vena frontal y cordón en la cintura. Vena bota ancha tela burda.",
+      "referencia": "012",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 26000,
+      "precioDesde": false,
       "imagenes": [
-        "/assets/img/productos/pantalon-vena-bota-ancha.webp"
+        "/assets/img/productos/pantalon-vena-bota-ancha.webp",
+        "/assets/img/productos/pantalon-vena-bota-ancha-tienda-1.webp",
+        "/assets/img/productos/pantalon-vena-bota-ancha-tienda-2.webp",
+        "/assets/img/productos/pantalon-vena-bota-ancha-tienda-3.webp",
+        "/assets/img/productos/pantalon-vena-bota-ancha-tienda-4.webp"
       ],
       "enfoque": "50% 50%",
       "ilustracion": "sudadera",
       "tono": "#1c1c1c",
       "destacado": false,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bota-ancha-2dd6e6/"
     },
     {
       "id": "jogger-clasico-rayas",
       "nombre": "Jogger clásico de rayas",
       "categoria": "sudaderas",
-      "descripcion": "Jogger clásico con rayas laterales, pretina elástica y cordón en la cintura.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "descripcion": "Jogger clásico con rayas laterales, pretina elástica y cordón en la cintura. Jogger clásico tela burda.",
+      "referencia": "JCR",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Vainilla",
+          "hex": "#f3e5ab"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Salmón",
+          "hex": "#f4a28c"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Amarillo pastel",
+          "hex": "#f8e9a1"
+        },
+        {
+          "nombre": "Azul bebé claro",
+          "hex": "#cfe4f6"
+        },
+        {
+          "nombre": "Azul bebé oscuro",
+          "hex": "#7fb2dd"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 26000,
+      "precioDesde": false,
       "imagenes": [
-        "/assets/img/productos/jogger-clasico-rayas.webp"
+        "/assets/img/productos/jogger-clasico-rayas.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-1.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-2.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-3.webp"
       ],
       "enfoque": "50% 50%",
       "ilustracion": "sudadera",
       "tono": "#1c1c1c",
       "destacado": false,
       "deportivo": true,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-clasico-de-rayas-40dbf8/"
     },
     {
       "id": "short-burda-dama",
       "nombre": "Short burda dama",
-      "categoria": "otras-prendas",
-      "descripcion": "Short para dama en tela burda, con cordón en la cintura. Una opción para todos los días.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
+      "categoria": "shorts-pantalonetas",
+      "descripcion": "Short para dama en tela burda, con cordón en la cintura. Una opción para todos los días. Tela burda. Cordón ajustable. 245 g. Composición: 65% poliéster - 35% algodón. Tela delicada.",
+      "referencia": "SH",
+      "colores": [
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Amarillo pastel",
+          "hex": "#f8e9a1"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Azul bebé claro",
+          "hex": "#cfe4f6"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 15000,
+      "precioDesde": false,
       "imagenes": [
-        "/assets/img/productos/short-burda-dama.webp"
+        "/assets/img/productos/short-burda-dama.webp",
+        "/assets/img/productos/short-burda-dama-tienda-1.webp",
+        "/assets/img/productos/short-burda-dama-tienda-2.webp",
+        "/assets/img/productos/short-burda-dama-tienda-3.webp",
+        "/assets/img/productos/short-burda-dama-tienda-4.webp"
       ],
       "enfoque": "50% 60%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
       "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/short-36c473/"
+    },
+    {
+      "id": "camiseta-regular-fit-algodon-peruano-310",
+      "nombre": "Camiseta básica regular fit algodón peruano 310 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "",
+      "referencia": "BRF",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 36000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-1.webp",
+        "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-2.webp",
+        "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-3.webp",
+        "/assets/img/productos/camiseta-regular-fit-algodon-peruano-310-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
       "deportivo": false,
-      "activo": true
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-regular-fit-algodon-peruano-310-gramos-2430e1/"
+    },
+    {
+      "id": "camiseta-oversize-tela-dubai-cuello-rib",
+      "nombre": "Camiseta oversize tela Dubái cuello rib 260 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "",
+      "referencia": "",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Gris",
+          "hex": "#9a9a9a"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Amarillo pastel",
+          "hex": "#f8e9a1"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde botella",
+          "hex": "#0f4d2c"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 30000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-1.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-2.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-3.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-rib-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-oversize-tela-dubai-cuello-rib-260g-unisex-af7999/"
+    },
+    {
+      "id": "camiseta-oversize-tela-dubai-cuello-liso",
+      "nombre": "Camiseta oversize tela Dubái cuello liso 260 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "",
+      "referencia": "CHD",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Verde botella",
+          "hex": "#0f4d2c"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 26000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-1.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-2.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-3.webp",
+        "/assets/img/productos/camiseta-oversize-tela-dubai-cuello-liso-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/oversize-tela-dubai-hombre-0a30c5/"
+    },
+    {
+      "id": "camiseta-regular-fit-azafran-220",
+      "nombre": "Camiseta básica regular fit Azafrán 220 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta básica 100% algodón.",
+      "referencia": "",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Verde seco",
+          "hex": "#8a8d5a"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Amarillo pastel",
+          "hex": "#f8e9a1"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        }
+      ],
+      "tallas": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 23000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-1.webp",
+        "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-2.webp",
+        "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-3.webp",
+        "/assets/img/productos/camiseta-regular-fit-azafran-220-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-100-algodon-2800b7/"
+    },
+    {
+      "id": "camiseta-licra-algodon-caballero",
+      "nombre": "Camiseta básica licra algodón caballero",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Descubre la combinación perfecta entre suavidad, frescura y ajuste con nuestras prendas confeccionadas en licra algodón de primera calidad. Elige entre 27 tonos vibrantes y neutros diseñados para combinar con cualquier estilo.",
+      "referencia": "CH",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "precio": 12000,
+      "precioDesde": true,
+      "imagenes": [
+        "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-1.webp",
+        "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-2.webp",
+        "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-3.webp",
+        "/assets/img/productos/camiseta-licra-algodon-caballero-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-hombre-ef65ac/"
+    },
+    {
+      "id": "camiseta-licra-algodon-dama",
+      "nombre": "Camiseta básica licra algodón dama",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Licra algodón.",
+      "referencia": "002",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        }
+      ],
+      "tallas": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 10000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/camiseta-licra-algodon-dama-tienda-1.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-tienda-2.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-tienda-3.webp",
+        "/assets/img/productos/camiseta-licra-algodon-dama-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-basica-licra-algodon-dama-0f45a7/"
+    },
+    {
+      "id": "bluson-corto-rayas-tela-galleta",
+      "nombre": "Blusón corto rayas tela galleta",
+      "categoria": "blusones-tops",
+      "descripcion": "Tela fresca, suave y cómoda.",
+      "referencia": "",
+      "colores": [
+        {
+          "nombre": "Rayas azul",
+          "hex": "#2f5fa8"
+        },
+        {
+          "nombre": "Rayas verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Rayas camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Rayas guayaba",
+          "hex": "#f08a7c"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 20000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/bluson-corto-rayas-tela-galleta-tienda-1.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bluson-rayas-tela-galleta-d42ce8/"
+    },
+    {
+      "id": "bluson-corto-tela-burda",
+      "nombre": "Blusón corto tela burda",
+      "categoria": "blusones-tops",
+      "descripcion": "Blusón corto.",
+      "referencia": "BBU",
+      "colores": [
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 13500,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/bluson-corto-tela-burda-tienda-1.webp",
+        "/assets/img/productos/bluson-corto-tela-burda-tienda-2.webp",
+        "/assets/img/productos/bluson-corto-tela-burda-tienda-3.webp",
+        "/assets/img/productos/bluson-corto-tela-burda-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bluson-corto-tela-burda-81b966/"
+    },
+    {
+      "id": "crop-top-burda",
+      "nombre": "Crop top burda",
+      "categoria": "blusones-tops",
+      "descripcion": "Crop top burda.",
+      "referencia": "TBU",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 7000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/crop-top-burda-tienda-1.webp",
+        "/assets/img/productos/crop-top-burda-tienda-2.webp",
+        "/assets/img/productos/crop-top-burda-tienda-3.webp",
+        "/assets/img/productos/crop-top-burda-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/crop-top-burda-4c34aa/"
+    },
+    {
+      "id": "top-rib",
+      "nombre": "Top rib",
+      "categoria": "blusones-tops",
+      "descripcion": "Crop top en tela rib.",
+      "referencia": "TRU",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 13000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/top-rib-tienda-1.webp",
+        "/assets/img/productos/top-rib-tienda-2.webp",
+        "/assets/img/productos/top-rib-tienda-3.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/top-rib-a9b03a/"
+    },
+    {
+      "id": "esqueleto-rib",
+      "nombre": "Esqueleto rib",
+      "categoria": "blusones-tops",
+      "descripcion": "Esqueleto en tela rib.",
+      "referencia": "ERU",
+      "colores": [
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 14000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/esqueleto-rib-tienda-1.webp",
+        "/assets/img/productos/esqueleto-rib-tienda-2.webp",
+        "/assets/img/productos/esqueleto-rib-tienda-3.webp",
+        "/assets/img/productos/esqueleto-rib-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/esqueleto-rib-003d83/"
+    },
+    {
+      "id": "jogger-clasico-tela-burda-dama",
+      "nombre": "Jogger clásico tela burda dama 245 g",
+      "categoria": "sudaderas",
+      "descripcion": "El balance ideal entre confort, resistencia y estilo urbano. Confeccionado en tela burda de tacto suave y excelente caída, este jogger clásico está pensado para acompañarte en tu día a día, entrenamientos o momentos de descanso sin perder la horma. Elige tu estilo favorito entre una amplia paleta de.",
+      "referencia": "009",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 21500,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-1.webp",
+        "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-2.webp",
+        "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-3.webp",
+        "/assets/img/productos/jogger-clasico-tela-burda-dama-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-clasico-e42f03/"
+    },
+    {
+      "id": "jogger-clasico-hombre",
+      "nombre": "Jogger clásico hombre",
+      "categoria": "sudaderas",
+      "descripcion": "Jogger clásico de hombre tela burda.",
+      "referencia": "JH",
+      "colores": [
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 24000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/jogger-clasico-hombre-tienda-1.webp",
+        "/assets/img/productos/jogger-clasico-hombre-tienda-2.webp",
+        "/assets/img/productos/jogger-clasico-hombre-tienda-3.webp",
+        "/assets/img/productos/jogger-clasico-hombre-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-clasico-hombre-0b379b/"
+    },
+    {
+      "id": "jogger-perchado-unisex",
+      "nombre": "Jogger perchado unisex",
+      "categoria": "sudaderas",
+      "descripcion": "",
+      "referencia": "JP",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 24000,
+      "precioDesde": false,
+      "imagenes": [],
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-perchado-unisex-5b1a03/"
+    },
+    {
+      "id": "jogger-cargo-resorte",
+      "nombre": "Jogger cargo resorte",
+      "categoria": "sudaderas",
+      "descripcion": "Cargo resorte tela burda.",
+      "referencia": "CR",
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 27000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/jogger-cargo-resorte-tienda-1.webp",
+        "/assets/img/productos/jogger-cargo-resorte-tienda-2.webp",
+        "/assets/img/productos/jogger-cargo-resorte-tienda-3.webp",
+        "/assets/img/productos/jogger-cargo-resorte-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/cargo-resorte-c8613e/"
+    },
+    {
+      "id": "pantalon-vena-bota-ancha-tela-galleta",
+      "nombre": "Pantalón vena bota ancha tela galleta",
+      "categoria": "sudaderas",
+      "descripcion": "",
+      "referencia": "BAG",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Vainilla",
+          "hex": "#f3e5ab"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Mantequilla",
+          "hex": "#f4e3a8"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "precio": 30000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/pantalon-vena-bota-ancha-tela-galleta-tienda-1.webp",
+        "/assets/img/productos/pantalon-vena-bota-ancha-tela-galleta-tienda-2.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bota-ancha-tela-galleta-6cbadc/"
+    },
+    {
+      "id": "capri-tela-burda",
+      "nombre": "Capri tela burda",
+      "categoria": "sudaderas",
+      "descripcion": "Tela burda.",
+      "referencia": "004",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Morado",
+          "hex": "#6a3d9a"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Azul oscuro",
+          "hex": "#1d2a4a"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Vinotinto",
+          "hex": "#6b1b2a"
+        },
+        {
+          "nombre": "Mostaza",
+          "hex": "#d1a52a"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Mandarina",
+          "hex": "#f7893b"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 18000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/capri-tela-burda-tienda-1.webp",
+        "/assets/img/productos/capri-tela-burda-tienda-2.webp",
+        "/assets/img/productos/capri-tela-burda-tienda-3.webp",
+        "/assets/img/productos/capri-tela-burda-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "sudadera",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/capri-aae381/"
+    },
+    {
+      "id": "pantaloneta-burda-caballero",
+      "nombre": "Pantaloneta burda caballero",
+      "categoria": "shorts-pantalonetas",
+      "descripcion": "Tela burda. Cordón ajustable. 245 g. Composición: 65% poliéster - 35% algodón. Tela delicada.",
+      "referencia": "PB",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Gris oscuro",
+          "hex": "#4a4a4a"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 18500,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/pantaloneta-burda-caballero-tienda-1.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "pantaloneta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/pantaloneta-burda-hombre-8f8c36/"
+    },
+    {
+      "id": "conjunto-portofino-caballero",
+      "nombre": "Conjunto Portofino caballero 320 g",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "",
+      "referencia": "PTF",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Verde claro",
+          "hex": "#9ccc8a"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 82000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-1.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-2.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-3.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/conjunto-portofino-caballero-320-gramos-677639/"
+    },
+    {
+      "id": "conjunto-surko-caballero",
+      "nombre": "Conjunto Surko caballero 300 g",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "",
+      "referencia": "",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Azul",
+          "hex": "#2f5fa8"
+        },
+        {
+          "nombre": "Vainilla",
+          "hex": "#f3e5ab"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 60000,
+      "precioDesde": false,
+      "imagenes": [],
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/conjunto-surko-caballero-25b432/"
+    },
+    {
+      "id": "chompa-con-cierre-perchada-unisex",
+      "nombre": "Chompa con cierre perchada unisex",
+      "categoria": "buzos-chaquetas",
+      "descripcion": "Chompa con cierre perchada unisex.",
+      "referencia": "CHC",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Azul cielo / azul bebé",
+          "hex": "#8cc3eb"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 40000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-1.webp",
+        "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-2.webp",
+        "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-3.webp",
+        "/assets/img/productos/chompa-con-cierre-perchada-unisex-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "buzo",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/chompa-con-cierre-perchada-872cac/"
+    },
+    {
+      "id": "buso-cuello-redondo-unisex",
+      "nombre": "Buso cuello redondo unisex",
+      "categoria": "buzos-chaquetas",
+      "descripcion": "Buso cuello redondo unisex algodón.",
+      "referencia": "BP",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        }
+      ],
+      "tallas": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 30000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/buso-cuello-redondo-unisex-tienda-1.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "buzo",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/buso-cuello-redondo-unisex-53d2d6/"
+    },
+    {
+      "id": "buso-cuello-redondo-tela-burda-dama",
+      "nombre": "Buso cuello redondo tela burda dama",
+      "categoria": "buzos-chaquetas",
+      "descripcion": "Buso cuello redondo tela burda.",
+      "referencia": "BU",
+      "colores": [
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Azul rey",
+          "hex": "#2346b0"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Verde militar",
+          "hex": "#4b5320"
+        },
+        {
+          "nombre": "Verde Antioquia",
+          "hex": "#1f8a3b"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
+        },
+        {
+          "nombre": "Verde menta",
+          "hex": "#a8e0c8"
+        },
+        {
+          "nombre": "Azul cielo",
+          "hex": "#6fb7e8"
+        },
+        {
+          "nombre": "Naranja",
+          "hex": "#f26b21"
+        },
+        {
+          "nombre": "Amarillo taxi",
+          "hex": "#f6c400"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Rosado barbie",
+          "hex": "#f06fb0"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Azul bebé",
+          "hex": "#a9cfee"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        }
+      ],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 22000,
+      "precioDesde": false,
+      "imagenes": [
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-1.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-2.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-3.webp",
+        "/assets/img/productos/buso-cuello-redondo-tela-burda-dama-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "buzo",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/buso-cuello-redondo-tela-burda-649f50/"
     }
   ]
 }
