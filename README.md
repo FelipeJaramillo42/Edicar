@@ -111,13 +111,21 @@ Mientras no haya fotos, el sitio muestra ilustraciones vectoriales de cada tipo 
 - **`endpoint`**: envía los datos a un servicio como [Formspree](https://formspree.io); ponga su URL en `formulario.endpoint` (la política de seguridad la permite sola).
 - **`netlify`**: solo si el sitio vuelve a Netlify (usa Netlify Forms).
 
-## 6. Publicar en Cloudflare Pages y conectar edicarsas.com
+## 6. Publicar (GitHub Pages) y dominio edicarsas.com
 
-1. En [dash.cloudflare.com](https://dash.cloudflare.com) → *Workers y Pages* → *Crear* → *Pages* → *Conectar a Git* → repositorio `edicar`.
-2. Configuración de compilación: comando `npm run build`, directorio de salida `dist` (Node 20 se toma de `.node-version`).
-3. Dominio: agregue `edicarsas.com` como sitio en Cloudflare (plan Free). Cloudflare importa los registros DNS de GoDaddy: **verifique que estén los de correo** (`MX`, `TXT` de SPF/DMARC, `autodiscover`, `selector1/2._domainkey` si existen, smtp2go) antes de cambiar los servidores de nombres en GoDaddy.
-4. En el proyecto de Pages → *Dominios personalizados* → agregue `edicarsas.com` y `www.edicarsas.com`. Cree una *Regla de redirección* `www.edicarsas.com/*` → `https://edicarsas.com/$1` (301).
-5. Cada cambio subido a GitHub se publica solo. El build genera `dist/_headers` (seguridad y caché), que Cloudflare aplica automáticamente.
+El sitio se publica solo con GitHub Pages cada vez que se sube un cambio a `main` (`.github/workflows/pages.yml`). El DNS se sigue manejando en **GoDaddy**:
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | felipejaramillo42.github.io |
+
+No toque los registros de correo (MX, TXT, autodiscover, enterprise*, smtp2go). El build crea `dist/CNAME` con el dominio de `sitio.dominio`. En *Settings → Pages* active **Enforce HTTPS** cuando GitHub emita el certificado.
+
+GitHub Pages no admite cabeceras propias: la política de seguridad (CSP) se agrega como `<meta>` en cada página. `dist/_headers` sirve si algún día se publica en Cloudflare o Netlify.
 
 ## 7. SEO incluido
 

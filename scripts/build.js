@@ -540,6 +540,17 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisall
     ['/admin/*', { 'X-Robots-Tag': 'noindex, nofollow' }]
   ];
   fs.writeFileSync(path.join(DIST, '_headers'), reglas.map(([r, h]) => r + '\n' + Object.entries(h).map(([k, v]) => `  ${k}: ${v}`).join('\n')).join('\n\n') + '\n');
+  // Hosting sin cabeceras propias (GitHub Pages): la misma política va como <meta> en cada página
+  const cspMeta = csp.split('; ').filter((d) => !/^(frame-ancestors|upgrade-insecure-requests)/.test(d)).join('; ');
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
+    const fp = path.join(DIST, f);
+    const html = fs.readFileSync(fp, 'utf8');
+    if (html.includes('http-equiv="Content-Security-Policy"')) continue;
+    fs.writeFileSync(fp, html.replace(/<head>/i, `<head>\n  <meta http-equiv="Content-Security-Policy" content="${cspMeta}">\n  <meta name="referrer" content="strict-origin-when-cross-origin">`));
+  }
+  // Dominio propio para GitHub Pages
+  fs.writeFileSync(path.join(DIST, 'CNAME'), dominio.replace(/^https?:\/\//, '').replace(/\/$/, '') + '\n');
+  fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 }
 
 // Avisos útiles para el administrador
