@@ -328,6 +328,19 @@
       if (firstInvalid) { firstInvalid.focus(); status.className = 'form__status is-error'; status.textContent = 'Revisa los campos marcados.'; return; }
 
       var fd = new FormData(form);
+      if (CFG.formulario && CFG.formulario.proveedor === 'whatsapp' && CFG.whatsapp) {
+        var lineas = ['Hola Edicar, les escribo desde la página web.'];
+        [['nombre', 'Nombre'], ['correo', 'Correo'], ['telefono', 'Teléfono'], ['empresa', 'Empresa']].forEach(function (c) {
+          var v = (fd.get(c[0]) || '').toString().trim(); if (v) lineas.push(c[1] + ': ' + v);
+        });
+        lineas.push('', (fd.get('mensaje') || '').toString().trim());
+        var url = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(lineas.join('\n'));
+        var w = window.open(url, '_blank');
+        if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+        form.hidden = true; success.hidden = false; success.focus();
+        track('formulario_enviado', { formulario: 'contacto', canal: 'whatsapp' });
+        return;
+      }
       var endpoint = CFG.formulario && CFG.formulario.proveedor === 'endpoint' && CFG.formulario.endpoint;
       var req = endpoint
         ? fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })

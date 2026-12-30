@@ -36,8 +36,9 @@
   },
   "formulario": {
     "_proveedor": "'netlify' (recomendado si publica en Netlify, no requiere configuración) o 'endpoint' (Formspree, Getform, Basin, etc.: pegue la URL en 'endpoint').",
-    "proveedor": "netlify",
-    "endpoint": ""
+    "proveedor": "whatsapp",
+    "endpoint": "",
+    "_nota": "proveedor: 'whatsapp' (el formulario arma el mensaje y abre WhatsApp), 'endpoint' (Formspree u otro servicio, poner la URL en endpoint) o 'netlify'."
   },
   "imagenes": {
     "_info": "Fotografías de ambientación (rutas dentro de src/assets/img/). 'enfoque' = parte visible de la foto ('50% 50%' = centro). hero: 3 fotos para la portada (principal, superior, inferior). Vacío = composición gráfica.",

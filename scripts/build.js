@@ -284,7 +284,8 @@ const ctx = {
     correo: !!C.correo,
     ga: !!(config.analitica && config.analitica.googleAnalyticsId),
     formEndpoint: config.formulario.proveedor === 'endpoint' && !!config.formulario.endpoint,
-    netlify: config.formulario.proveedor !== 'endpoint'
+    netlify: config.formulario.proveedor === 'netlify',
+    formWhatsapp: config.formulario.proveedor === 'whatsapp'
   },
   legalv: {
     razonSocial: config.empresa.razonSocial,
@@ -457,17 +458,23 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   '\n</urlset>\n');
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /gracias/\n\nSitemap: ${dominio}/sitemap.xml\n`);
 
-// Política de seguridad de contenido (CSP) → dist/_headers
+// Cabeceras HTTP (seguridad + caché) → dist/_headers (formato que leen Cloudflare Pages y Netlify)
 {
   const ga = config.analitica && config.analitica.googleAnalyticsId;
   let formOrigen = '';
   try { if (config.formulario.proveedor === 'endpoint' && config.formulario.endpoint) formOrigen = new URL(config.formulario.endpoint).origin; } catch (e) { warn('formulario.endpoint no es una URL válida.'); }
   const gaHosts = ga ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
+  // Hash de cada script en línea de las páginas generadas (no se permite ningún otro script en línea)
+  const hashes = new Set();
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(DIST, f), 'utf8');
+    for (const m of html.matchAll(/<script(?![^>]*\ssrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)) {
+      hashes.add("'sha256-" + require('crypto').createHash('sha256').update(m[1]).digest('base64') + "'");
+    }
+  }
   const csp = [
     "default-src 'self'",
-    // 'unsafe-inline': la insignia de Netlify (plan gratis) crea un iframe con scripts en línea que no se pueden
-    // conocer por hash. Los scripts externos siguen limitados a este dominio.
-    "script-src 'self' 'unsafe-inline'" + (ga ? ' https://www.googletagmanager.com' : ''),
+    "script-src 'self' " + [...hashes].join(' ') + (ga ? ' https://www.googletagmanager.com' : ''),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:" + gaHosts,
     "font-src 'self' data:",
@@ -478,7 +485,24 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisall
     "object-src 'none'",
     'upgrade-insecure-requests'
   ].join('; ');
-  fs.writeFileSync(path.join(DIST, '_headers'), `/*\n  Content-Security-Policy: ${csp}\n  Cross-Origin-Opener-Policy: same-origin\n`);
+  const inmutable = 'public, max-age=31536000, immutable';
+  const reglas = [
+    ['/*', {
+      'Content-Security-Policy': csp,
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+      'Cross-Origin-Opener-Policy': 'same-origin'
+    }],
+    ['/assets/css/*', { 'Cache-Control': inmutable }],
+    ['/assets/js/*', { 'Cache-Control': inmutable }],
+    ['/assets/fonts/*', { 'Cache-Control': inmutable }],
+    ['/assets/img/*', { 'Cache-Control': 'public, max-age=604800' }],
+    ['/admin/*', { 'X-Robots-Tag': 'noindex, nofollow' }]
+  ];
+  fs.writeFileSync(path.join(DIST, '_headers'), reglas.map(([r, h]) => r + '\n' + Object.entries(h).map(([k, v]) => `  ${k}: ${v}`).join('\n')).join('\n\n') + '\n');
 }
 
 // Avisos útiles para el administrador

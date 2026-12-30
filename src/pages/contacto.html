@@ -39,7 +39,7 @@
     <details class="contact__form-wrap form-toggle reveal"<!-- @if !hay.whatsapp --> open<!-- @endif -->>
       <summary class="form-toggle__summary"><span><span class="form-toggle__title">¿Prefieres dejarnos un mensaje?</span><span class="form-toggle__hint">Escríbenos por aquí y te contactamos.</span></span><span class="form-toggle__icon" aria-hidden="true"></span></summary>
       <form class="form" name="contacto" method="POST"
-        <!-- @if hay.formEndpoint -->action="{{formulario.endpoint}}"<!-- @else -->action="/gracias/" data-netlify="true" netlify-honeypot="empresa_web"<!-- @endif -->
+        <!-- @if hay.formEndpoint -->action="{{formulario.endpoint}}"<!-- @endif --><!-- @if hay.netlify -->action="/gracias/" data-netlify="true" netlify-honeypot="empresa_web"<!-- @endif --><!-- @if hay.formWhatsapp -->action="#"<!-- @endif -->
         novalidate data-contact-form>
         <input type="hidden" name="form-name" value="contacto">
         <input type="hidden" name="_subject" value="Nuevo mensaje desde edicarsas.com">
@@ -81,7 +81,7 @@
 
         <div class="form__footer">
           <button class="btn btn--dark btn--block-sm" type="submit" data-submit>
-            <span class="btn__label">Enviar mensaje</span> {{icon:arrow-right}}
+            <span class="btn__label"><!-- @if hay.formWhatsapp -->Enviar por WhatsApp<!-- @else -->Enviar mensaje<!-- @endif --></span> {{icon:arrow-right}}
           </button>
           <p class="form__status" role="status" aria-live="polite" data-status></p>
         </div>
@@ -90,7 +90,7 @@
       <div class="form-success" data-success hidden tabindex="-1">
         <span class="form-success__icon">{{icon:check}}</span>
         <h2 class="h3">¡Gracias por escribirnos!</h2>
-        <p>Recibimos tu mensaje. Nuestro equipo se pondrá en contacto contigo lo antes posible.</p>
+        <p><!-- @if hay.formWhatsapp -->Abrimos WhatsApp con tu mensaje listo: solo toca «Enviar» en el chat. Nuestro equipo te responderá lo antes posible.<!-- @else -->Recibimos tu mensaje. Nuestro equipo se pondrá en contacto contigo lo antes posible.<!-- @endif --></p>
         <a class="btn btn--outline" href="/catalogo/">Seguir explorando</a>
       </div>
     </details>
