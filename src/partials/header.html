@@ -1,5 +1,15 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__msg"><strong>Precios por mayor</strong> desde 6 unidades<span class="topbar__sep" aria-hidden="true">·</span><span class="topbar__extra">Pedidos y asesoría por WhatsApp</span></p>
+    <!-- @if hay.whatsapp --><a class="topbar__wa" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} {{contacto.whatsappVisible}}</a><!-- @endif -->
+  </div>
+</div>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" data-nav-toggle>
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
     <a class="brand" href="/" aria-label="Edicar · Inicio">
       <img class="brand__logo brand__logo--dark" src="/assets/img/marca/logo-edicar-240.png" alt="" width="56" height="56"><img class="brand__logo brand__logo--light" src="/assets/img/marca/logo-edicar-claro-240.png" alt="" width="56" height="56">
       <span class="brand__text">
@@ -8,30 +18,36 @@
       </span>
     </a>
 
-    <nav class="nav" id="menu-principal" aria-label="Menú principal" data-nav-panel>
+    <form class="hsearch" action="/catalogo/" method="get" role="search">
+      <label class="sr-only" for="hsearch-q">Buscar productos</label>
+      <input id="hsearch-q" type="search" name="q" placeholder="Buscar camisetas, joggers, referencia…" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar">{{icon:search}}</button>
+    </form>
+
+    <div class="site-header__actions">
+      <a class="icon-btn hsearch-mobile" href="/catalogo/#buscar" aria-label="Buscar productos">{{icon:search}}</a>
+      <!-- @if hay.whatsapp -->
+      <a class="btn btn--sm btn--wa site-header__cta" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} <span>Pedir por WhatsApp</span></a>
+      <!-- @else -->
+      <a class="btn btn--sm btn--dark site-header__cta" href="/contacto/">Cotizar</a>
+      <!-- @endif -->
+    </div>
+  </div>
+
+  <nav class="nav" id="menu-principal" aria-label="Menú principal" data-nav-panel>
+    <div class="container nav__inner">
       <ul class="nav__list">
-        <li><a class="nav__link" data-nav="inicio" href="/">Inicio</a></li>
+        <li><a class="nav__link" data-nav="catalogo" href="/catalogo/">Ver todo</a></li>
+        {{{bloques.navCategorias}}}
+        <li class="nav__sep" aria-hidden="true"></li>
+        <li><a class="nav__link" data-nav="deportiva" href="/coleccion-deportiva/">Deportiva</a></li>
         <li><a class="nav__link" data-nav="nosotros" href="/nosotros/">Nosotros</a></li>
-        <li><a class="nav__link" data-nav="catalogo" href="/catalogo/">Catálogo</a></li>
-        <li><a class="nav__link" data-nav="deportiva" href="/coleccion-deportiva/">Colección deportiva</a></li>
         <li><a class="nav__link" data-nav="contacto" href="/contacto/">Contacto</a></li>
       </ul>
       <div class="nav__mobile-extra">
-        <p class="nav__slogan">Tu estilo comienza <em>con lo esencial</em></p>
+        <p class="nav__slogan">Tu estilo comienza con lo esencial</p>
         {{{bloques.redes}}}
       </div>
-    </nav>
-
-    <div class="site-header__actions">
-      <a class="icon-btn" href="/catalogo/#buscar" aria-label="Buscar productos">{{icon:search}}</a>
-      <!-- @if hay.whatsapp -->
-      <a class="btn btn--sm btn--light site-header__cta" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">Cotizar</a>
-      <!-- @else -->
-      <a class="btn btn--sm btn--light site-header__cta" href="/contacto/">Cotizar</a>
-      <!-- @endif -->
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" data-nav-toggle>
-        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
-      </button>
     </div>
-  </div>
+  </nav>
 </header>

@@ -132,32 +132,34 @@ function media(p, alt, eager) {
 function tarjetaProducto(p, i) {
   const busc = [p.nombre, p.descripcion, p.referencia, p.categoriaNombre, ...p.colores.map((c) => c.nombre), ...p.tallas].join(' ').toLowerCase();
   const swatches = p.colores.length
-    ? `<ul class="swatches" aria-label="Colores disponibles">${p.colores.slice(0, 6).map((c) => `<li title="${esc(c.nombre)}"><span style="--sw:${esc(c.hex || '#ccc')}"></span><span class="sr-only">${esc(c.nombre)}</span></li>`).join('')}${p.colores.length > 6 ? `<li class="swatches__more">+${p.colores.length - 6}</li>` : ''}</ul>`
+    ? `<ul class="swatches" aria-label="${p.colores.length} colores disponibles">${p.colores.slice(0, 7).map((c) => `<li title="${esc(c.nombre)}"><span style="--sw:${esc(c.hex || '#ccc')}"></span><span class="sr-only">${esc(c.nombre)}</span></li>`).join('')}${p.colores.length > 7 ? `<li class="swatches__more">+${p.colores.length - 7}</li>` : ''}</ul>`
     : '';
   const wa = waNumero;
+  const segunda = p.imagenes[1] ? `<img class="product-card__alt" src="${esc(p.imagenes[1])}" alt="" width="800" height="1000" loading="lazy" decoding="async">` : '';
+  const badges = [
+    p.nota ? `<span class="badge badge--dark">${esc(p.nota)}</span>` : '',
+    p.precioMayor ? `<span class="badge badge--mayor">Precio por mayor</span>` : '',
+    p.colores.length >= 10 ? `<span class="badge">${p.colores.length} colores</span>` : ''
+  ].filter(Boolean).slice(0, 2).join('');
   return `
 <article class="product-card reveal" id="${esc(p.id)}" data-product="${esc(p.id)}" data-categoria="${esc(p.categoria)}" data-colores="${esc(p.colores.map((c) => c.nombre.toLowerCase()).join('|'))}" data-tallas="${esc(p.tallas.join('|').toLowerCase())}" data-texto="${esc(busc)}" data-precio="${p.precio ?? ''}" data-orden="${i}" style="--d:${(i % 4) * 60}ms">
-  <button class="product-card__media" type="button" data-open-product="${esc(p.id)}" aria-label="Ver detalles: ${esc(p.nombre)}">
-    ${media(p, p.nombre, false)}
-    <span class="product-card__tag">${esc(p.categoriaNombre)}</span>
-    <span class="product-card__view">Ver detalle ${icon('arrow-right')}</span>
+  <button class="product-card__media${segunda ? ' has-alt' : ''}" type="button" data-open-product="${esc(p.id)}" aria-label="Ver detalles: ${esc(p.nombre)}">
+    ${media(p, p.nombre, false)}${segunda}
+    ${badges ? `<span class="product-card__badges">${badges}</span>` : ''}
+    <span class="product-card__view">Vista rápida</span>
   </button>
   <div class="product-card__body">
-    <div class="product-card__head">
-      <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
-      ${p.referencia ? `<span class="product-card__ref">Ref. ${esc(p.referencia)}</span>` : ''}
+    <p class="product-card__cat">${esc(p.categoriaNombre)}${p.referencia ? ` · Ref. ${esc(p.referencia)}` : ''}</p>
+    <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
+    <div class="product-card__prices">
+      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
+      ${p.precioMayor ? `<span class="product-card__mayor">Mayor: <strong>${esc(fmtPrecio(p.precioMayor.precio))}</strong> <small>(${p.precioMayor.desde}+ und.)</small></span>` : ''}
     </div>
-    ${p.nota ? `<p class="product-card__nota">${esc(p.nota)}</p>` : ''}
-    <p class="product-card__desc">${esc(p.descripcion)}</p>
     ${swatches}
-    ${p.precioMayor ? `<p class="product-card__mayor">Por mayor (${p.precioMayor.desde}+ und.): <strong>${esc(fmtPrecio(p.precioMayor.precio))}</strong> c/u</p>` : ''}
     ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}
-    <div class="product-card__foot">
-      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? 'Desde ' : '') + esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
-      <a class="btn btn--sm ${wa ? 'btn--wa' : 'btn--dark'}" href="${esc(consultaHref(p))}"${wa ? ' target="_blank" rel="noopener"' : ''} data-track="consulta">
-        ${wa ? icon('whatsapp') : ''}Consultar
-      </a>
-    </div>
+    <a class="btn btn--sm btn--block ${wa ? 'btn--wa' : 'btn--dark'} product-card__cta" href="${esc(consultaHref(p))}"${wa ? ' target="_blank" rel="noopener"' : ''} data-track="consulta">
+      ${wa ? icon('whatsapp') : ''}Pedir por WhatsApp
+    </a>
   </div>
 </article>`;
 }
@@ -167,20 +169,52 @@ function gridProductos(lista, extraClass) {
   return `<div class="product-grid ${extraClass || ''}">${lista.map(tarjetaProducto).join('')}</div>`;
 }
 
+function fotoCategoria(c) {
+  const src = c.imagen || (productos.find((x) => x.categoria === c.slug && x.imagenes.length) || {}).imagenes?.[0];
+  return src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : '';
+}
 function bloqueCategorias() {
-  return `<div class="cat-grid cat-grid--n${categoriasActivas.length}">${categoriasActivas.map((c, i) => {
-    const p = productos.find((x) => x.categoria === c.slug);
+  return `<ul class="cat-rail">${categoriasActivas.map((c, i) => {
     const n = productos.filter((x) => x.categoria === c.slug).length;
     return `
-  <a class="cat-card reveal" href="/catalogo/?categoria=${esc(c.slug)}" style="--d:${(i % 4) * 70}ms">
-    <span class="cat-card__media${p && p.imagenes.length ? ' cat-card__media--photo' : ''}">${p ? media(p, '', false).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""') : ''}</span>
-    <span class="cat-card__body">
-      <span class="cat-card__num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="cat-card__name">${esc(c.nombre)}</span>
-      <span class="cat-card__count">${n} ${n === 1 ? 'referencia' : 'referencias'} ${icon('arrow-up-right')}</span>
-    </span>
-  </a>`;
-  }).join('')}</div>`;
+  <li class="reveal" style="--d:${(i % 6) * 60}ms"><a class="cat-tile" href="/catalogo/?categoria=${esc(c.slug)}">
+    <span class="cat-tile__img">${fotoCategoria(c)}</span>
+    <span class="cat-tile__name">${esc(c.corto || c.nombre)}</span>
+    <span class="cat-tile__count">${n} ${n === 1 ? 'producto' : 'productos'}</span>
+  </a></li>`;
+  }).join('')}</ul>`;
+}
+
+function heroSlides() {
+  const fotoP = (id, k = 0) => { const p = productos.find((x) => x.id === id); return p && p.imagenes[k] ? p.imagenes[k] : ''; };
+  const S = [
+    { kicker: 'Camisetas básicas', title: 'Básicos que <span>se venden solos</span>', text: 'Tela fría, algodón peruano, licra algodón y más. Muchos colores y tallas S a XL.', href: '/catalogo/?categoria=camisetas-basicas', cta: 'Ver camisetas', imgs: [fotoP('camiseta-basica-regular-fit-tela-fria'), fotoP('camiseta-oversize-algodon-peruano-310')] },
+    { kicker: 'Blusones y tops', title: 'Cortes boxy, <span>rayas y rib</span>', text: 'Blusones, crop tops y esqueletos en talla única para combinar a tu estilo.', href: '/catalogo/?categoria=blusones-tops', cta: 'Ver blusones', imgs: [fotoP('bluson-boxy-fit-rayas'), fotoP('esqueleto-rib')] },
+    { kicker: 'Conjuntos y joggers', title: 'Comodidad <span>para moverte</span>', text: 'Conjuntos, joggers, pantalones bota ancha y chompas perchadas.', href: '/catalogo/?categoria=conjuntos-deportivos', cta: 'Ver conjuntos', imgs: [fotoP('conjunto-urbans-corduroy'), fotoP('chompa-perchada-unisex')] }
+  ];
+  return `<div class="hslider" data-slider aria-roledescription="carrusel" aria-label="Novedades Edicar">
+  <div class="hslider__track">${S.map((s, i) => `
+    <section class="hslide${i === 0 ? ' is-active' : ''}" aria-roledescription="diapositiva" aria-label="${i + 1} de ${S.length}"${i ? ' aria-hidden="true"' : ''} data-slide>
+      <div class="container hslide__grid">
+        <div class="hslide__copy">
+          <p class="hslide__kicker">${esc(s.kicker)}</p>
+          ${i === 0 ? '<h1' : '<h2'} class="hslide__title">${s.title}${i === 0 ? '</h1>' : '</h2>'}
+          <p class="hslide__text">${esc(s.text)}</p>
+          <div class="hslide__actions">
+            <a class="btn btn--light" href="${s.href}"${i ? ' tabindex="-1"' : ''}>${esc(s.cta)} ${icon('arrow-right')}</a>
+            <a class="btn btn--ghost-light" href="/catalogo/"${i ? ' tabindex="-1"' : ''}>Todo el catálogo</a>
+          </div>
+        </div>
+        <div class="hslide__media" aria-hidden="true">${s.imgs.filter(Boolean).map((src, k) => `<img src="${esc(src)}" alt="" ${i === 0 && k === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`).join('')}</div>
+      </div>
+    </section>`).join('')}
+  </div>
+  <div class="container hslider__nav">
+    <button class="hslider__arrow" type="button" data-slide-prev aria-label="Anterior">${icon('arrow-right')}</button>
+    <div class="hslider__dots">${S.map((s, i) => `<button type="button" data-slide-dot="${i}" aria-label="Ir a ${esc(s.kicker)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
+    <button class="hslider__arrow" type="button" data-slide-next aria-label="Siguiente">${icon('arrow-right')}</button>
+  </div>
+</div>`;
 }
 
 function chipsCategorias() {
@@ -307,6 +341,9 @@ const ctx = {
     catalogo: gridProductos(productos, 'product-grid--catalog'),
     deportivos: gridProductos(productos.filter((p) => p.deportivo)),
     categorias: bloqueCategorias(),
+    heroSlides: heroSlides(),
+    navCategorias: categoriasActivas.map((c) => `<li><a class="nav__link nav__link--cat" data-cat-link="${esc(c.slug)}" href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.corto || c.nombre)}</a></li>`).join(''),
+    categoriasSide: categoriasActivas.map((c) => { const n = productos.filter((p) => p.categoria === c.slug).length; return `<button class="chip" type="button" data-cat="${esc(c.slug)}" aria-pressed="false">${esc(c.nombre)} <span class="chip__n">${n}</span></button>`; }).join(''),
     heroVisual: heroVisual(),
     deportivaVisual: deportivaVisual(),
     nosotrosVisual: nosotrosVisual(false),
@@ -319,7 +356,7 @@ const ctx = {
     datosCatalogo: JSON.stringify({ moneda: catalogo.moneda || 'COP', categorias, productos: productos.map((p) => ({ ...p, consulta: consultaHref(p), mensaje: mensajeProducto(p) })) }).replace(/</g, '\\u003c'),
     categoriasFooter: categoriasActivas.map((c) => `<li><a href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.nombre)}</a></li>`).join('')
   },
-  stats: { productos: productos.length, categorias: categoriasActivas.length, deportivos: productos.filter((p) => p.deportivo).length },
+  stats: { maxColores: Math.max(...productos.map((p) => p.colores.length)), conMayor: productos.filter((p) => p.precioMayor).length, productos: productos.length, categorias: categoriasActivas.length, deportivos: productos.filter((p) => p.deportivo).length },
   filtros: opcionesFiltro()
 };
 

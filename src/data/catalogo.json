@@ -5,42 +5,56 @@
     {
       "slug": "camisetas-basicas",
       "nombre": "Camisetas básicas lisas",
-      "descripcion": "Prendas esenciales y versátiles para todos los días."
+      "descripcion": "Prendas esenciales y versátiles para todos los días.",
+      "imagen": "/assets/img/productos/camiseta-basica-tela-fria-modelo.webp",
+      "corto": "Camisetas"
     },
     {
       "slug": "blusones-tops",
       "nombre": "Blusones y tops",
-      "descripcion": "Blusones, crop tops y esqueletos para combinar a tu estilo."
+      "descripcion": "Blusones, crop tops y esqueletos para combinar a tu estilo.",
+      "imagen": "/assets/img/productos/bluson-boxy-rayas-cafe.webp",
+      "corto": "Blusones y tops"
     },
     {
       "slug": "camisetas-deportivas",
       "nombre": "Camisetas deportivas",
-      "descripcion": "Diseñadas para acompañar el movimiento."
+      "descripcion": "Diseñadas para acompañar el movimiento.",
+      "corto": "Deportivas"
     },
     {
       "slug": "sudaderas",
       "nombre": "Sudaderas y pantalones",
-      "descripcion": "Joggers, pantalones y capris para entrenar, descansar o salir."
+      "descripcion": "Joggers, pantalones y capris para entrenar, descansar o salir.",
+      "imagen": "/assets/img/productos/jogger-clasico-rayas.webp",
+      "corto": "Joggers y pantalones"
     },
     {
       "slug": "shorts-pantalonetas",
       "nombre": "Shorts y pantalonetas",
-      "descripcion": "Frescura y comodidad para el día a día."
+      "descripcion": "Frescura y comodidad para el día a día.",
+      "imagen": "/assets/img/productos/short-burda-dama.webp",
+      "corto": "Shorts"
     },
     {
       "slug": "conjuntos-deportivos",
       "nombre": "Conjuntos deportivos",
-      "descripcion": "Combinaciones completas, listas para usar."
+      "descripcion": "Combinaciones completas, listas para usar.",
+      "imagen": "/assets/img/productos/conjunto-urbans-corduroy-modelo.webp",
+      "corto": "Conjuntos"
     },
     {
       "slug": "buzos-chaquetas",
       "nombre": "Buzos y chaquetas",
-      "descripcion": "Capas esenciales para cada temporada."
+      "descripcion": "Capas esenciales para cada temporada.",
+      "imagen": "/assets/img/productos/chompa-perchada-unisex.webp",
+      "corto": "Buzos y chompas"
     },
     {
       "slug": "otras-prendas",
       "nombre": "Otras prendas de vestir",
-      "descripcion": "Más opciones para completar tu guardarropa."
+      "descripcion": "Más opciones para completar tu guardarropa.",
+      "corto": "Otras"
     }
   ],
   "productos": [
@@ -236,105 +250,6 @@
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-oversize-algodon-peruano-260g-unisex-a78631/"
     },
     {
-      "id": "bluson-boxy-fit-algodon-peruano",
-      "nombre": "Blusón Boxy Fit",
-      "categoria": "blusones-tops",
-      "descripcion": "Blusón de corte boxy fit en 100% algodón peruano de 250 gramos.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/bluson-boxy-fit-algodon-peruano.webp"
-      ],
-      "enfoque": "50% 75%",
-      "ilustracion": "camiseta",
-      "tono": "#1c1c1c",
-      "destacado": true,
-      "deportivo": false,
-      "activo": true
-    },
-    {
-      "id": "conjunto-dream-07-bota-recta",
-      "nombre": "Conjunto bota recta Dream 07",
-      "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto de camiseta estampada «Dream 07» y pantalón bota recta con cordón en la cintura.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [
-        "S/M",
-        "L/XL"
-      ],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/conjunto-dream-07-bota-recta.webp"
-      ],
-      "enfoque": "50% 80%",
-      "ilustracion": "conjunto",
-      "tono": "#1c1c1c",
-      "destacado": true,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "conjunto-urbans-corduroy",
-      "nombre": "Conjunto Urbans (corduroy)",
-      "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto de camiseta y pantaloneta en tela corduroy, 100% poliéster de 295 gramos. Pantaloneta con cordón y bolsillo trasero.",
-      "referencia": "URBANS",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/conjunto-urbans-corduroy-modelo.webp",
-        "/assets/img/productos/conjunto-urbans-corduroy.webp"
-      ],
-      "enfoque": "50% 35%",
-      "ilustracion": "conjunto-corto",
-      "tono": "#1c1c1c",
-      "destacado": true,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "conjunto-camiseta-pantaloneta",
-      "nombre": "Conjunto camiseta y pantaloneta",
-      "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto de camiseta manga corta y pantaloneta con cordón en la cintura.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/conjunto-camiseta-pantaloneta.webp"
-      ],
-      "enfoque": "50% 45%",
-      "ilustracion": "conjunto-corto",
-      "tono": "#1c1c1c",
-      "destacado": true,
-      "deportivo": true,
-      "activo": true
-    },
-    {
-      "id": "conjunto-waffle",
-      "nombre": "Conjunto en tela waffle",
-      "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto de blusa cuello alto manga corta y pantalón bota amplia con cordón, en tela waffle.",
-      "referencia": "",
-      "colores": [],
-      "tallas": [],
-      "precio": null,
-      "imagenes": [
-        "/assets/img/productos/conjunto-waffle.webp"
-      ],
-      "enfoque": "50% 50%",
-      "ilustracion": "conjunto",
-      "tono": "#1c1c1c",
-      "destacado": false,
-      "deportivo": false,
-      "activo": true
-    },
-    {
       "id": "chompa-perchada-unisex",
       "nombre": "Chompa perchada gruesa unisex",
       "categoria": "buzos-chaquetas",
@@ -446,63 +361,97 @@
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/chompa-perchada-unisex-3308e9/"
     },
     {
-      "id": "camiseta-oversize-algodon-peruano-310",
-      "nombre": "Camiseta oversize algodón peruano 310 g unisex",
-      "categoria": "camisetas-basicas",
-      "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex. Disponible en 6 colores.",
-      "referencia": "OAP",
+      "id": "jogger-clasico-rayas",
+      "nombre": "Jogger clásico de rayas",
+      "categoria": "sudaderas",
+      "descripcion": "Jogger clásico en tela burda, con rayas laterales, pretina elástica y cordón en la cintura. Disponible en 16 colores.",
+      "referencia": "JCR",
       "colores": [
         {
-          "nombre": "Blanco",
-          "hex": "#ffffff"
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Vainilla",
+          "hex": "#f3e5ab"
         },
         {
           "nombre": "Caqui",
           "hex": "#bfae86"
         },
         {
-          "nombre": "Blanco hueso",
-          "hex": "#f1ead9"
-        },
-        {
-          "nombre": "Tierra",
-          "hex": "#8b5e3c"
-        },
-        {
           "nombre": "Negro",
           "hex": "#111111"
         },
         {
+          "nombre": "Gris claro",
+          "hex": "#c9c9c9"
+        },
+        {
           "nombre": "Camel",
           "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Palo de rosa",
+          "hex": "#d8a1a4"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Fucsia",
+          "hex": "#d81b7a"
+        },
+        {
+          "nombre": "Salmón",
+          "hex": "#f4a28c"
+        },
+        {
+          "nombre": "Rojo",
+          "hex": "#c8102e"
+        },
+        {
+          "nombre": "Amarillo pastel",
+          "hex": "#f8e9a1"
+        },
+        {
+          "nombre": "Azul bebé claro",
+          "hex": "#cfe4f6"
+        },
+        {
+          "nombre": "Azul bebé oscuro",
+          "hex": "#7fb2dd"
+        },
+        {
+          "nombre": "Lila",
+          "hex": "#c3a6d8"
+        },
+        {
+          "nombre": "Verde oliva",
+          "hex": "#708238"
         }
       ],
       "tallas": [
-        "S",
-        "M",
-        "L",
-        "XL"
+        "S/M",
+        "L/XL"
       ],
-      "precio": 40000,
+      "precio": 26000,
       "precioDesde": false,
-      "precioMayor": {
-        "desde": 6,
-        "precio": 36000
-      },
+      "precioMayor": null,
       "imagenes": [
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-modelo.webp",
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp",
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-1.webp",
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-2.webp",
-        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-3.webp"
+        "/assets/img/productos/jogger-clasico-rayas.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-1.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-2.webp",
+        "/assets/img/productos/jogger-clasico-rayas-tienda-3.webp"
       ],
-      "enfoque": "50% 40%",
-      "ilustracion": "camiseta",
+      "enfoque": "50% 50%",
+      "ilustracion": "sudadera",
       "tono": "#1c1c1c",
-      "destacado": false,
-      "deportivo": false,
+      "destacado": true,
+      "deportivo": true,
       "activo": true,
-      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-algodon-peruano-310-gramos-8e76da/"
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-clasico-de-rayas-40dbf8/"
     },
     {
       "id": "pantalon-vena-bota-ancha",
@@ -636,103 +585,10 @@
       "enfoque": "50% 50%",
       "ilustracion": "sudadera",
       "tono": "#1c1c1c",
-      "destacado": false,
+      "destacado": true,
       "deportivo": false,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bota-ancha-2dd6e6/"
-    },
-    {
-      "id": "jogger-clasico-rayas",
-      "nombre": "Jogger clásico de rayas",
-      "categoria": "sudaderas",
-      "descripcion": "Jogger clásico en tela burda, con rayas laterales, pretina elástica y cordón en la cintura. Disponible en 16 colores.",
-      "referencia": "JCR",
-      "colores": [
-        {
-          "nombre": "Blanco hueso",
-          "hex": "#f1ead9"
-        },
-        {
-          "nombre": "Vainilla",
-          "hex": "#f3e5ab"
-        },
-        {
-          "nombre": "Caqui",
-          "hex": "#bfae86"
-        },
-        {
-          "nombre": "Negro",
-          "hex": "#111111"
-        },
-        {
-          "nombre": "Gris claro",
-          "hex": "#c9c9c9"
-        },
-        {
-          "nombre": "Camel",
-          "hex": "#c19a6b"
-        },
-        {
-          "nombre": "Palo de rosa",
-          "hex": "#d8a1a4"
-        },
-        {
-          "nombre": "Guayaba",
-          "hex": "#f08a7c"
-        },
-        {
-          "nombre": "Fucsia",
-          "hex": "#d81b7a"
-        },
-        {
-          "nombre": "Salmón",
-          "hex": "#f4a28c"
-        },
-        {
-          "nombre": "Rojo",
-          "hex": "#c8102e"
-        },
-        {
-          "nombre": "Amarillo pastel",
-          "hex": "#f8e9a1"
-        },
-        {
-          "nombre": "Azul bebé claro",
-          "hex": "#cfe4f6"
-        },
-        {
-          "nombre": "Azul bebé oscuro",
-          "hex": "#7fb2dd"
-        },
-        {
-          "nombre": "Lila",
-          "hex": "#c3a6d8"
-        },
-        {
-          "nombre": "Verde oliva",
-          "hex": "#708238"
-        }
-      ],
-      "tallas": [
-        "S/M",
-        "L/XL"
-      ],
-      "precio": 26000,
-      "precioDesde": false,
-      "precioMayor": null,
-      "imagenes": [
-        "/assets/img/productos/jogger-clasico-rayas.webp",
-        "/assets/img/productos/jogger-clasico-rayas-tienda-1.webp",
-        "/assets/img/productos/jogger-clasico-rayas-tienda-2.webp",
-        "/assets/img/productos/jogger-clasico-rayas-tienda-3.webp"
-      ],
-      "enfoque": "50% 50%",
-      "ilustracion": "sudadera",
-      "tono": "#1c1c1c",
-      "destacado": false,
-      "deportivo": true,
-      "activo": true,
-      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/jogger-clasico-de-rayas-40dbf8/"
     },
     {
       "id": "short-burda-dama",
@@ -890,10 +746,232 @@
       "enfoque": "50% 60%",
       "ilustracion": "camiseta",
       "tono": "#1c1c1c",
-      "destacado": false,
+      "destacado": true,
       "deportivo": true,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/short-36c473/"
+    },
+    {
+      "id": "conjunto-portofino-caballero",
+      "nombre": "Conjunto Portofino caballero 320 g",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto Portofino para caballero en tela de 320 gramos. Camiseta oversize en tallas S, M, L y XL; pantalón en tallas S/M y L/XL. Disponible en 7 colores.",
+      "referencia": "PTF",
+      "colores": [
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Guayaba",
+          "hex": "#f08a7c"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#1f4e5f"
+        },
+        {
+          "nombre": "Verde claro",
+          "hex": "#9ccc8a"
+        },
+        {
+          "nombre": "Chocolate",
+          "hex": "#4e2f22"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "S/M",
+        "L/XL"
+      ],
+      "precio": 82000,
+      "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 80000
+      },
+      "imagenes": [
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-1.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-2.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-3.webp",
+        "/assets/img/productos/conjunto-portofino-caballero-tienda-4.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": true,
+      "deportivo": true,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/conjunto-portofino-caballero-320-gramos-677639/"
+    },
+    {
+      "id": "bluson-boxy-fit-algodon-peruano",
+      "nombre": "Blusón Boxy Fit",
+      "categoria": "blusones-tops",
+      "descripcion": "Blusón de corte boxy fit en 100% algodón peruano de 250 gramos.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/bluson-boxy-fit-algodon-peruano.webp"
+      ],
+      "enfoque": "50% 75%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "conjunto-dream-07-bota-recta",
+      "nombre": "Conjunto bota recta Dream 07",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de camiseta estampada «Dream 07» y pantalón bota recta con cordón en la cintura.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [
+        "S/M",
+        "L/XL"
+      ],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/conjunto-dream-07-bota-recta.webp"
+      ],
+      "enfoque": "50% 80%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true
+    },
+    {
+      "id": "conjunto-urbans-corduroy",
+      "nombre": "Conjunto Urbans (corduroy)",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de camiseta y pantaloneta en tela corduroy, 100% poliéster de 295 gramos. Pantaloneta con cordón y bolsillo trasero.",
+      "referencia": "URBANS",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/conjunto-urbans-corduroy-modelo.webp",
+        "/assets/img/productos/conjunto-urbans-corduroy.webp"
+      ],
+      "enfoque": "50% 35%",
+      "ilustracion": "conjunto-corto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true
+    },
+    {
+      "id": "conjunto-camiseta-pantaloneta",
+      "nombre": "Conjunto camiseta y pantaloneta",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de camiseta manga corta y pantaloneta con cordón en la cintura.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/conjunto-camiseta-pantaloneta.webp"
+      ],
+      "enfoque": "50% 45%",
+      "ilustracion": "conjunto-corto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": true,
+      "activo": true
+    },
+    {
+      "id": "conjunto-waffle",
+      "nombre": "Conjunto en tela waffle",
+      "categoria": "conjuntos-deportivos",
+      "descripcion": "Conjunto de blusa cuello alto manga corta y pantalón bota amplia con cordón, en tela waffle.",
+      "referencia": "",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/conjunto-waffle.webp"
+      ],
+      "enfoque": "50% 50%",
+      "ilustracion": "conjunto",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true
+    },
+    {
+      "id": "camiseta-oversize-algodon-peruano-310",
+      "nombre": "Camiseta oversize algodón peruano 310 g unisex",
+      "categoria": "camisetas-basicas",
+      "descripcion": "Camiseta de corte oversize en algodón peruano de 310 gramos, unisex. Disponible en 6 colores.",
+      "referencia": "OAP",
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#ffffff"
+        },
+        {
+          "nombre": "Caqui",
+          "hex": "#bfae86"
+        },
+        {
+          "nombre": "Blanco hueso",
+          "hex": "#f1ead9"
+        },
+        {
+          "nombre": "Tierra",
+          "hex": "#8b5e3c"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#111111"
+        },
+        {
+          "nombre": "Camel",
+          "hex": "#c19a6b"
+        }
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "precio": 40000,
+      "precioDesde": false,
+      "precioMayor": {
+        "desde": 6,
+        "precio": 36000
+      },
+      "imagenes": [
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-modelo.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-1.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-2.webp",
+        "/assets/img/productos/camiseta-oversize-algodon-peruano-310-tienda-3.webp"
+      ],
+      "enfoque": "50% 40%",
+      "ilustracion": "camiseta",
+      "tono": "#1c1c1c",
+      "destacado": false,
+      "deportivo": false,
+      "activo": true,
+      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/camiseta-algodon-peruano-310-gramos-8e76da/"
     },
     {
       "id": "camiseta-regular-fit-algodon-peruano-310",
@@ -2975,70 +3053,6 @@
       "deportivo": true,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/pantaloneta-burda-hombre-8f8c36/"
-    },
-    {
-      "id": "conjunto-portofino-caballero",
-      "nombre": "Conjunto Portofino caballero 320 g",
-      "categoria": "conjuntos-deportivos",
-      "descripcion": "Conjunto Portofino para caballero en tela de 320 gramos. Camiseta oversize en tallas S, M, L y XL; pantalón en tallas S/M y L/XL. Disponible en 7 colores.",
-      "referencia": "PTF",
-      "colores": [
-        {
-          "nombre": "Camel",
-          "hex": "#c19a6b"
-        },
-        {
-          "nombre": "Negro",
-          "hex": "#111111"
-        },
-        {
-          "nombre": "Guayaba",
-          "hex": "#f08a7c"
-        },
-        {
-          "nombre": "Blanco hueso",
-          "hex": "#f1ead9"
-        },
-        {
-          "nombre": "Azul petróleo",
-          "hex": "#1f4e5f"
-        },
-        {
-          "nombre": "Verde claro",
-          "hex": "#9ccc8a"
-        },
-        {
-          "nombre": "Chocolate",
-          "hex": "#4e2f22"
-        }
-      ],
-      "tallas": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "S/M",
-        "L/XL"
-      ],
-      "precio": 82000,
-      "precioDesde": false,
-      "precioMayor": {
-        "desde": 6,
-        "precio": 80000
-      },
-      "imagenes": [
-        "/assets/img/productos/conjunto-portofino-caballero-tienda-1.webp",
-        "/assets/img/productos/conjunto-portofino-caballero-tienda-2.webp",
-        "/assets/img/productos/conjunto-portofino-caballero-tienda-3.webp",
-        "/assets/img/productos/conjunto-portofino-caballero-tienda-4.webp"
-      ],
-      "enfoque": "50% 40%",
-      "ilustracion": "conjunto",
-      "tono": "#1c1c1c",
-      "destacado": false,
-      "deportivo": true,
-      "activo": true,
-      "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/conjunto-portofino-caballero-320-gramos-677639/"
     },
     {
       "id": "conjunto-surko-caballero",

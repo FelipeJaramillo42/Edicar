@@ -218,6 +218,9 @@
         c.classList.toggle('is-active', on);
         c.setAttribute('aria-pressed', String(on));
       });
+      $$('[data-cat-link]').forEach(function (a) { if (a.getAttribute('data-cat-link') === state.cat) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      var todo = $('.nav__link[data-nav="catalogo"]'); if (todo) { if (state.cat) todo.removeAttribute('aria-current'); else todo.setAttribute('aria-current', 'page'); }
+      var hq = $('#hsearch-q'); if (hq && document.activeElement !== hq) hq.value = state.q;
       if (countEl) countEl.textContent = visible + (visible === 1 ? ' producto' : ' productos') + (state.q ? ' para «' + state.q + '»' : '');
       if (emptyEl) emptyEl.hidden = visible > 0;
       if (grid) grid.hidden = visible === 0;
@@ -235,7 +238,7 @@
       c.addEventListener('click', function () {
         state.cat = c.getAttribute('data-cat');
         apply(true);
-        c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        if (c.closest('.chips')) c.parentNode.scrollTo({ left: c.offsetLeft - (c.parentNode.clientWidth - c.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
         track('filtrar_categoria', { categoria: state.cat || 'todas' });
       });
     });
@@ -263,7 +266,35 @@
     apply(false);
     if (location.hash === '#buscar' && search) setTimeout(function () { search.focus({ preventScroll: false }); }, 200);
     var activeChip = chips.filter(function (c) { return c.classList.contains('is-active'); })[0];
-    if (activeChip && state.cat) activeChip.scrollIntoView({ block: 'nearest', inline: 'center' });
+    var barChip = chips.filter(function (c) { return c.closest('.chips') && c.classList.contains('is-active'); })[0];
+    if (barChip && state.cat) barChip.parentNode.scrollLeft = barChip.offsetLeft - (barChip.parentNode.clientWidth - barChip.offsetWidth) / 2;
+  }
+
+  /* ---------------- Carrusel de portada ---------------- */
+  var slider = $('[data-slider]');
+  if (slider) {
+    var slides = $$('[data-slide]', slider), dots = $$('[data-slide-dot]', slider), cur = 0, timer = null;
+    var go = function (n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        var on = i === cur;
+        s.classList.toggle('is-active', on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        $$('a', s).forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+      });
+      dots.forEach(function (d, i) { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    };
+    var play = function () { if (reduceMotion) return; clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6000); };
+    var stop = function () { clearInterval(timer); };
+    $('[data-slide-next]', slider).addEventListener('click', function () { go(cur + 1); play(); });
+    $('[data-slide-prev]', slider).addEventListener('click', function () { go(cur - 1); play(); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); play(); }); });
+    slider.addEventListener('mouseenter', stop); slider.addEventListener('mouseleave', play);
+    slider.addEventListener('focusin', stop); slider.addEventListener('focusout', play);
+    var tx = null;
+    slider.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); } tx = null; });
+    play();
   }
 
   /* ---------------- Formulario de contacto ---------------- */

@@ -9,72 +9,79 @@
   "priority": "0.9",
   "changefreq": "weekly"
 } -->
-<section class="page-hero page-hero--compact">
+<section class="shop-hero">
   <div class="container">
-    <nav class="crumbs anim-in" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Catálogo</span></nav>
-    <div class="page-hero__row">
-      <div>
-        <p class="eyebrow anim-in" style="--d:80ms">Catálogo de productos</p>
-        <h1 class="display anim-up" style="--d:160ms">Prendas <em>esenciales</em></h1>
-      </div>
-      <p class="page-hero__lead anim-in" style="--d:300ms">Camisetas lisas y básicas, blusones, conjuntos, buzos y ropa deportiva. Encuentra tu prenda y consúltanos disponibilidad de colores y tallas.</p>
-    </div>
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Catálogo</span></nav>
+    <h1 class="shop-hero__title">Catálogo de prendas</h1>
+    <p class="shop-hero__lead">{{stats.productos}} productos con precio al detal y por mayor. Toca una prenda para ver colores, tallas y fotos.</p>
   </div>
 </section>
 
 <section class="catalog" aria-label="Catálogo de productos" data-catalog>
-  <div class="catalog__bar" data-catalog-bar>
-    <div class="container">
-      <div class="catalog__tools">
+  <div class="container catalog__layout">
+    <aside class="catalog__side" aria-label="Filtros">
+      <div class="side-block">
+        <h2 class="side-block__title">Categorías</h2>
+        <div class="side-cats" role="group" aria-label="Filtrar por categoría">
+          <button class="chip is-active" type="button" data-cat="" aria-pressed="true">Todo <span class="chip__n">{{stats.productos}}</span></button>
+          {{{bloques.categoriasSide}}}
+        </div>
+      </div>
+      <!-- @if filtros.hayTallas -->
+      <div class="side-block">
+        <label class="side-block__title" for="f-talla">Talla</label>
+        <span class="select"><select id="f-talla" data-filter="talla"><option value="">Todas las tallas</option>{{{filtros.tallas}}}</select></span>
+      </div>
+      <!-- @endif -->
+      <!-- @if filtros.hayColores -->
+      <div class="side-block">
+        <label class="side-block__title" for="f-color">Color</label>
+        <span class="select"><select id="f-color" data-filter="color"><option value="">Todos los colores</option>{{{filtros.colores}}}</select></span>
+      </div>
+      <!-- @endif -->
+      <div class="side-help">
+        <strong>¿Compras por mayor?</strong>
+        <p>Desde 6 unidades obtienes precio especial en {{stats.conMayor}} productos.</p>
+        <!-- @if hay.whatsapp --><a class="btn btn--sm btn--wa btn--block" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} Cotizar</a><!-- @endif -->
+      </div>
+    </aside>
+
+    <div class="catalog__main">
+      <div class="catalog__bar" data-catalog-bar>
         <label class="search" for="buscar">
           <span class="sr-only">Buscar productos</span>
           {{icon:search}}
           <input id="buscar" type="search" name="q" placeholder="Buscar por nombre, referencia, color o talla…" autocomplete="off" enterkeyhint="search" data-search>
           <button class="search__clear" type="button" aria-label="Limpiar búsqueda" data-search-clear hidden>{{icon:close}}</button>
         </label>
-        <div class="catalog__selects">
-          <!-- @if filtros.hayColores -->
-          <label class="select"><span class="sr-only">Color</span>
-            <select data-filter="color"><option value="">Todos los colores</option>{{{filtros.colores}}}</select>
-          </label>
-          <!-- @endif -->
-          <!-- @if filtros.hayTallas -->
-          <label class="select"><span class="sr-only">Talla</span>
-            <select data-filter="talla"><option value="">Todas las tallas</option>{{{filtros.tallas}}}</select>
-          </label>
-          <!-- @endif -->
-          <label class="select"><span class="sr-only">Ordenar</span>
-            <select data-sort>
-              <option value="">Orden: destacados</option>
-              <option value="az">Nombre: A–Z</option>
-              <option value="za">Nombre: Z–A</option>
-              <!-- @if filtros.hayPrecios -->
-              <option value="precio-asc">Precio: menor a mayor</option>
-              <option value="precio-desc">Precio: mayor a menor</option>
-              <!-- @endif -->
-            </select>
-          </label>
-        </div>
+        <label class="select"><span class="sr-only">Ordenar</span>
+          <select data-sort>
+            <option value="">Ordenar: destacados</option>
+            <!-- @if filtros.hayPrecios -->
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <!-- @endif -->
+            <option value="az">Nombre: A–Z</option>
+            <option value="za">Nombre: Z–A</option>
+          </select>
+        </label>
       </div>
-      <div class="chips" role="group" aria-label="Filtrar por categoría" data-chips>
+      <div class="chips catalog__chips" role="group" aria-label="Filtrar por categoría" data-chips>
         {{{bloques.chips}}}
       </div>
-    </div>
-  </div>
-
-  <div class="container catalog__body">
-    <div class="catalog__status">
-      <p aria-live="polite" data-count>{{stats.productos}} productos</p>
-      <button class="link-btn" type="button" data-reset hidden>Limpiar filtros</button>
-    </div>
-    {{{bloques.catalogo}}}
-    <div class="empty-state" data-empty hidden>
-      <span class="empty-state__icon">{{icon:search}}</span>
-      <h2 class="h3">No encontramos prendas con esos criterios</h2>
-      <p>Prueba con otra búsqueda o escríbenos: con gusto te ayudamos a encontrar lo que necesitas.</p>
-      <div class="empty-state__actions">
-        <button class="btn btn--dark" type="button" data-reset>Ver todo el catálogo</button>
-        <a class="btn btn--outline" href="/contacto/">Contactar</a>
+      <div class="catalog__status">
+        <p aria-live="polite" data-count>{{stats.productos}} productos</p>
+        <button class="link-btn" type="button" data-reset hidden>Limpiar filtros</button>
+      </div>
+      {{{bloques.catalogo}}}
+      <div class="empty-state" data-empty hidden>
+        <span class="empty-state__icon">{{icon:search}}</span>
+        <h2 class="h3">No encontramos prendas con esos criterios</h2>
+        <p>Prueba con otra búsqueda o escríbenos: con gusto te ayudamos a encontrar lo que necesitas.</p>
+        <div class="empty-state__actions">
+          <button class="btn btn--dark" type="button" data-reset>Ver todo el catálogo</button>
+          <a class="btn btn--outline" href="/contacto/">Contactar</a>
+        </div>
       </div>
     </div>
   </div>
