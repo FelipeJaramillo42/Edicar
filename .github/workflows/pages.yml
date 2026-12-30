@@ -1,8 +1,7 @@
 name: Publicar en GitHub Pages
 
+# Opcional: hoy el sitio se publica desde la rama gh-pages (ver README).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -113,7 +113,7 @@ Mientras no haya fotos, el sitio muestra ilustraciones vectoriales de cada tipo 
 
 ## 6. Publicar (GitHub Pages) y dominio edicarsas.com
 
-El sitio se publica solo con GitHub Pages cada vez que se sube un cambio a `main` (`.github/workflows/pages.yml`). El DNS se sigue manejando en **GoDaddy**:
+El sitio se publica con GitHub Pages desde la rama **`gh-pages`**, que contiene la carpeta `dist/` ya compilada (*Settings → Pages → Deploy from a branch → gh-pages / root*). Para actualizarla: `npm run build` y subir el contenido de `dist/` a esa rama. El workflow `.github/workflows/pages.yml` queda como alternativa manual. El DNS se sigue manejando en **GoDaddy**:
 
 | Tipo | Nombre | Valor |
 |---|---|---|
