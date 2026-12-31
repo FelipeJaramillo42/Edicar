@@ -152,7 +152,8 @@ function tarjetaProducto(p, i) {
     <p class="product-card__cat">${esc(p.categoriaNombre)}${p.referencia ? ` · Ref. ${esc(p.referencia)}` : ''}</p>
     <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
     <div class="product-card__prices">
-      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmtPrecio(p.precio)) + (p.unidad ? ` <small>/ ${esc(p.unidad)}</small>` : '') : 'Precio a consultar'}</span>
+      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmtPrecio(p.precio)) + (p.unidad ? ` <small>/ ${esc(p.unidad)}</small>` : '') : (p.cotizar ? 'Cotízalo' : 'Precio a consultar')}</span>
+      ${p.cotizar && p.precio == null ? `<span class="product-card__quote">Precio según tu diseño</span>` : ''}
       ${p.precioMayor ? `<span class="product-card__mayor">Mayor: <strong>${esc(fmtPrecio(p.precioMayor.precio))}</strong> <small>(${p.precioMayor.desde}+ und.)</small></span>` : ''}
     </div>
     ${swatches}
@@ -499,7 +500,7 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisall
 for (const p of productos) {
   const jpg = `/assets/img/og/${p.id}.jpg`;
   const img = fs.existsSync(path.join(SRC, jpg)) ? jpg : (p.imagenes[0] || '/icon-512.png');
-  const precio = p.precio != null ? (p.precioDesde ? 'Desde ' : '') + fmtPrecio(p.precio) : 'Precio a consultar';
+  const precio = p.precio != null ? (p.precioDesde ? 'Desde ' : '') + fmtPrecio(p.precio) : (p.cotizar ? 'Cotízalo' : 'Precio a consultar');
   const desc = [p.referencia ? 'Ref. ' + p.referencia : '', precio, p.precioMayor ? 'Por mayor ' + fmtPrecio(p.precioMayor.precio) + ' c/u (' + p.precioMayor.desde + '+)' : ''].filter(Boolean).join(' · ');
   const destino = `/catalogo/#${p.id}`;
   const dir = path.join(DIST, 'p', p.id);

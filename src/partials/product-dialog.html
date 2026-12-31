@@ -26,12 +26,21 @@
             <button type="button" data-qty="1" aria-label="Agregar una">{{icon:plus}}</button>
           </div>
         </div>
+        <div class="pd-file" data-pd-file-wrap hidden>
+          <span class="pd-opt__label">Tu archivo <span class="pd-opt__sel">(opcional)</span></span>
+          <label class="pd-file__drop">
+            <input type="file" data-pd-file accept="image/*,.pdf,.ai,.eps,.psd,.svg,.cdr,.zip">
+            <span class="pd-file__icon">{{icon:plus}}</span>
+            <span class="pd-file__text" data-pd-file-name>Elegir archivo (PNG, PDF, AI, PSD…)</span>
+          </label>
+          <p class="pd-file__hint">Envíalo ya con los diseños listos y armado. Al final del pedido te ayudamos a mandarlo por WhatsApp.</p>
+        </div>
         <p class="pd-error" data-pd-error role="alert" hidden></p>
         <div class="pdialog__actions">
           <button class="btn btn--dark pd-add" type="button" data-pd-add>{{icon:bag}} Agregar al pedido</button>
           <a class="btn btn--outline" href="#" data-pd-wa>Consultar</a>
         </div>
-        <p class="pd-hint">Puedes agregar varios colores y tallas. Al final envías todo el pedido por WhatsApp.</p>
+        <p class="pd-hint" data-pd-hint>Puedes agregar varios colores y tallas. Al final envías todo el pedido por WhatsApp.</p>
       </div>
       <p class="pdialog__note">{{icon:info}} La disponibilidad de colores y tallas puede variar. Confírmala con nuestro equipo.</p>
     </div>

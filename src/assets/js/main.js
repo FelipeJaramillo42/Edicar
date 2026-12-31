@@ -112,7 +112,11 @@
     $('[data-pd-size-sel]', dlg).textContent = pick.talla ? '· ' + pick.talla : '';
     $('[data-pd-qty]', dlg).value = 1;
     $('[data-pd-error]', dlg).hidden = true;
-    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmt(p.precio)) + (p.unidad ? ' <small>/ ' + esc(p.unidad) + '</small>' : '') : '<span class="pd-muted">Precio a consultar</span>';
+    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmt(p.precio)) + (p.unidad ? ' <small>/ ' + esc(p.unidad) + '</small>' : '') : '<span class="pd-muted">' + (p.cotizar ? 'Cotízalo: precio según tu diseño' : 'Precio a consultar') + '</span>';
+    var fw = $('[data-pd-file-wrap]', dlg), fi = $('[data-pd-file]', dlg);
+    $('[data-pd-hint]', dlg).textContent = (p.colores.length || p.tallas.length) ? 'Puedes agregar varios colores y tallas. Al final envías todo el pedido por WhatsApp.' : 'Agrégalo a tu pedido y al final lo envías todo por WhatsApp.';
+    var note = $('.pdialog__note', dlg); if (note) note.hidden = !(p.colores.length || p.tallas.length);
+    fw.hidden = !p.archivo; fi.value = ''; $('[data-pd-file-name]', dlg).textContent = 'Elegir archivo (PNG, PDF, AI, PSD…)'; fw.classList.remove('has-file');
     $('#pd-qty-label', dlg).textContent = p.unidad ? 'Cantidad (' + p.unidad + 's)' : 'Cantidad';
 
     var media = $('[data-pd-media]', dlg);
@@ -138,6 +142,12 @@
     if (pushHash !== false) history.replaceState(null, '', '#' + id);
     track('ver_producto', { id: p.id, nombre: p.nombre });
   }
+  if (dlg) dlg.addEventListener('change', function (e) {
+    if (!e.target.matches('[data-pd-file]')) return;
+    var f = e.target.files[0], w = $('[data-pd-file-wrap]', dlg);
+    $('[data-pd-file-name]', dlg).textContent = f ? f.name + ' (' + (f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB') + ')' : 'Elegir archivo (PNG, PDF, AI, PSD…)';
+    w.classList.toggle('has-file', !!f);
+  });
   function closeProduct() {
     if (!dlg) return;
     if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
@@ -161,7 +171,8 @@
         if (pick.p.tallas.length && !pick.talla) falta.push('una talla');
         if (falta.length) { err.textContent = 'Elige ' + falta.join(' y ') + ' para agregar al pedido.'; err.hidden = false; return; }
         var q = Math.min(999, Math.max(1, parseInt($('[data-pd-qty]', dlg).value, 10) || 1));
-        Cart.add(pick.p, pick.color, pick.talla, q);
+        var fsel = pick.p.archivo ? $('[data-pd-file]', dlg).files[0] : null;
+        Cart.add(pick.p, pick.color, pick.talla, q, fsel);
         closeProduct();
         toast('Agregado: ' + q + ' × ' + pick.p.nombre, true);
       }
@@ -207,11 +218,13 @@
       items.forEach(function (i) { var pu = precioUnit(i); u += i.qty; if (pu) { t += pu.v * i.qty; if (pu.mayor) ahorro += (i.precio - pu.v) * i.qty; } else sinPrecio++; });
       return { total: t, unidades: u, sinPrecio: sinPrecio, ahorro: ahorro };
     }
-    function add(p, color, talla, qty) {
-      var key = p.id + '|' + color + '|' + talla;
+    var files = {};
+    function add(p, color, talla, qty, file) {
+      var key = p.id + '|' + color + '|' + talla + (file ? '|' + file.name : '');
+      if (file) files[key] = file;
       var ex = items.filter(function (i) { return i.key === key; })[0];
       if (ex) ex.qty = Math.min(999, ex.qty + qty);
-      else items.push({ key: key, id: p.id, nombre: p.nombre, ref: p.referencia || '', img: (p.imagenes && p.imagenes[0]) || '', color: color, talla: talla, qty: qty, precio: p.precio != null ? p.precio : null, desde: !!p.precioDesde, mayor: p.precioMayor || null, unidad: p.unidad || '' });
+      else items.push({ key: key, id: p.id, nombre: p.nombre, ref: p.referencia || '', img: (p.imagenes && p.imagenes[0]) || '', color: color, talla: talla, qty: qty, precio: p.precio != null ? p.precio : null, desde: !!p.precioDesde, mayor: p.precioMayor || null, unidad: p.unidad || '', cotizar: !!p.cotizar, archivo: file ? file.name : '' });
       save();
       track('agregar_pedido', { id: p.id, cantidad: qty });
     }
@@ -224,18 +237,18 @@
       $('[data-cart-foot]', root).hidden = items.length === 0;
       $('[data-cart-items]', root).innerHTML = items.map(function (i, idx) {
         var pu = precioUnit(i);
-        var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla].filter(Boolean).join(' · ');
+        var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla, i.archivo && 'Archivo: ' + i.archivo].filter(Boolean).join(' · ');
         return '<li class="citem">' +
           (i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : '<span class="citem__ph"></span>') +
           '<div class="citem__info"><p class="citem__name">' + esc(i.nombre) + '</p>' +
           '<p class="citem__det">' + (i.ref ? 'Ref. ' + esc(i.ref) + (det ? ' · ' : '') : '') + esc(det) + '</p>' +
-          '<p class="citem__price">' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + esc(money(pu.v)) + (i.unidad ? ' / ' + esc(i.unidad) : ' c/u') + (pu.mayor ? ' <span class="citem__tag">Por mayor</span>' : '') : 'Precio a consultar') + '</p>' +
+          '<p class="citem__price">' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + esc(money(pu.v)) + (i.unidad ? ' / ' + esc(i.unidad) : ' c/u') + (pu.mayor ? ' <span class="citem__tag">Por mayor</span>' : '') : (i.cotizar ? 'Cotízalo' : 'Precio a consultar')) + '</p>' +
           '<div class="citem__row"><div class="qty qty--sm" role="group" aria-label="Cantidad"><button type="button" data-ci-qty="' + idx + '" data-d="-1" aria-label="Quitar una">−</button><input type="number" min="1" max="999" value="' + i.qty + '" data-ci-input="' + idx + '" aria-label="Cantidad de ' + esc(i.nombre) + '"><button type="button" data-ci-qty="' + idx + '" data-d="1" aria-label="Agregar una">+</button></div>' +
           '<strong class="citem__sub">' + (pu ? esc(money(pu.v * i.qty)) : '') + '</strong>' +
           '<button type="button" class="citem__rm" data-ci-rm="' + idx + '" aria-label="Quitar ' + esc(i.nombre) + '">Quitar</button></div></div></li>';
       }).join('');
       var t = totals();
-      $('[data-cart-total]', root).textContent = money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
+      $('[data-cart-total]', root).textContent = t.total ? money(t.total) + (t.sinPrecio ? ' + por cotizar' : '') : 'Por cotizar';
       $('[data-cart-units]', root).textContent = '(' + t.unidades + (t.unidades === 1 ? ' unidad)' : ' unidades)');
       var sv = $('[data-cart-savings]', root);
       sv.hidden = !t.ahorro; sv.textContent = t.ahorro ? 'Ahorras ' + money(t.ahorro) + ' con precio por mayor.' : '';
@@ -248,11 +261,12 @@
         L.push((idx + 1) + '. ' + i.nombre + (i.ref ? ' (Ref. ' + i.ref + ')' : ''));
         var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla, 'Cantidad: ' + i.qty + (i.unidad ? ' ' + i.unidad + (i.qty === 1 ? '' : 's') : '')].filter(Boolean).join(' · ');
         L.push('   ' + det);
-        L.push('   ' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + money(pu.v) + (i.unidad ? ' / ' + i.unidad : ' c/u') + (pu.mayor ? ' (por mayor)' : '') + ' = ' + money(pu.v * i.qty) : 'Precio a consultar'));
+        L.push('   ' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + money(pu.v) + (i.unidad ? ' / ' + i.unidad : ' c/u') + (pu.mayor ? ' (por mayor)' : '') + ' = ' + money(pu.v * i.qty) : (i.cotizar ? 'Por cotizar' : 'Precio a consultar')));
+        if (i.archivo) L.push('   Archivo: ' + i.archivo + ' (lo adjunto en este chat)');
         L.push('   Foto: ' + location.origin + '/p/' + encodeURIComponent(i.id) + '/');
       });
       var t = totals();
-      L.push('', 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos a consultar' : '') + ' (' + t.unidades + (t.unidades === 1 ? ' unidad)' : ' unidades)'));
+      L.push('', (t.total ? 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos por cotizar' : '') : 'Total: por cotizar') + ' (' + t.unidades + (t.unidades === 1 ? ' unidad)' : ' unidades)'));
       var c = cliente || {};
       L.push('', '*Datos del cliente*');
       if (c.nombre) L.push('Nombre: ' + c.nombre);
@@ -288,7 +302,7 @@
       if (e.target.closest('[data-cart-checkout]')) {
         if (!items.length || !co) return;
         var t = totals();
-        $('[data-checkout-sum]', co).textContent = t.unidades + (t.unidades === 1 ? ' unidad' : ' unidades') + ' · Total estimado ' + money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
+        $('[data-checkout-sum]', co).textContent = t.unidades + (t.unidades === 1 ? ' unidad' : ' unidades') + (t.total ? ' · Total estimado ' + money(t.total) + (t.sinPrecio ? ' + por cotizar' : '') : ' · Por cotizar');
         co.hidden = false; requestAnimationFrame(function () { co.classList.add('is-open'); });
         setTimeout(function () { var n = coForm.elements.nombre; (n.value ? coForm.elements.telefono : n).focus(); }, 60);
       }
@@ -316,6 +330,21 @@
       var telFmt = ind === '+57' ? '+57 ' + tel.slice(0, 3) + ' ' + tel.slice(3, 6) + ' ' + tel.slice(6) : ind + ' ' + tel;
       return { nombre: nom, telefono: telFmt, ciudad: f.ciudad.value.trim(), notas: f.notas.value.trim().replace(/\s+/g, ' ') };
     }
+    function pasoArchivo(lista, url) {
+      var fs = lista.map(function (i) { return files[i.key]; }).filter(Boolean);
+      var share = fs.length && navigator.canShare && navigator.canShare({ files: fs });
+      var box = $('[data-checkout-file]', co);
+      $('[data-checkout-files]', box).innerHTML = lista.map(function (i) { return '<li>' + esc(i.archivo) + '</li>'; }).join('');
+      $('[data-share-file]', box).hidden = !share;
+      $('[data-open-wa]', box).href = url;
+      box._files = fs;
+      coForm.hidden = true; box.hidden = false;
+    }
+    if (co) co.addEventListener('click', function (e) {
+      var sb = e.target.closest('[data-share-file]');
+      if (sb) { var box = $('[data-checkout-file]', co); navigator.share({ files: box._files, text: 'Archivo para mi pedido de DTF en Edicar' }).catch(function () {}); }
+      if (e.target.closest('[data-file-done]')) { coForm.hidden = false; $('[data-checkout-file]', co).hidden = true; closeCheckout(); }
+    });
     if (coForm) {
       ['nombre', 'telefono', 'acepto'].forEach(function (n) { coForm.elements[n].addEventListener(n === 'acepto' ? 'change' : 'input', function () { if (coForm.elements[n].getAttribute('aria-invalid') || n === 'acepto') setErr(n, ''); }); });
       coForm.addEventListener('submit', function (e) {
@@ -326,7 +355,9 @@
         var num = CFG.whatsapp;
         var url = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(mensaje()) : '/contacto/';
         track('enviar_pedido', { prendas: totals().unidades });
-        var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (err) {} } else window.location.href = url;
+        var conArchivo = items.filter(function (i) { return i.archivo; });
+        var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (err) {} } else if (!conArchivo.length) window.location.href = url;
+        if (conArchivo.length) pasoArchivo(conArchivo, url);
       });
     }
     document.addEventListener('change', function (e) { var inp = e.target.closest('[data-ci-input]'); if (inp) setQty(+inp.getAttribute('data-ci-input'), inp.value); });

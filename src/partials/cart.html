@@ -65,6 +65,16 @@
 
       <button class="btn btn--wa btn--block checkout__send" type="submit">{{icon:whatsapp}} Ordenar por WhatsApp</button>
     </form>
+    <div class="checkout__card checkout__file" data-checkout-file hidden>
+      <span class="checkout__ok">{{icon:check}}</span>
+      <h2 class="checkout__title">¡Listo! Último paso: envía tu archivo</h2>
+      <p>Tu pedido ya está en WhatsApp. Ahora adjunta en ese mismo chat el archivo de tu diseño:</p>
+      <ul class="checkout__files" data-checkout-files></ul>
+      <button class="btn btn--wa btn--block" type="button" data-share-file hidden>{{icon:whatsapp}} Compartir archivo por WhatsApp</button>
+      <p class="checkout__how">En el chat de Edicar toca <strong>📎 Adjuntar → Documento</strong> y elige tu archivo. Así llega en su calidad original.</p>
+      <a class="btn btn--outline btn--block" href="#" target="_blank" rel="noopener" data-open-wa>Abrir el chat de nuevo</a>
+      <button class="link-btn" type="button" data-file-done>Cerrar</button>
+    </div>
   </div>
 </div>
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
