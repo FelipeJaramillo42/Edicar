@@ -495,6 +495,43 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   '\n</urlset>\n');
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /gracias/\n\nSitemap: ${dominio}/sitemap.xml\n`);
 
+// Página corta por producto (/p/<id>/): vista previa con foto en WhatsApp y redirección a su ficha
+for (const p of productos) {
+  const jpg = `/assets/img/og/${p.id}.jpg`;
+  const img = fs.existsSync(path.join(SRC, jpg)) ? jpg : (p.imagenes[0] || '/icon-512.png');
+  const precio = p.precio != null ? (p.precioDesde ? 'Desde ' : '') + fmtPrecio(p.precio) : 'Precio a consultar';
+  const desc = [p.referencia ? 'Ref. ' + p.referencia : '', precio, p.precioMayor ? 'Por mayor ' + fmtPrecio(p.precioMayor.precio) + ' c/u (' + p.precioMayor.desde + '+)' : ''].filter(Boolean).join(' · ');
+  const destino = `/catalogo/#${p.id}`;
+  const dir = path.join(DIST, 'p', p.id);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(p.nombre)} | Edicar</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Edicar">
+  <meta property="og:title" content="${esc(p.nombre)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:image" content="${dominio}${img}">
+  <meta property="og:url" content="${dominio}/p/${p.id}/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="refresh" content="0; url=${destino}">
+  <style>body{font-family:system-ui,sans-serif;text-align:center;padding:32px;color:#1c323d}img{max-width:320px;width:100%;border-radius:12px}</style>
+</head>
+<body>
+  <img src="${img}" alt="${esc(p.nombre)}">
+  <h1>${esc(p.nombre)}</h1>
+  <p>${esc(desc)}</p>
+  <p><a href="${destino}">Ver en el catálogo</a></p>
+</body>
+</html>
+`);
+}
+
 // Cabeceras HTTP (seguridad + caché) → dist/_headers (formato que leen Cloudflare Pages y Netlify)
 {
   const ga = config.analitica && config.analitica.googleAnalyticsId;

@@ -248,6 +248,7 @@
         var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla, 'Cantidad: ' + i.qty].filter(Boolean).join(' · ');
         L.push('   ' + det);
         L.push('   ' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + money(pu.v) + ' c/u' + (pu.mayor ? ' (por mayor)' : '') + ' = ' + money(pu.v * i.qty) : 'Precio a consultar'));
+        L.push('   Foto: ' + location.origin + '/p/' + encodeURIComponent(i.id) + '/');
       });
       var t = totals();
       L.push('', 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos a consultar' : '') + ' (' + t.unidades + (t.unidades === 1 ? ' prenda)' : ' prendas)'));
