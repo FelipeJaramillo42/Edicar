@@ -1,0 +1,33 @@
+<div class="cart" data-cart hidden>
+  <div class="cart__backdrop" data-cart-close></div>
+  <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <header class="cart__head">
+      <h2 class="cart__title" id="cart-title">{{icon:bag}} Mi pedido</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Cerrar pedido">{{icon:close}}</button>
+    </header>
+    <div class="cart__body">
+      <div class="cart__empty" data-cart-empty>
+        <span class="cart__empty-icon">{{icon:bag}}</span>
+        <p><strong>Tu pedido está vacío</strong></p>
+        <p>Abre una prenda, elige color, talla y cantidad, y toca «Agregar al pedido».</p>
+        <a class="btn btn--dark btn--sm" href="/catalogo/">Ver catálogo</a>
+      </div>
+      <ul class="cart__items" data-cart-items></ul>
+    </div>
+    <footer class="cart__foot" data-cart-foot hidden>
+      <div class="cart__totals">
+        <span>Total estimado <small data-cart-units></small></span>
+        <strong data-cart-total></strong>
+      </div>
+      <p class="cart__savings" data-cart-savings hidden></p>
+      <div class="cart__fields">
+        <label><span>Tu nombre (opcional)</span><input type="text" data-cart-name autocomplete="name" maxlength="80"></label>
+        <label><span>Ciudad (opcional)</span><input type="text" data-cart-city autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-send>{{icon:whatsapp}} Enviar pedido por WhatsApp</button>
+      <p class="cart__note">Los precios y la disponibilidad se confirman por WhatsApp antes de pagar. El precio por mayor aplica desde 6 unidades del mismo producto.</p>
+      <button class="link-btn cart__clear" type="button" data-cart-clear>Vaciar pedido</button>
+    </footer>
+  </aside>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>

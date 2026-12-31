@@ -157,9 +157,9 @@ function tarjetaProducto(p, i) {
     </div>
     ${swatches}
     ${p.tallas.length ? `<p class="product-card__sizes"><span class="sr-only">Tallas: </span>${p.tallas.map(esc).join(' · ')}</p>` : ''}
-    <a class="btn btn--sm btn--block ${wa ? 'btn--wa' : 'btn--dark'} product-card__cta" href="${esc(consultaHref(p))}"${wa ? ' target="_blank" rel="noopener"' : ''} data-track="consulta">
-      ${wa ? icon('whatsapp') : ''}Pedir por WhatsApp
-    </a>
+    <button class="btn btn--sm btn--block btn--dark product-card__cta" type="button" data-open-product="${esc(p.id)}">
+      ${icon('bag')}Agregar al pedido
+    </button>
   </div>
 </article>`;
 }

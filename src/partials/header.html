@@ -26,8 +26,9 @@
 
     <div class="site-header__actions">
       <a class="icon-btn hsearch-mobile" href="/catalogo/#buscar" aria-label="Buscar productos">{{icon:search}}</a>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Ver mi pedido (0 prendas)">{{icon:bag}}<span class="cart-btn__label">Mi pedido</span><span class="cart-btn__count" data-cart-count hidden>0</span></button>
       <!-- @if hay.whatsapp -->
-      <a class="btn btn--sm btn--wa site-header__cta" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} <span>Pedir por WhatsApp</span></a>
+      <a class="btn btn--sm btn--wa site-header__cta" href="{{contacto.whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}} <span>WhatsApp</span></a>
       <!-- @else -->
       <a class="btn btn--sm btn--dark site-header__cta" href="/contacto/">Cotizar</a>
       <!-- @endif -->
