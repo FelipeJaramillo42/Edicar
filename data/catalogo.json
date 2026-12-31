@@ -827,15 +827,17 @@
       "nombre": "Metro de DTF",
       "categoria": "personalizacion-dtf",
       "referencia": "DTF",
-      "descripcion": "Impresión DTF por metro para estampar tus prendas. Envíanos tu diseño por WhatsApp y te confirmamos el montaje y la entrega.",
+      "descripcion": "Envía tu archivo ya con los diseños listos y armado, y te lo imprimimos en DTF por metro. Sube tu archivo aquí o envíalo por WhatsApp, y te cotizamos.",
       "colores": [],
       "tallas": [],
-      "precio": 30000,
+      "precio": null,
       "unidad": "metro",
       "imagenes": [
         "/assets/img/productos/dtf-metro.svg"
       ],
-      "destacado": true
+      "destacado": true,
+      "cotizar": true,
+      "archivo": true
     },
     {
       "id": "camiseta-personalizada",
@@ -849,7 +851,8 @@
       "imagenes": [
         "/assets/img/productos/camiseta-personalizada.svg"
       ],
-      "destacado": false
+      "destacado": false,
+      "cotizar": true
     },
     {
       "id": "bluson-boxy-fit-algodon-peruano",

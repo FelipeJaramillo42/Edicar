@@ -1137,3 +1137,26 @@ body { background: var(--white); }
 .perso__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px -28px rgba(19, 38, 48, .5); }
 .perso__media img:nth-child(2) { margin-top: 40px; }
 @media (max-width: 800px) { .perso { grid-template-columns: 1fr; } .perso__media img:nth-child(2) { margin-top: 24px; } }
+
+/* DTF: subir archivo y cotizar */
+.product-card__quote { font-size: .78rem; color: var(--gray-500); }
+.pd-file { display: flex; flex-direction: column; gap: 8px; }
+.pd-file[hidden] { display: none; }
+.pd-file__drop { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px dashed var(--gray-300); border-radius: 12px; background: var(--shop-bg); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.pd-file__drop:hover, .pd-file__drop:focus-within { border-color: var(--black); }
+.pd-file__drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.pd-file__icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--black); color: var(--white); }
+.pd-file__icon .icon { width: 18px; height: 18px; }
+.pd-file__text { font-size: .88rem; font-weight: 600; color: var(--ink); word-break: break-all; }
+.pd-file.has-file .pd-file__drop { border-style: solid; border-color: var(--mayor); background: #eef7f1; }
+.pd-file.has-file .pd-file__icon { background: var(--mayor); }
+.pd-file__hint { margin: 0; font-size: .78rem; color: var(--gray-500); }
+.checkout__file[hidden] { display: none; }
+.checkout__file { text-align: center; align-items: center; }
+.checkout__file .checkout__title { padding-right: 0; }
+.checkout__file p { margin: 0; color: var(--gray-700); font-size: .92rem; }
+.checkout__ok { width: 56px; height: 56px; border-radius: 50%; background: #eef7f1; color: var(--mayor); display: grid; place-items: center; }
+.checkout__ok .icon { width: 28px; height: 28px; }
+.checkout__files { list-style: none; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--shop-bg); font-weight: 600; font-size: .9rem; width: 100%; }
+.checkout__how { font-size: .84rem !important; }
+.checkout [hidden] { display: none !important; }
