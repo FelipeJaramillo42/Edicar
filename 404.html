@@ -42,7 +42,7 @@
   <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=393d28093e">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7199e4db60">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://edicarsas.com/#organizacion","name":"PRENDAS DE VESTIR EDICAR S.A.S.","alternateName":"Edicar","url":"https://edicarsas.com/","logo":"https://edicarsas.com/assets/img/logo-edicar.png","slogan":"Tu estilo comienza con lo esencial","description":"Comercialización y venta de prendas de vestir lisas, básicas y deportivas.","foundingDate":"2019","sameAs":["https://www.instagram.com/edicartiendaoficial","https://www.facebook.com/share/1FtnUS9SsG/","https://www.tiktok.com/@edicartiendaoficial"]},{"@type":"WebSite","@id":"https://edicarsas.com/#sitio","url":"https://edicarsas.com/","name":"Edicar","inLanguage":"es-CO","publisher":{"@id":"https://edicarsas.com/#organizacion"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://edicarsas.com/"},{"@type":"ListItem","position":2,"name":"Página no encontrada","item":"https://edicarsas.com/404.html"}]}]}</script>
   
@@ -77,8 +77,9 @@
 
     <div class="site-header__actions">
       <a class="icon-btn hsearch-mobile" href="/catalogo/#buscar" aria-label="Buscar productos"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Ver mi pedido (0 prendas)"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span class="cart-btn__label">Mi pedido</span><span class="cart-btn__count" data-cart-count hidden>0</span></button>
       
-      <a class="btn btn--sm btn--wa site-header__cta" href="https://wa.me/573105668011?text=Hola%20Edicar%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20prendas." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> <span>Pedir por WhatsApp</span></a>
+      <a class="btn btn--sm btn--wa site-header__cta" href="https://wa.me/573105668011?text=Hola%20Edicar%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20prendas." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> <span>WhatsApp</span></a>
       
     </div>
   </div>
@@ -166,6 +167,40 @@
   <p class="site-footer__wordmark" aria-hidden="true">EDICAR</p>
 </footer>
 
+  <div class="cart" data-cart hidden>
+  <div class="cart__backdrop" data-cart-close></div>
+  <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <header class="cart__head">
+      <h2 class="cart__title" id="cart-title"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg> Mi pedido</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Cerrar pedido"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="cart__body">
+      <div class="cart__empty" data-cart-empty>
+        <span class="cart__empty-icon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg></span>
+        <p><strong>Tu pedido está vacío</strong></p>
+        <p>Abre una prenda, elige color, talla y cantidad, y toca «Agregar al pedido».</p>
+        <a class="btn btn--dark btn--sm" href="/catalogo/">Ver catálogo</a>
+      </div>
+      <ul class="cart__items" data-cart-items></ul>
+    </div>
+    <footer class="cart__foot" data-cart-foot hidden>
+      <div class="cart__totals">
+        <span>Total estimado <small data-cart-units></small></span>
+        <strong data-cart-total></strong>
+      </div>
+      <p class="cart__savings" data-cart-savings hidden></p>
+      <div class="cart__fields">
+        <label><span>Tu nombre (opcional)</span><input type="text" data-cart-name autocomplete="name" maxlength="80"></label>
+        <label><span>Ciudad (opcional)</span><input type="text" data-cart-city autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-send><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> Enviar pedido por WhatsApp</button>
+      <p class="cart__note">Los precios y la disponibilidad se confirman por WhatsApp antes de pagar. El precio por mayor aplica desde 6 unidades del mismo producto.</p>
+      <button class="link-btn cart__clear" type="button" data-cart-clear>Vaciar pedido</button>
+    </footer>
+  </aside>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
   <div class="floats">
     
     <a class="wa-float" href="https://wa.me/573105668011?text=Hola%20Edicar%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20prendas." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="whatsapp-flotante">
@@ -174,7 +209,7 @@
     
   </div>
 
-  <script src="/assets/js/config.js?v=393d28093e" defer></script>
-  <script src="/assets/js/main.js?v=393d28093e" defer></script>
+  <script src="/assets/js/config.js?v=7199e4db60" defer></script>
+  <script src="/assets/js/main.js?v=7199e4db60" defer></script>
 </body>
 </html>
