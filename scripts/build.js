@@ -152,7 +152,7 @@ function tarjetaProducto(p, i) {
     <p class="product-card__cat">${esc(p.categoriaNombre)}${p.referencia ? ` · Ref. ${esc(p.referencia)}` : ''}</p>
     <h3 class="product-card__title"><button type="button" data-open-product="${esc(p.id)}">${esc(p.nombre)}</button></h3>
     <div class="product-card__prices">
-      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmtPrecio(p.precio)) : 'Precio a consultar'}</span>
+      <span class="product-card__price">${p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmtPrecio(p.precio)) + (p.unidad ? ` <small>/ ${esc(p.unidad)}</small>` : '') : 'Precio a consultar'}</span>
       ${p.precioMayor ? `<span class="product-card__mayor">Mayor: <strong>${esc(fmtPrecio(p.precioMayor.precio))}</strong> <small>(${p.precioMayor.desde}+ und.)</small></span>` : ''}
     </div>
     ${swatches}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f2"/><stop offset="1" stop-color="#dfe5e8"/></linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f5f6"/></linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4b5b"/><stop offset=".5" stop-color="#132630"/><stop offset="1" stop-color="#0b1a21"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- película desenrollada -->
+  <path d="M170 250 H630 V860 H170 Z" fill="url(#film)" stroke="#c9d2d6" stroke-width="3"/>
+  <g opacity=".95">
+    <circle cx="275" cy="390" r="62" fill="#e94b3c"/><circle cx="275" cy="390" r="30" fill="#ffd23f"/>
+    <path d="M400 330 l38 76 84 12 -61 59 14 84 -75 -40 -75 40 14 -84 -61 -59 84 -12z" fill="#1f8f4e" transform="translate(70 -10) scale(.82)"/>
+    <rect x="215" y="520" width="150" height="110" rx="16" fill="#3a86ff"/>
+    <path d="M235 610 l40 -50 30 34 22 -22 38 38z" fill="#fff" opacity=".85"/>
+    <text x="510" y="600" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="68" font-weight="900" fill="#132630">DTF</text>
+    <path d="M220 700 q60 -60 120 0 t120 0 t120 0" fill="none" stroke="#9b5de5" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="560" cy="760" r="34" fill="#ff8fab"/><circle cx="480" cy="790" r="22" fill="#00bbf9"/>
+    <rect x="215" y="760" width="200" height="40" rx="20" fill="#f15bb5"/>
+  </g>
+  <!-- rollo -->
+  <rect x="140" y="150" width="520" height="120" rx="60" fill="url(#roll)"/>
+  <ellipse cx="200" cy="210" rx="30" ry="60" fill="#0b1a21"/><ellipse cx="200" cy="210" rx="12" ry="26" fill="#3b5260"/>
+  <!-- regla de 1 metro -->
+  <g transform="translate(680 250)">
+    <rect x="0" y="0" width="34" height="610" rx="6" fill="#d9cdb8"/>
+    <g stroke="#5f4b2a" stroke-width="3">
+      <line x1="0" y1="61" x2="16" y2="61"/><line x1="0" y1="122" x2="22" y2="122"/><line x1="0" y1="183" x2="16" y2="183"/><line x1="0" y1="244" x2="22" y2="244"/><line x1="0" y1="305" x2="28" y2="305"/><line x1="0" y1="366" x2="16" y2="366"/><line x1="0" y1="427" x2="22" y2="427"/><line x1="0" y1="488" x2="16" y2="488"/><line x1="0" y1="549" x2="22" y2="549"/>
+    </g>
+  </g>
+  <text x="400" y="935" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#132630">1 metro de DTF</text>
+</svg>

@@ -17,6 +17,13 @@
       "corto": "Blusones y tops"
     },
     {
+      "slug": "personalizacion-dtf",
+      "nombre": "Personalización y DTF",
+      "descripcion": "Metros de DTF y camisetas personalizadas a tu gusto.",
+      "imagen": "/assets/img/productos/camiseta-personalizada.svg",
+      "corto": "Personalización y DTF"
+    },
+    {
       "slug": "camisetas-deportivas",
       "nombre": "Camisetas deportivas",
       "descripcion": "Diseñadas para acompañar el movimiento.",
@@ -585,7 +592,7 @@
       "enfoque": "50% 50%",
       "ilustracion": "sudadera",
       "tono": "#1c1c1c",
-      "destacado": true,
+      "destacado": false,
       "deportivo": false,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/bota-ancha-2dd6e6/"
@@ -814,6 +821,35 @@
       "deportivo": true,
       "activo": true,
       "tienda": "https://prendasdevestiredicarsas.ecometri.shop/573105668011/conjunto-portofino-caballero-320-gramos-677639/"
+    },
+    {
+      "id": "metro-dtf",
+      "nombre": "Metro de DTF",
+      "categoria": "personalizacion-dtf",
+      "referencia": "DTF",
+      "descripcion": "Impresión DTF por metro para estampar tus prendas. Envíanos tu diseño por WhatsApp y te confirmamos el montaje y la entrega.",
+      "colores": [],
+      "tallas": [],
+      "precio": 30000,
+      "unidad": "metro",
+      "imagenes": [
+        "/assets/img/productos/dtf-metro.svg"
+      ],
+      "destacado": true
+    },
+    {
+      "id": "camiseta-personalizada",
+      "nombre": "Camiseta personalizada",
+      "categoria": "personalizacion-dtf",
+      "referencia": "",
+      "descripcion": "Personalizamos tus camisetas como quieras: elige la prenda base del catálogo, el color y la talla, y envíanos tu diseño o idea. Te cotizamos según el diseño y la cantidad.",
+      "colores": [],
+      "tallas": [],
+      "precio": null,
+      "imagenes": [
+        "/assets/img/productos/camiseta-personalizada.svg"
+      ],
+      "destacado": false
     },
     {
       "id": "bluson-boxy-fit-algodon-peruano",
