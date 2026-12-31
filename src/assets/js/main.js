@@ -239,6 +239,7 @@
       var sv = $('[data-cart-savings]', root);
       sv.hidden = !t.ahorro; sv.textContent = t.ahorro ? 'Ahorras ' + money(t.ahorro) + ' con precio por mayor.' : '';
     }
+    var cliente = null;
     function mensaje() {
       var L = ['Hola Edicar 👋, quiero hacer este pedido:', ''];
       items.forEach(function (i, idx) {
@@ -250,10 +251,12 @@
       });
       var t = totals();
       L.push('', 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos a consultar' : '') + ' (' + t.unidades + (t.unidades === 1 ? ' prenda)' : ' prendas)'));
-      var nom = root && $('[data-cart-name]', root).value.trim(), ciu = root && $('[data-cart-city]', root).value.trim();
-      if (nom || ciu) L.push('');
-      if (nom) L.push('Nombre: ' + nom);
-      if (ciu) L.push('Ciudad: ' + ciu);
+      var c = cliente || {};
+      L.push('', '*Datos del cliente*');
+      if (c.nombre) L.push('Nombre: ' + c.nombre);
+      if (c.telefono) L.push('WhatsApp: ' + c.telefono);
+      if (c.ciudad) L.push('Ciudad: ' + c.ciudad);
+      if (c.notas) L.push('Detalles: ' + c.notas);
       L.push('', '¿Me confirman disponibilidad y el total? Gracias.');
       return L.join('\n');
     }
@@ -266,7 +269,7 @@
       setTimeout(function () { $('.cart__panel', root).focus(); }, 50);
     }
     function close() {
-      if (!root || root.hidden) return; root.classList.remove('is-open');
+      if (!root || root.hidden) return; closeCheckout(); root.classList.remove('is-open');
       setTimeout(function () { root.hidden = true; }, 300);
       document.documentElement.style.overflow = '';
       if (lastF && lastF.focus) lastF.focus();
@@ -279,16 +282,53 @@
       var b = e.target.closest('[data-ci-qty]'); if (b) { var k = +b.getAttribute('data-ci-qty'); setQty(k, items[k].qty + +b.getAttribute('data-d')); return; }
       var r = e.target.closest('[data-ci-rm]'); if (r) { items.splice(+r.getAttribute('data-ci-rm'), 1); save(); return; }
       if (e.target.closest('[data-cart-clear]')) { if (window.confirm('¿Vaciar todo el pedido?')) { items = []; save(); } return; }
-      if (e.target.closest('[data-cart-send]')) {
+      if (e.target.closest('[data-checkout-close]') || e.target === co) { closeCheckout(); return; }
+      if (e.target.closest('[data-cart-checkout]')) {
+        if (!items.length || !co) return;
+        var t = totals();
+        $('[data-checkout-sum]', co).textContent = t.unidades + (t.unidades === 1 ? ' prenda' : ' prendas') + ' · Total estimado ' + money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
+        co.hidden = false; requestAnimationFrame(function () { co.classList.add('is-open'); });
+        setTimeout(function () { var n = coForm.elements.nombre; (n.value ? coForm.elements.telefono : n).focus(); }, 60);
+      }
+    });
+    var co = root && $('[data-checkout]', root);
+    var coForm = co && $('[data-checkout-form]', co);
+    function closeCheckout() { if (!co || co.hidden) return false; co.classList.remove('is-open'); co.hidden = true; var b = $('[data-cart-checkout]', root); if (b) b.focus(); return true; }
+    function setErr(name, msg) {
+      var el = coForm.elements[name], p = $('[data-err="' + name + '"]', coForm);
+      if (p) p.textContent = msg || '';
+      if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+      return !msg;
+    }
+    function validar() {
+      var f = coForm.elements, ok = true, first = null;
+      var nom = f.nombre.value.trim().replace(/\s+/g, ' ');
+      var ind = (f.indicativo.value.trim() || '+57').replace(/[^\d+]/g, ''); if (ind.charAt(0) !== '+') ind = '+' + ind;
+      var tel = f.telefono.value.replace(/\D/g, '');
+      var r1 = nom.split(' ').filter(function (w) { return w.length >= 2; }).length >= 2 ? '' : 'Escribe tu nombre y apellido.';
+      var r2 = !tel ? 'Escribe tu número de WhatsApp.' : (ind === '+57' ? (/^3\d{9}$/.test(tel) ? '' : 'Escribe un celular colombiano de 10 dígitos (empieza por 3).') : (tel.length >= 7 && tel.length <= 14 ? '' : 'Revisa el número.'));
+      var r3 = f.acepto.checked ? '' : 'Debes aceptar las políticas para continuar.';
+      [['nombre', r1], ['telefono', r2], ['acepto', r3]].forEach(function (x) { if (!setErr(x[0], x[1])) { ok = false; if (!first) first = f[x[0]]; } });
+      if (first) first.focus();
+      if (!ok) return null;
+      var telFmt = ind === '+57' ? '+57 ' + tel.slice(0, 3) + ' ' + tel.slice(3, 6) + ' ' + tel.slice(6) : ind + ' ' + tel;
+      return { nombre: nom, telefono: telFmt, ciudad: f.ciudad.value.trim(), notas: f.notas.value.trim().replace(/\s+/g, ' ') };
+    }
+    if (coForm) {
+      ['nombre', 'telefono', 'acepto'].forEach(function (n) { coForm.elements[n].addEventListener(n === 'acepto' ? 'change' : 'input', function () { if (coForm.elements[n].getAttribute('aria-invalid') || n === 'acepto') setErr(n, ''); }); });
+      coForm.addEventListener('submit', function (e) {
+        e.preventDefault();
         if (!items.length) return;
+        var c = validar(); if (!c) return;
+        cliente = c;
         var num = CFG.whatsapp;
         var url = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(mensaje()) : '/contacto/';
         track('enviar_pedido', { prendas: totals().unidades });
         var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (err) {} } else window.location.href = url;
-      }
-    });
+      });
+    }
     document.addEventListener('change', function (e) { var inp = e.target.closest('[data-ci-input]'); if (inp) setQty(+inp.getAttribute('data-ci-input'), inp.value); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !root.hidden) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !root.hidden) { if (!closeCheckout()) close(); } });
     window.addEventListener('storage', function (e) { if (e.key === KEY) { try { items = JSON.parse(e.newValue || '[]') || []; } catch (er) { items = []; } render(); } });
     render();
     return { add: add, open: open };

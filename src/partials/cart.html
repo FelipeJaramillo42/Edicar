@@ -20,14 +20,51 @@
         <strong data-cart-total></strong>
       </div>
       <p class="cart__savings" data-cart-savings hidden></p>
-      <div class="cart__fields">
-        <label><span>Tu nombre (opcional)</span><input type="text" data-cart-name autocomplete="name" maxlength="80"></label>
-        <label><span>Ciudad (opcional)</span><input type="text" data-cart-city autocomplete="address-level2" maxlength="60"></label>
-      </div>
-      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-send>{{icon:whatsapp}} Enviar pedido por WhatsApp</button>
+      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-checkout>{{icon:whatsapp}} Continuar con el pedido</button>
       <p class="cart__note">Los precios y la disponibilidad se confirman por WhatsApp antes de pagar. El precio por mayor aplica desde 6 unidades del mismo producto.</p>
       <button class="link-btn cart__clear" type="button" data-cart-clear>Vaciar pedido</button>
     </footer>
   </aside>
+
+  <div class="checkout" data-checkout hidden>
+    <form class="checkout__card" role="dialog" aria-modal="true" aria-labelledby="checkout-title" novalidate data-checkout-form>
+      <button class="icon-btn checkout__close" type="button" data-checkout-close aria-label="Volver al pedido">{{icon:close}}</button>
+      <h2 class="checkout__title" id="checkout-title">Formulario de compra</h2>
+      <p class="checkout__sum" data-checkout-sum></p>
+
+      <div class="cfield">
+        <label for="co-nombre">Nombre y apellido *</label>
+        <input id="co-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Juan Pérez García" required>
+        <p class="cfield__err" data-err="nombre"></p>
+      </div>
+
+      <div class="cfield">
+        <label for="co-tel">Tu WhatsApp *</label>
+        <div class="cfield__phone">
+          <input name="indicativo" type="text" inputmode="tel" value="+57" maxlength="5" aria-label="Indicativo del país">
+          <input id="co-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567" required>
+        </div>
+        <p class="cfield__err" data-err="telefono"></p>
+      </div>
+
+      <div class="cfield">
+        <label for="co-ciudad">Ciudad de entrega</label>
+        <input id="co-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60" placeholder="Ej.: Medellín">
+      </div>
+
+      <div class="cfield">
+        <label for="co-notas">¿Algo más sobre tu pedido?</label>
+        <textarea id="co-notas" name="notas" rows="2" maxlength="400" placeholder="Ej.: es para mi tienda, necesito estampado, ¿cuándo llega?"></textarea>
+      </div>
+
+      <label class="cfield__check">
+        <input type="checkbox" name="acepto" required>
+        <span>He leído y acepto la <a href="/politica-de-privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y la <a href="/tratamiento-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos personales</a> de Prendas de Vestir Edicar S.A.S. *</span>
+      </label>
+      <p class="cfield__err" data-err="acepto"></p>
+
+      <button class="btn btn--wa btn--block checkout__send" type="submit">{{icon:whatsapp}} Ordenar por WhatsApp</button>
+    </form>
+  </div>
 </div>
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>

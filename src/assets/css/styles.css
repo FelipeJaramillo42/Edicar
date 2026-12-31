@@ -1098,3 +1098,27 @@ body { background: var(--white); }
   .citem { grid-template-columns: 60px 1fr; gap: 12px; padding: 12px 0; }
   .citem img, .citem__ph { width: 60px; height: 75px; }
 }
+
+/* Formulario de compra */
+.checkout { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; background: rgba(19, 38, 48, .55); opacity: 0; transition: opacity .25s; overflow-y: auto; }
+.checkout[hidden] { display: none; }
+.checkout.is-open { opacity: 1; }
+.checkout__card { position: relative; width: min(520px, 100%); background: var(--white); border-radius: 16px; padding: clamp(22px, 4vw, 32px); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); transform: translateY(12px); transition: transform .3s var(--ease-out); }
+.checkout.is-open .checkout__card { transform: none; }
+.checkout__close { position: absolute; top: 10px; right: 10px; background: var(--shop-bg); }
+.checkout__title { font-size: 1.3rem; font-weight: 700; color: var(--black); letter-spacing: -.02em; padding-right: 44px; }
+.checkout__sum { margin: -6px 0 4px; font-size: .86rem; color: var(--gray-500); }
+.cfield { display: flex; flex-direction: column; gap: 6px; }
+.cfield label { font-size: .86rem; font-weight: 600; color: var(--ink); }
+.cfield input, .cfield textarea { width: 100%; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-size: .95rem; background: var(--white); transition: border-color .2s, box-shadow .2s; }
+.cfield textarea { height: auto; padding: 10px 14px; resize: vertical; line-height: 1.4; }
+.cfield input:focus, .cfield textarea:focus { outline: none; border-color: var(--black); box-shadow: 0 0 0 3px rgba(19, 38, 48, .08); }
+.cfield [aria-invalid="true"] { border-color: var(--danger); }
+.cfield__phone { display: grid; grid-template-columns: 76px 1fr; gap: 8px; }
+.cfield__phone input:first-child { text-align: center; background: var(--shop-bg); }
+.cfield__err { margin: 0; font-size: .8rem; color: var(--danger); font-weight: 600; }
+.cfield__err:empty { display: none; }
+.cfield__check { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: .84rem; color: var(--gray-700); line-height: 1.45; cursor: pointer; }
+.cfield__check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--black); }
+.cfield__check a { color: var(--black); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.checkout__send { min-height: 52px; font-size: 1rem; margin-top: 4px; }
