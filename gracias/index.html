@@ -42,7 +42,7 @@
   <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=7199e4db60">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=6b97f7bd90">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://edicarsas.com/#organizacion","name":"PRENDAS DE VESTIR EDICAR S.A.S.","alternateName":"Edicar","url":"https://edicarsas.com/","logo":"https://edicarsas.com/assets/img/logo-edicar.png","slogan":"Tu estilo comienza con lo esencial","description":"Comercialización y venta de prendas de vestir lisas, básicas y deportivas.","foundingDate":"2019","sameAs":["https://www.instagram.com/edicartiendaoficial","https://www.facebook.com/share/1FtnUS9SsG/","https://www.tiktok.com/@edicartiendaoficial"]},{"@type":"WebSite","@id":"https://edicarsas.com/#sitio","url":"https://edicarsas.com/","name":"Edicar","inLanguage":"es-CO","publisher":{"@id":"https://edicarsas.com/#organizacion"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://edicarsas.com/"},{"@type":"ListItem","position":2,"name":"Gracias","item":"https://edicarsas.com/gracias/"}]}]}</script>
   
@@ -190,15 +190,52 @@
         <strong data-cart-total></strong>
       </div>
       <p class="cart__savings" data-cart-savings hidden></p>
-      <div class="cart__fields">
-        <label><span>Tu nombre (opcional)</span><input type="text" data-cart-name autocomplete="name" maxlength="80"></label>
-        <label><span>Ciudad (opcional)</span><input type="text" data-cart-city autocomplete="address-level2" maxlength="60"></label>
-      </div>
-      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-send><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> Enviar pedido por WhatsApp</button>
+      <button class="btn btn--wa btn--block cart__send" type="button" data-cart-checkout><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> Continuar con el pedido</button>
       <p class="cart__note">Los precios y la disponibilidad se confirman por WhatsApp antes de pagar. El precio por mayor aplica desde 6 unidades del mismo producto.</p>
       <button class="link-btn cart__clear" type="button" data-cart-clear>Vaciar pedido</button>
     </footer>
   </aside>
+
+  <div class="checkout" data-checkout hidden>
+    <form class="checkout__card" role="dialog" aria-modal="true" aria-labelledby="checkout-title" novalidate data-checkout-form>
+      <button class="icon-btn checkout__close" type="button" data-checkout-close aria-label="Volver al pedido"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 class="checkout__title" id="checkout-title">Formulario de compra</h2>
+      <p class="checkout__sum" data-checkout-sum></p>
+
+      <div class="cfield">
+        <label for="co-nombre">Nombre y apellido *</label>
+        <input id="co-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Juan Pérez García" required>
+        <p class="cfield__err" data-err="nombre"></p>
+      </div>
+
+      <div class="cfield">
+        <label for="co-tel">Tu WhatsApp *</label>
+        <div class="cfield__phone">
+          <input name="indicativo" type="text" inputmode="tel" value="+57" maxlength="5" aria-label="Indicativo del país">
+          <input id="co-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567" required>
+        </div>
+        <p class="cfield__err" data-err="telefono"></p>
+      </div>
+
+      <div class="cfield">
+        <label for="co-ciudad">Ciudad de entrega</label>
+        <input id="co-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60" placeholder="Ej.: Medellín">
+      </div>
+
+      <div class="cfield">
+        <label for="co-notas">¿Algo más sobre tu pedido?</label>
+        <textarea id="co-notas" name="notas" rows="2" maxlength="400" placeholder="Ej.: es para mi tienda, necesito estampado, ¿cuándo llega?"></textarea>
+      </div>
+
+      <label class="cfield__check">
+        <input type="checkbox" name="acepto" required>
+        <span>He leído y acepto la <a href="/politica-de-privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y la <a href="/tratamiento-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos personales</a> de Prendas de Vestir Edicar S.A.S. *</span>
+      </label>
+      <p class="cfield__err" data-err="acepto"></p>
+
+      <button class="btn btn--wa btn--block checkout__send" type="submit"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.6.5-.7.9-.7h.6c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.6 2.1 2.9 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .4-.1 1.2-.8 1.6-.6.4-1.4.5-2.3.2-2.4-.8-4.6-2.8-5.6-5-.5-1.1-.5-2.1-.3-2.8z"/></svg> Ordenar por WhatsApp</button>
+    </form>
+  </div>
 </div>
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
@@ -210,7 +247,7 @@
     
   </div>
 
-  <script src="/assets/js/config.js?v=7199e4db60" defer></script>
-  <script src="/assets/js/main.js?v=7199e4db60" defer></script>
+  <script src="/assets/js/config.js?v=6b97f7bd90" defer></script>
+  <script src="/assets/js/main.js?v=6b97f7bd90" defer></script>
 </body>
 </html>
