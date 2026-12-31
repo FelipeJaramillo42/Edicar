@@ -175,7 +175,7 @@ function fotoCategoria(c) {
   return src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : '';
 }
 function bloqueCategorias() {
-  return `<ul class="cat-rail">${categoriasActivas.map((c, i) => {
+  return `<ul class="cat-rail">${categoriasActivas.filter((c) => !c.aparte).map((c, i) => {
     const n = productos.filter((x) => x.categoria === c.slug).length;
     return `
   <li class="reveal" style="--d:${(i % 6) * 60}ms"><a class="cat-tile" href="/catalogo/?categoria=${esc(c.slug)}">
@@ -343,7 +343,8 @@ const ctx = {
     deportivos: gridProductos(productos.filter((p) => p.deportivo)),
     categorias: bloqueCategorias(),
     heroSlides: heroSlides(),
-    navCategorias: categoriasActivas.map((c) => `<li><a class="nav__link nav__link--cat" data-cat-link="${esc(c.slug)}" href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.corto || c.nombre)}</a></li>`).join(''),
+    navAparte: categoriasActivas.filter((c) => c.aparte).map((c) => `<li><a class="nav__link nav__link--cat" data-cat-link="${esc(c.slug)}" href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.corto || c.nombre)}</a></li>`).join(''),
+    navCategorias: categoriasActivas.filter((c) => !c.aparte).map((c) => `<li><a class="nav__link nav__link--cat" data-cat-link="${esc(c.slug)}" href="/catalogo/?categoria=${esc(c.slug)}">${esc(c.corto || c.nombre)}</a></li>`).join(''),
     categoriasSide: categoriasActivas.map((c) => { const n = productos.filter((p) => p.categoria === c.slug).length; return `<button class="chip" type="button" data-cat="${esc(c.slug)}" aria-pressed="false">${esc(c.nombre)} <span class="chip__n">${n}</span></button>`; }).join(''),
     heroVisual: heroVisual(),
     deportivaVisual: deportivaVisual(),

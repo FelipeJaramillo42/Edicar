@@ -21,7 +21,8 @@
       "nombre": "Personalización y DTF",
       "descripcion": "Metros de DTF y camisetas personalizadas a tu gusto.",
       "imagen": "/assets/img/productos/camiseta-personalizada.svg",
-      "corto": "Personalización y DTF"
+      "corto": "Personalización y DTF",
+      "aparte": true
     },
     {
       "slug": "camisetas-deportivas",
