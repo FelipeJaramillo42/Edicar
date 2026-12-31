@@ -112,7 +112,8 @@
     $('[data-pd-size-sel]', dlg).textContent = pick.talla ? '· ' + pick.talla : '';
     $('[data-pd-qty]', dlg).value = 1;
     $('[data-pd-error]', dlg).hidden = true;
-    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmt(p.precio)) : '<span class="pd-muted">Precio a consultar</span>';
+    $('[data-pd-price]', dlg).innerHTML = p.precio != null ? (p.precioDesde ? '<small>Desde</small> ' : '') + esc(fmt(p.precio)) + (p.unidad ? ' <small>/ ' + esc(p.unidad) + '</small>' : '') : '<span class="pd-muted">Precio a consultar</span>';
+    $('#pd-qty-label', dlg).textContent = p.unidad ? 'Cantidad (' + p.unidad + 's)' : 'Cantidad';
 
     var media = $('[data-pd-media]', dlg);
     if (p.imagenes && p.imagenes.length) {
@@ -210,7 +211,7 @@
       var key = p.id + '|' + color + '|' + talla;
       var ex = items.filter(function (i) { return i.key === key; })[0];
       if (ex) ex.qty = Math.min(999, ex.qty + qty);
-      else items.push({ key: key, id: p.id, nombre: p.nombre, ref: p.referencia || '', img: (p.imagenes && p.imagenes[0]) || '', color: color, talla: talla, qty: qty, precio: p.precio != null ? p.precio : null, desde: !!p.precioDesde, mayor: p.precioMayor || null });
+      else items.push({ key: key, id: p.id, nombre: p.nombre, ref: p.referencia || '', img: (p.imagenes && p.imagenes[0]) || '', color: color, talla: talla, qty: qty, precio: p.precio != null ? p.precio : null, desde: !!p.precioDesde, mayor: p.precioMayor || null, unidad: p.unidad || '' });
       save();
       track('agregar_pedido', { id: p.id, cantidad: qty });
     }
@@ -228,14 +229,14 @@
           (i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : '<span class="citem__ph"></span>') +
           '<div class="citem__info"><p class="citem__name">' + esc(i.nombre) + '</p>' +
           '<p class="citem__det">' + (i.ref ? 'Ref. ' + esc(i.ref) + (det ? ' · ' : '') : '') + esc(det) + '</p>' +
-          '<p class="citem__price">' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + esc(money(pu.v)) + ' c/u' + (pu.mayor ? ' <span class="citem__tag">Por mayor</span>' : '') : 'Precio a consultar') + '</p>' +
+          '<p class="citem__price">' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + esc(money(pu.v)) + (i.unidad ? ' / ' + esc(i.unidad) : ' c/u') + (pu.mayor ? ' <span class="citem__tag">Por mayor</span>' : '') : 'Precio a consultar') + '</p>' +
           '<div class="citem__row"><div class="qty qty--sm" role="group" aria-label="Cantidad"><button type="button" data-ci-qty="' + idx + '" data-d="-1" aria-label="Quitar una">−</button><input type="number" min="1" max="999" value="' + i.qty + '" data-ci-input="' + idx + '" aria-label="Cantidad de ' + esc(i.nombre) + '"><button type="button" data-ci-qty="' + idx + '" data-d="1" aria-label="Agregar una">+</button></div>' +
           '<strong class="citem__sub">' + (pu ? esc(money(pu.v * i.qty)) : '') + '</strong>' +
           '<button type="button" class="citem__rm" data-ci-rm="' + idx + '" aria-label="Quitar ' + esc(i.nombre) + '">Quitar</button></div></div></li>';
       }).join('');
       var t = totals();
       $('[data-cart-total]', root).textContent = money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
-      $('[data-cart-units]', root).textContent = '(' + t.unidades + (t.unidades === 1 ? ' prenda)' : ' prendas)');
+      $('[data-cart-units]', root).textContent = '(' + t.unidades + (t.unidades === 1 ? ' unidad)' : ' unidades)');
       var sv = $('[data-cart-savings]', root);
       sv.hidden = !t.ahorro; sv.textContent = t.ahorro ? 'Ahorras ' + money(t.ahorro) + ' con precio por mayor.' : '';
     }
@@ -245,13 +246,13 @@
       items.forEach(function (i, idx) {
         var pu = precioUnit(i);
         L.push((idx + 1) + '. ' + i.nombre + (i.ref ? ' (Ref. ' + i.ref + ')' : ''));
-        var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla, 'Cantidad: ' + i.qty].filter(Boolean).join(' · ');
+        var det = [i.color && 'Color: ' + i.color, i.talla && 'Talla: ' + i.talla, 'Cantidad: ' + i.qty + (i.unidad ? ' ' + i.unidad + (i.qty === 1 ? '' : 's') : '')].filter(Boolean).join(' · ');
         L.push('   ' + det);
-        L.push('   ' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + money(pu.v) + ' c/u' + (pu.mayor ? ' (por mayor)' : '') + ' = ' + money(pu.v * i.qty) : 'Precio a consultar'));
+        L.push('   ' + (pu ? (i.desde && !pu.mayor ? 'Desde ' : '') + money(pu.v) + (i.unidad ? ' / ' + i.unidad : ' c/u') + (pu.mayor ? ' (por mayor)' : '') + ' = ' + money(pu.v * i.qty) : 'Precio a consultar'));
         L.push('   Foto: ' + location.origin + '/p/' + encodeURIComponent(i.id) + '/');
       });
       var t = totals();
-      L.push('', 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos a consultar' : '') + ' (' + t.unidades + (t.unidades === 1 ? ' prenda)' : ' prendas)'));
+      L.push('', 'Total estimado: ' + money(t.total) + (t.sinPrecio ? ' + productos a consultar' : '') + ' (' + t.unidades + (t.unidades === 1 ? ' unidad)' : ' unidades)'));
       var c = cliente || {};
       L.push('', '*Datos del cliente*');
       if (c.nombre) L.push('Nombre: ' + c.nombre);
@@ -287,7 +288,7 @@
       if (e.target.closest('[data-cart-checkout]')) {
         if (!items.length || !co) return;
         var t = totals();
-        $('[data-checkout-sum]', co).textContent = t.unidades + (t.unidades === 1 ? ' prenda' : ' prendas') + ' · Total estimado ' + money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
+        $('[data-checkout-sum]', co).textContent = t.unidades + (t.unidades === 1 ? ' unidad' : ' unidades') + ' · Total estimado ' + money(t.total) + (t.sinPrecio ? ' + a consultar' : '');
         co.hidden = false; requestAnimationFrame(function () { co.classList.add('is-open'); });
         setTimeout(function () { var n = coForm.elements.nombre; (n.value ? coForm.elements.telefono : n).focus(); }, 60);
       }
